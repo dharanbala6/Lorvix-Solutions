@@ -49,3 +49,4 @@ Disallow: /api/
 Disallow: /admin/
 
 Sitemap: https://lorvixsolutions.in/sitemap.xml
+Host: https://lorvixsolutions.in

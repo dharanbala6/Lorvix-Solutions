@@ -15,6 +15,7 @@ interface SEOHeadProps {
   description: string;
   canonical: string;
   ogImage?: string;
+  ogImageAlt?: string;
   ogType?: string;
   keywords?: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
@@ -32,11 +33,12 @@ export default function SEOHead({
   description,
   canonical,
   ogImage = 'https://lorvixsolutions.in/logo.png',
+  ogImageAlt = 'Lorvix Solutions website design and web development agency',
   ogType = 'website',
   keywords,
   schema,
   noIndex = false,
-  locale = 'en_IN',
+  locale = 'en_US',
   article,
 }: SEOHeadProps) {
   useEffect(() => {
@@ -82,8 +84,10 @@ export default function SEOHead({
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', canonical);
     setMeta('property', 'og:image', ogImage);
+    setMeta('property', 'og:image:alt', ogImageAlt);
     setMeta('property', 'og:type', ogType);
     setMeta('property', 'og:locale', locale);
+    setMeta('property', 'og:locale:alternate', 'en_GB');
     setMeta('property', 'og:site_name', 'Lorvix Solutions');
 
     // ── Twitter Card ──
@@ -91,6 +95,7 @@ export default function SEOHead({
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);
     setMeta('name', 'twitter:image', ogImage);
+    setMeta('name', 'twitter:image:alt', ogImageAlt);
 
     // ── Article-specific OG tags ──
     if (article) {
@@ -102,46 +107,88 @@ export default function SEOHead({
     // ── AEO / GEO / AIO: AI-friendly meta signals ──
     setMeta('name', 'author', 'Lorvix Solutions');
     setMeta('name', 'publisher', 'Lorvix Solutions');
-    setMeta('name', 'geo.region', 'IN-TN');
-    setMeta('name', 'geo.placename', 'Chennai, Tamil Nadu, India');
-    setMeta('name', 'geo.position', '13.0827;80.2707');
-    setMeta('name', 'ICBM', '13.0827, 80.2707');
+    document.querySelector('meta[name="geo.region"]')?.remove();
+    setMeta('name', 'geo.placename', 'Remote website design studio');
+    document.querySelector('meta[name="geo.position"]')?.remove();
+    document.querySelector('meta[name="ICBM"]')?.remove();
 
     // ── Hreflang ──
+    setLink('alternate', canonical, { hreflang: 'en' });
+    setLink('alternate', canonical, { hreflang: 'en-us' });
+    setLink('alternate', canonical, { hreflang: 'en-gb' });
+    setLink('alternate', canonical, { hreflang: 'en-ca' });
+    setLink('alternate', canonical, { hreflang: 'en-au' });
     setLink('alternate', canonical, { hreflang: 'en-in' });
     setLink('alternate', canonical, { hreflang: 'x-default' });
 
     // ── JSON-LD structured data ──
+    const primaryPages = [
+      {
+        position: 1,
+        name: 'Home',
+        url: 'https://lorvixsolutions.in/',
+        description: 'Lorvix Solutions global web development agency homepage.',
+      },
+      {
+        position: 2,
+        name: 'Global Web Development Services',
+        url: 'https://lorvixsolutions.in/web-development',
+        description: 'International web development services, portfolio, process, and trust signals.',
+      },
+      {
+        position: 3,
+        name: 'Website Design Agency',
+        url: 'https://lorvixsolutions.in/website-design-agency',
+        description: 'Professional website design for startups, B2B teams, and manufacturing companies.',
+      },
+      {
+        position: 4,
+        name: 'Business Website Development',
+        url: 'https://lorvixsolutions.in/business-website-development',
+        description: 'Business website development for B2B companies, startups, and manufacturing teams.',
+      },
+      {
+        position: 5,
+        name: 'Lorvix Billing',
+        url: 'https://lorvixsolutions.in/lorvix-billing',
+        description: 'Billing and accounting web application by Lorvix Solutions.',
+      },
+      {
+        position: 6,
+        name: 'Contact Lorvix Solutions',
+        url: 'https://lorvixsolutions.in/contact',
+        description: 'Request a global web development proposal from Lorvix Solutions.',
+      },
+    ];
+
     const siteNavigationSchema = {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Lorvix Solutions Primary Site Navigation',
-      itemListElement: [
-        {
-          '@type': 'SiteNavigationElement',
-          position: 1,
-          name: 'Home',
-          url: 'https://lorvixsolutions.in/',
-        },
-        {
-          '@type': 'SiteNavigationElement',
-          position: 2,
-          name: 'Web Development',
-          url: 'https://lorvixsolutions.in/web-development',
-        },
-        {
-          '@type': 'SiteNavigationElement',
-          position: 3,
-          name: 'Lorvix Billing',
-          url: 'https://lorvixsolutions.in/lorvix-billing',
-        },
-        {
-          '@type': 'SiteNavigationElement',
-          position: 4,
-          name: 'Contact',
-          url: 'https://lorvixsolutions.in/contact',
-        },
-      ],
+      itemListElement: primaryPages.map((page) => ({
+        '@type': 'SiteNavigationElement',
+        position: page.position,
+        name: page.name,
+        description: page.description,
+        url: page.url,
+      })),
+    };
+
+    const websiteSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': 'https://lorvixsolutions.in/#website',
+      name: 'Lorvix Solutions',
+      alternateName: ['Lorvix', 'Lorvix Solutions Web Development'],
+      url: 'https://lorvixsolutions.in/',
+      inLanguage: 'en',
+      publisher: { '@id': 'https://lorvixsolutions.in/#organization' },
+      hasPart: primaryPages.map((page) => ({
+        '@type': 'WebPage',
+        name: page.name,
+        description: page.description,
+        url: page.url,
+      })),
     };
 
     const siteNavigationSchemaId = 'site-navigation-schema';
@@ -153,6 +200,16 @@ export default function SEOHead({
       document.head.appendChild(siteNavigationScript);
     }
     siteNavigationScript.text = JSON.stringify(siteNavigationSchema);
+
+    const websiteSchemaId = 'website-schema';
+    let websiteScript = document.getElementById(websiteSchemaId) as HTMLScriptElement | null;
+    if (!websiteScript) {
+      websiteScript = document.createElement('script');
+      websiteScript.type = 'application/ld+json';
+      websiteScript.id = websiteSchemaId;
+      document.head.appendChild(websiteScript);
+    }
+    websiteScript.text = JSON.stringify(websiteSchema);
 
     const schemaId = 'seo-head-schema';
     document.getElementById(schemaId)?.remove();
@@ -167,7 +224,7 @@ export default function SEOHead({
     return () => {
       document.getElementById(schemaId)?.remove();
     };
-  }, [title, description, canonical, ogImage, ogType, keywords, schema, noIndex, locale, article]);
+  }, [title, description, canonical, ogImage, ogImageAlt, ogType, keywords, schema, noIndex, locale, article]);
 
   return null;
 }

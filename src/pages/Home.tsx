@@ -11,11 +11,14 @@ import {
 } from 'lucide-react';
 import ptlogo from '../assets/pt-160.png';
 import sclogo from '../assets/sc-160.png';
-import jslogo from '../assets/js-160.png';
 
 /* ─── Animation styles injected once ─── */
 const STYLES = `
-.lx-root * { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.lx-root * { font-family: "Aptos", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.lx-root h1, .lx-root h2, .lx-root h3 {
+  font-family: "Aptos Display", "Aptos", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.01em;
+}
 
 @keyframes lx-float {
   0%,100% { transform: translateY(0px); }
@@ -128,7 +131,7 @@ const STYLES = `
 }
 
 .lx-pulse-dot::before {
-  content: '';
+  content: none;
   position: absolute;
   width: 100%; height: 100%;
   border-radius: 50%;
@@ -179,8 +182,8 @@ const portfolio = [
     name: 'Pavithra Travels',
     url: 'https://pavithratravels.com',
     industry: 'Travel & Tourism',
-    desc: 'A travel agency website that showcases packages and captures booking enquiries — 24/7, without lifting a phone.',
-    result: 'Online 24/7 — enquiries while you sleep',
+    desc: 'A travel website with package pages, enquiry flows, and mobile-first layouts designed to convert trip research into booking conversations.',
+    result: 'Clear travel enquiries through a focused web presence',
     features: ['Tour package listings', 'Online enquiry forms', 'Mobile optimised', 'SEO ready'],
     grad: 'linear-gradient(135deg,#1d4ed8,#0ea5e9)',
     accent: '#2563eb',
@@ -194,8 +197,8 @@ const portfolio = [
     name: 'Spectrum Cutting Tools',
     url: 'https://spectrumcuttingtools.com',
     industry: 'Industrial Manufacturing',
-    desc: 'B2B product catalogue helping a TamilNadu manufacturer reach wholesale buyers across India.',
-    result: 'B2B buyers find them on Google now',
+    desc: 'A B2B catalogue website that presents industrial products clearly for buyers, dealers, and procurement teams.',
+    result: 'Structured product discovery for serious buyers',
     features: ['Product catalogue', 'B2B enquiry forms', 'Brand authority', 'Fast pages'],
     grad: 'linear-gradient(135deg,#6d28d9,#a855f7)',
     accent: '#7c3aed',
@@ -206,27 +209,60 @@ const portfolio = [
     logoHeight: 129,
   },
   {
-    name: 'JS Engineering',
-    url: 'https://jsenggineering.in',
-    industry: 'Engineering Services',
-    desc: 'Authority website for an engineering firm — builds trust, showcases projects, converts visitors to clients.',
-    result: 'Clients call before they even enquire',
-    features: ['Services showcase', 'Project portfolio', 'Lead generation', 'Pro design'],
-    grad: 'linear-gradient(135deg,#1e40af,#3b82f6)',
-    accent: '#1d4ed8',
-    check: '#93c5fd',
-    init: 'JS',
-    logo: jslogo,
-    logoWidth: 120,
-    logoHeight: 180,
+    name: 'Pixel Frames',
+    url: 'https://pixelframes.co.in',
+    industry: 'Creative Services',
+    desc: 'A clean portfolio-led website that helps a creative brand present services, visuals, and enquiry paths with confidence.',
+    result: 'Portfolio-first experience for brand trust',
+    features: ['Portfolio structure', 'Service positioning', 'Fast mobile pages', 'Enquiry flow'],
+    grad: 'linear-gradient(135deg,#0f172a,#2563eb)',
+    accent: '#2563eb',
+    check: '#60a5fa',
+    init: 'PF',
+    logo: 'https://pixelframes.co.in/favicon.ico',
+    logoWidth: 96,
+    logoHeight: 96,
+  },
+  {
+    name: 'NanoTech PVD',
+    url: 'https://nanotechpvd.in',
+    industry: 'Industrial Coatings',
+    desc: 'A focused industrial website that explains coating services, technical capability, and lead paths for commercial buyers.',
+    result: 'Technical service clarity for B2B enquiries',
+    features: ['Service pages', 'Industrial positioning', 'Buyer-focused copy', 'Mobile-ready layout'],
+    grad: 'linear-gradient(135deg,#0f766e,#0f172a)',
+    accent: '#0f766e',
+    check: '#14b8a6',
+    init: 'NT',
+    logo: 'https://nanotechpvd.in/favicon.ico',
+    logoWidth: 96,
+    logoHeight: 96,
   },
 ];
 
 const whyUs = [
-  { icon: <TrendingUp className="h-6 w-6" />, title: 'Built to Get You Clients', desc: 'Every decision — layout, copy, buttons — is made to turn visitors into paying customers. Not just a pretty page.' },
-  { icon: <Award className="h-6 w-6" />, title: 'Proven Live Portfolio', desc: 'Click through to our portfolio sites right now. Real websites, real businesses, real results — not Figma mockups.' },
-  { icon: <Shield className="h-6 w-6" />, title: 'Lifetime Support Included', desc: "We don't disappear after launch. Updates, fixes, and guidance — whenever you need us, for life." },
-  { icon: <Users className="h-6 w-6" />, title: 'You Talk to the Developer', desc: 'No account managers. No middlemen. Direct WhatsApp access to your developer from day one.' },
+  { icon: <TrendingUp className="h-6 w-6" />, title: 'Conversion-Led Structure', desc: 'Pages are planned around buyer questions, trust signals, service clarity, and the next action.' },
+  { icon: <Award className="h-6 w-6" />, title: 'Verifiable Portfolio', desc: 'Review live projects and see how the layouts, copy, speed, and enquiry paths work in context.' },
+  { icon: <Shield className="h-6 w-6" />, title: 'Reliable Support', desc: 'Launch is not the finish line. We stay available for updates, fixes, and practical guidance.' },
+  { icon: <Users className="h-6 w-6" />, title: 'Direct Collaboration', desc: 'You work directly with the builder, so decisions are faster and details do not get lost.' },
+];
+
+const targetMarkets = [
+  {
+    icon: <Zap className="h-6 w-6" />,
+    title: 'Tech Startups',
+    desc: 'MVP web development, SaaS dashboards, landing pages, admin panels, and scalable product foundations for founders who need speed without heavy overhead.',
+  },
+  {
+    icon: <Shield className="h-6 w-6" />,
+    title: 'Small Corporates',
+    desc: 'Corporate website redesign, secure business websites, workflow automation tools, and professional branding for teams modernizing outdated digital systems.',
+  },
+  {
+    icon: <Globe className="h-6 w-6" />,
+    title: 'Manufacturing Companies',
+    desc: 'Manufacturing website development, B2B customer portals, product catalogues, RFQ flows, inventory tools, and operational web systems.',
+  },
 ];
 
 export default function Home() {
@@ -250,9 +286,9 @@ export default function Home() {
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "Lorvix Solutions Portfolio – Live Websites Delivered",
-      "description": "Real, live websites built by Lorvix Solutions for businesses in Chennai and India",
-      "numberOfItems": 3,
+      "name": "Lorvix Solutions Portfolio - Live Websites Delivered",
+      "description": "Live websites built by Lorvix Solutions for startups, small corporates, manufacturing companies, creative studios, and B2B brands",
+      "numberOfItems": portfolio.length,
       "itemListElement": portfolio.map((p, i) => ({
         "@type": "ListItem",
         "position": i + 1,
@@ -266,21 +302,27 @@ export default function Home() {
       "@type": "Service",
       "serviceType": "Website Development",
       "provider": { "@id": "https://lorvixsolutions.in/#organization" },
-      "name": "Professional Website Development in Chennai & USA",
-      "description": "Custom, mobile-first, SEO-ready website development for businesses in Chennai, Tamil Nadu, and the USA. Delivered in 1–4 weeks with lifetime support.",
+      "name": "Global Web Development for B2B Companies",
+      "description": "Professional websites, MVPs, B2B portals, and custom web tools for startups, small corporates, and manufacturing companies that need credibility, speed, and enquiry paths.",
       "areaServed": [
-        { "@type": "City", "name": "Chennai" },
-        { "@type": "State", "name": "Tamil Nadu" },
-        { "@type": "Country", "name": "India" },
         { "@type": "Country", "name": "United States" },
+        { "@type": "Country", "name": "United Kingdom" },
+        { "@type": "Country", "name": "Canada" },
+        { "@type": "Country", "name": "Australia" },
+        { "@type": "AdministrativeArea", "name": "Europe" },
+      ],
+      "audience": [
+        { "@type": "BusinessAudience", "name": "Tech startups" },
+        { "@type": "BusinessAudience", "name": "Small corporates" },
+        { "@type": "BusinessAudience", "name": "Manufacturing companies" },
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Web Development Packages",
+        "name": "Global B2B Web Development Services",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business Website", "description": "Professional website for businesses with enquiry forms, WhatsApp integration, and SEO" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-commerce Website", "description": "Online store with product catalogue, payment integration, and order management" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Portfolio Website", "description": "Showcase your work, projects, and professional credentials online" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "MVP Web Development", "description": "Rapid MVP and SaaS web application development for startup founders." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corporate Website Redesign", "description": "Professional redesigns for small corporates that need credibility, security, and better enquiries." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Manufacturing Website and B2B Portal Development", "description": "Product catalogues, RFQ workflows, inventory tools, and customer portals for industrial companies." } },
         ],
       },
     },
@@ -296,7 +338,7 @@ export default function Home() {
         {
           "@type": "Question",
           "name": "What is the cost of building a website with Lorvix Solutions?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Our pricing is customised based on your project requirements. We offer affordable packages for businesses in Chennai, India, and the USA. Contact us for a free quote." },
+          "acceptedAnswer": { "@type": "Answer", "text": "Pricing is scoped around page count, content depth, design complexity, integrations, SEO requirements, and launch timeline." },
         },
         {
           "@type": "Question",
@@ -306,12 +348,12 @@ export default function Home() {
         {
           "@type": "Question",
           "name": "Can I see examples of websites built by Lorvix Solutions?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes! Visit our portfolio page to see live websites we've built for businesses like Pavithra Travels, Spectrum Cutting Tools, and JS Engineering." },
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our portfolio includes live websites such as Pavithra Travels, Spectrum Cutting Tools, Pixel Frames, and NanoTech PVD." },
         },
         {
           "@type": "Question",
-          "name": "Does Lorvix Solutions serve clients outside Chennai?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. We serve clients across Tamil Nadu, India, and the United States. All communication is handled via WhatsApp, email, and video calls." },
+          "name": "Does Lorvix Solutions work with remote clients?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Projects can be handled remotely through WhatsApp, email, calls, and shared reviews." },
         },
       ],
     },
@@ -320,53 +362,53 @@ export default function Home() {
   return (
     <div className="lx-root min-h-screen bg-white">
       <SEOHead
-        title="Lorvix Solutions | Professional Web & Custom Software Development"
-        description="Build high-performance, mobile-friendly websites and scalable software platforms tailored for growth. Global tech delivery engineering standards based in Chennai."
+        title="Lorvix Solutions | Global Web Development Agency for B2B Companies"
+        description="Global web development agency for startups, small corporates, and manufacturing companies. Professional websites, B2B portals, MVPs, and custom web tools."
         canonical="https://lorvixsolutions.in/"
-        keywords="web development company Chennai, custom software solutions, business website development, UI UX design agency"
+        keywords="global web development agency, B2B website development, MVP web development, corporate website redesign, manufacturing website development"
         schema={homeSchema}
       />
       <Header />
 
       <main>
         {/* ════ HERO ════ */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50/60 to-violet-50 pt-24 pb-20">
+        <section className="relative overflow-hidden bg-white pt-7 pb-10 lg:pt-8 lg:pb-12">
 
         {/* Decorative blobs */}
-        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full opacity-30 pointer-events-none"
+        <div className="hidden absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full opacity-30 pointer-events-none"
           style={{ background: 'radial-gradient(circle,#93c5fd #c4b5fd 60%,transparent 80%)' }} />
-        <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full opacity-20 pointer-events-none"
+        <div className="hidden absolute bottom-0 left-0 w-80 h-80 rounded-full opacity-20 pointer-events-none"
           style={{ background: 'radial-gradient(circle,#bfdbfe,transparent 70%)' }} />
 
         {/* Floating badges (decorative) */}
-        <div className="lx-float absolute top-28 right-[5%] hidden lg:flex items-center gap-2 bg-white rounded-xl px-4 py-2.5 shadow-lg shadow-blue-100 border border-blue-100 text-sm font-semibold text-slate-700 z-10">
+        <div className="absolute top-10 right-[5%] hidden xl:flex items-center gap-2 bg-white rounded-xl px-4 py-2 shadow-sm border border-slate-200 text-sm font-semibold text-slate-700 z-10">
           <span className="text-green-500">✓</span> Global Delivery Standards
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] gap-8 items-center">
 
             {/* Left */}
             <div ref={heroRef} className="lx-hidden">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 text-xs font-bold px-4 py-2 rounded-full mb-6 uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-xs font-bold px-4 py-2 rounded-full mb-4 uppercase tracking-wider">
                 <span className="relative lx-pulse-dot w-2 h-2 rounded-full bg-blue-500 flex-shrink-0" />
-                Chennai Website Development
+                Global Website Studio
               </div>
 
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.08] mb-6 tracking-tight">
-                Websites That Help <br />
-                <span className="lx-grad-text">Customers Contact You.</span>
-              </h1>
+              <h2 className="max-w-[720px] text-4xl md:text-5xl lg:text-[4rem] xl:text-[4.35rem] font-semibold text-slate-950 leading-[1.02] mb-4 tracking-tight">
+                High-Trust Websites <br />
+                <span className="lx-grad-text">Built to Convert.</span>
+              </h2>
 
-              <p className="text-lg md:text-xl text-slate-500 mb-8 max-w-[520px] leading-relaxed">
-                Lorvix Solutions builds <strong>fast, mobile-friendly business websites</strong> with clear service pages, portfolio proof, enquiry forms, and WhatsApp actions for Chennai, India, and remote clients.
+              <p className="text-base md:text-lg text-slate-500 mb-5 max-w-[600px] leading-relaxed">
+                Lorvix Solutions designs <strong>fast, professional websites</strong> with clear positioning, credible proof, and enquiry paths for service brands, B2B teams, and digital products.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-3 mb-8">
+              <div className="flex flex-col sm:flex-row gap-3 mb-5">
                 <Button asChild size="lg"
-                  className="lx-btn-shine text-base font-bold px-8 bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 shadow-xl shadow-blue-200/60 border-0 transition-all duration-300 hover:scale-105 hover:shadow-blue-300/70">
-                  <Link to="/contact">Get Your Website Now <ArrowRight className="ml-2 h-5 w-5" /></Link>
+                  className="text-base font-bold px-8 bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 shadow-xl shadow-blue-200/60 border-0 transition-all duration-300 hover:shadow-blue-300/70">
+                  <Link to="/contact">Request a Website Proposal <ArrowRight className="ml-2 h-5 w-5" /></Link>
                 </Button>
                 <Button asChild variant="outline" size="lg"
                   className="text-base font-semibold px-8 border-2 hover:border-blue-400 hover:text-blue-600 transition-all duration-200">
@@ -374,7 +416,7 @@ export default function Home() {
                 </Button>
               </div>
 
-              <div className="flex flex-wrap gap-5 text-sm text-slate-500">
+              <div className="flex flex-wrap gap-4 text-sm text-slate-500">
                 {['Free consultation', 'No hidden charges', 'Lifetime support'].map(t => (
                   <span key={t} className="flex items-center gap-1.5">
                     <CheckCircle className="h-4 w-4 text-emerald-500" /> {t}
@@ -384,25 +426,25 @@ export default function Home() {
             </div>
 
             {/* Right — stats + contact card */}
-            <div ref={heroRight} className="lx-hidden-right flex flex-col gap-4">
+            <div ref={heroRight} className="lx-hidden-right flex flex-col gap-3">
               {/* Stats */}
-              <div className="bg-white rounded-2xl border border-blue-100 shadow-xl shadow-blue-100/40 p-6">
-                <p className="text-[10px] font-bold uppercase tracking-[.15em] text-slate-400 mb-4">Our Track Record</p>
-                <div className="grid grid-cols-2 gap-3">
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                <p className="text-[10px] font-bold uppercase tracking-[.15em] text-slate-400 mb-3">Our Track Record</p>
+                <div className="grid grid-cols-2 gap-2.5">
                   {[
-                    { icon: <Globe className="h-5 w-5" />, label: 'Live portfolio sites', value: '3' },
-                    { icon: <Star className="h-5 w-5" />, label: 'Industries served', value: '3+' },
+                    { icon: <Globe className="h-5 w-5" />, label: 'Live portfolio sites', value: '4' },
+                    { icon: <Star className="h-5 w-5" />, label: 'Project categories', value: '4' },
                     { icon: <Clock className="h-5 w-5" />, label: 'Average Support Response', value: '2h' },
-                    { icon: <Zap className="h-5 w-5" />, label: 'Weeks to Launch', value: '1–4wk' },
+                    { icon: <Zap className="h-5 w-5" />, label: 'Typical launch range', value: '1-4wk' },
                   ].map((r, i) => (
-                    <div key={i} className="flex items-start gap-3 rounded-xl p-4"
+                    <div key={i} className="flex items-start gap-3 rounded-xl p-3"
                       style={{ background: 'linear-gradient(135deg,#eff6ff,#f5f3ff)' }}>
-                      <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white flex-shrink-0"
+                      <div className="w-9 h-9 rounded-lg flex items-center justify-center text-white flex-shrink-0"
                         style={{ background: 'linear-gradient(135deg,#2563eb,#7c3aed)' }}>
                         {r.icon}
                       </div>
                       <div>
-                        <div className="text-2xl font-extrabold text-slate-900 leading-none" style={{ animation: 'lx-countup .5s ease both', animationDelay: `${i * .1}s` }}>
+                        <div className="text-xl font-extrabold text-slate-900 leading-none" style={{ animation: 'lx-countup .5s ease both', animationDelay: `${i * .1}s` }}>
                           {r.value}
                         </div>
                         <div className="text-[11px] text-slate-500 mt-1 leading-tight">{r.label}</div>
@@ -413,12 +455,12 @@ export default function Home() {
               </div>
 
               {/* Contact card */}
-              <div className="rounded-2xl p-5 text-white" style={{ background: 'linear-gradient(135deg,#2563eb,#7c3aed)' }}>
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 text-slate-950 shadow-sm">
                 <p className="font-bold text-base mb-1">Talk to us directly</p>
-                <p className="text-sm text-blue-100 mb-4">Chennai &amp; USA enquiries welcome — we respond within hours</p>
+                <p className="text-sm text-slate-500 mb-3">Share your scope and we will respond with practical next steps.</p>
                 <div className="flex flex-wrap gap-3">
                   <a href="tel:+919884948383"
-                    className="flex items-center gap-2 bg-white/20 hover:bg-white/30 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200 hover:scale-105">
+                    className="flex items-center gap-2 rounded-lg bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-800 transition-all duration-200 hover:scale-105 hover:bg-slate-200">
                     <Phone className="h-4 w-4" /> +91 98849 48383
                   </a>
                   <a href="https://wa.me/919884948383" target="_blank" rel="noopener noreferrer"
@@ -437,9 +479,9 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div ref={portRef} className="lx-hidden">
             <div className="text-center mb-14">
-              <p className="text-xs font-bold uppercase tracking-[.15em] text-blue-600 mb-3">Real Results · Verified Live Websites</p>
+              <p className="text-xs font-bold uppercase tracking-[.15em] text-blue-600 mb-3">Selected Work</p>
               <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
-                Websites We've Already Delivered
+                Live Projects You Can Inspect
               </h2>
               <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">
                 Not mockups. Not demos. Real businesses with live websites you can open, inspect, and compare before you talk to us.
@@ -501,14 +543,6 @@ export default function Home() {
                 </article>
               ))}
             </div>
-
-            <div className="text-center mt-12">
-              <p className="text-slate-500 text-lg mb-5">Your business could be our next success story.</p>
-              <Button asChild size="lg"
-                className="lx-btn-shine text-base font-bold px-12 bg-gradient-to-r from-blue-600 to-violet-600 hover:opacity-90 shadow-xl shadow-blue-200/60 transition-all hover:scale-105">
-                <Link to="/contact">Start Your Project — Free Quote <ArrowRight className="ml-2 h-5 w-5" /></Link>
-              </Button>
-            </div>
           </div>
         </div>
       </section>
@@ -520,7 +554,7 @@ export default function Home() {
             <div className="text-center mb-14">
               <p className="text-xs font-bold uppercase tracking-[.15em] text-violet-600 mb-3">Why Lorvix Solutions</p>
               <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
-                We Care About Your Business,<br className="hidden md:block" /> Not Just Your Website
+                Built With Restraint,<br className="hidden md:block" /> Designed to Convert
               </h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -543,6 +577,27 @@ export default function Home() {
       {/* ════ SERVICES ════ */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <p className="text-xs font-bold uppercase tracking-[.15em] text-blue-600 mb-3">Global B2B Focus</p>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+              Web Development for Startups, Small Corporates, and Manufacturing Teams
+            </h2>
+            <p className="text-lg text-slate-500 max-w-3xl mx-auto leading-relaxed">
+              Lorvix Solutions supports international clients across the US, UK, Canada, Australia, Europe, and remote-first markets with websites and web tools built for qualified business enquiries.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-20">
+            {targetMarkets.map((market) => (
+              <article key={market.title} className="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white">
+                  {market.icon}
+                </div>
+                <h3 className="mb-3 text-xl font-extrabold text-slate-950">{market.title}</h3>
+                <p className="text-sm leading-relaxed text-slate-500">{market.desc}</p>
+              </article>
+            ))}
+          </div>
+
           <div ref={svcRef} className="lx-hidden">
             <div className="text-center mb-14">
               <p className="text-xs font-bold uppercase tracking-[.15em] text-blue-600 mb-3">Our Services</p>
@@ -562,8 +617,8 @@ export default function Home() {
                   </div>
                   <h3 className="text-2xl font-extrabold text-slate-900 mb-3">Website Development</h3>
                   <p className="text-slate-500 mb-6 leading-relaxed">
-                    <strong>Affordable website design</strong> and professional development for businesses in Chennai, Tamil Nadu, and the USA.
-                    Travel agencies, manufacturers, engineering firms — every industry, built to convert at the <strong>best value</strong>.
+                    <strong>Professional website design</strong> and development for brands that need clarity, speed, trust, and measurable enquiry paths.
+                    Service businesses, B2B teams, creative studios, and product companies all need a site that feels considered.
                   </p>
                   <ul className="space-y-2.5 mb-8">
                     {['Custom design for your industry & brand', 'Mobile-first, blazing fast, Google-ready',
@@ -595,7 +650,7 @@ export default function Home() {
                   </p>
                   <ul className="space-y-2.5 mb-8">
                     {['GST invoicing & expense tracking', 'Profit & Loss (P&L) monitoring',
-                      'Tax liability & vendor dues', 'Built for Indian B2B businesses'].map(f => (
+                      'Tax liability & vendor dues', 'Built for growing B2B teams'].map(f => (
                         <li key={f} className="flex items-center gap-2.5 text-sm text-slate-700">
                           <CheckCircle className="h-4 w-4 text-violet-500 flex-shrink-0" /> {f}
                         </li>
@@ -615,29 +670,23 @@ export default function Home() {
       <section className="py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div ref={ctaRef} className="lx-hidden">
-            <div className="relative overflow-hidden rounded-3xl p-10 md:p-16 text-center shadow-2xl"
-              style={{ background: 'linear-gradient(135deg,#1d4ed8,#6d28d9)' }}>
-              <div className="absolute inset-0 opacity-[.07]"
-                style={{ backgroundImage: 'radial-gradient(circle at 1px 1px,white 1.5px,transparent 0)', backgroundSize: '28px 28px' }} />
-              <div className="absolute -bottom-16 -right-16 w-64 h-64 rounded-full opacity-20"
-                style={{ background: 'radial-gradient(circle,#60a5fa,transparent)' }} />
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm md:p-16">
               <div className="relative">
-                <div className="inline-flex items-center gap-2 bg-white/15 text-white text-xs font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
-                  <span className="relative lx-pulse-dot w-2 h-2 rounded-full bg-white flex-shrink-0" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-blue-700 mb-5">
+                  <span className="relative lx-pulse-dot w-2 h-2 rounded-full bg-blue-600 flex-shrink-0" />
                   Free Website Scope Review
                 </div>
-                <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-5 tracking-tight leading-tight">
-                  Your Business Deserves a Website That Works
+                <h2 className="text-3xl md:text-5xl font-extrabold text-slate-950 mb-5 tracking-tight leading-tight">
+                  Build a Website Buyers Can Trust
                 </h2>
-                <p className="text-lg text-blue-100 mb-10 max-w-2xl mx-auto leading-relaxed">
-                  Every day without a professional website is a day your competitors get the clients that should be yours.
-                  Talk to us today — completely free, zero commitment.
+                <p className="text-lg text-slate-500 mb-10 max-w-2xl mx-auto leading-relaxed">
+                  Send the scope. We will review the structure, pages, content gaps, and realistic launch path before quoting.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button asChild size="lg"
-                    className="bg-white text-blue-700 hover:bg-blue-50 font-extrabold text-base px-10  transition-all hover:scale-105 rounded-xl">
+                    className="bg-gradient-to-r from-blue-600 to-violet-600 text-white hover:opacity-90 font-extrabold text-base px-10 transition-all hover:scale-105 rounded-xl">
                     <Link to="/contact">
-                      Get a Free Quote
+                      Request a Proposal
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </Link>
                   </Button>
@@ -646,7 +695,7 @@ export default function Home() {
                     <MessageCircle className="h-5 w-5" /> WhatsApp Now
                   </a>
                 </div>
-                <p className="text-blue-200 text-sm mt-7">
+                <p className="text-slate-500 text-sm mt-7">
                   <Phone className="inline h-3.5 w-3.5 mr-1" />+91 98849 48383 &nbsp;·&nbsp; +91 72001 59832 &nbsp;·&nbsp; Free consultation
                 </p>
               </div>

@@ -11,8 +11,9 @@ export default function Header() {
 
   const nav = [
     { label: 'Home', href: '/' },
-    { label: 'Web Development', href: '/web-development' },
-    { label: 'Lorvix Billing', href: '/lorvix-billing' },
+    { label: 'Services', href: '/web-development' },
+    { label: 'Website Design', href: '/website-design-agency' },
+    { label: 'Business Sites', href: '/business-website-development' },
     { label: 'Contact', href: '/contact' },
   ];
 
@@ -43,7 +44,7 @@ export default function Header() {
             <span
               className="text-[17px] font-extrabold"
               style={{
-                background: 'linear-gradient(135deg,#2563eb,#7c3aed)',
+                background: '#2563eb',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent'
               }}
@@ -54,7 +55,7 @@ export default function Header() {
 
           {/* Desktop nav */}
           <nav aria-label="Primary navigation" className="hidden md:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-5">
               {nav.map(item => (
                 <li key={item.href}>
                   <Link to={item.href}
@@ -79,7 +80,7 @@ export default function Header() {
             <Button asChild size="sm"
               className="font-bold text-sm px-5 shadow-md transition-all hover:scale-105"
               style={{ background: 'linear-gradient(135deg,#2563eb,#7c3aed)', border: 'none' }}>
-              <Link to="/contact">Get Your Website →</Link>
+              <Link to="/contact">Request Proposal →</Link>
             </Button>
           </div>
 
@@ -114,7 +115,7 @@ export default function Header() {
               <Link to="/contact"
                 className="flex items-center justify-center font-bold text-white py-3 rounded-xl text-sm transition-all hover:opacity-90"
                 style={{ background: 'linear-gradient(135deg,#2563eb,#7c3aed)' }}>
-                Get Your Website →
+                Request Proposal →
               </Link>
             </div>
           </div>

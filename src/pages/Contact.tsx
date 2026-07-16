@@ -88,7 +88,7 @@ const Contact = () => {
     {
       icon: <Mail className="h-5 w-5" />,
       label: "Fastest Response",
-      value: "Submit the form above for your Chennai website quote",
+      value: "Submit the form above for a project proposal",
     },
     {
       icon: <Phone className="h-5 w-5" />,
@@ -99,7 +99,7 @@ const Contact = () => {
     {
       icon: <MapPin className="h-5 w-5" />,
       label: "Office",
-      value: "Chennai, Tamil Nadu",
+      value: "Remote collaboration available",
 
     }
   ];
@@ -116,7 +116,7 @@ const Contact = () => {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "name": "Contact Lorvix Solutions",
-    "description": "Get a free quote for your website development project in Chennai, India, or remote markets. Share your scope and timeline for practical guidance.",
+    "description": "Request a proposal for a global website, MVP, B2B portal, manufacturing website, or custom web software project. Share your scope and timeline for practical guidance.",
     "url": "https://lorvixsolutions.in/contact",
     "mainEntity": {
       "@id": "https://lorvixsolutions.in/#organization"
@@ -126,10 +126,10 @@ const Contact = () => {
   return (
     <div className="lx-root min-h-screen bg-white">
       <SEOHead 
-        title="Contact Lorvix Solutions | Chennai Website Quote"
-        description="Submit your project requirements and get a Chennai website quote within 24 hours. We review your scope, timeline, and business goals before quoting."
+        title="Contact Lorvix Solutions | Request a Global Web Development Proposal"
+        description="Request a proposal for a business website, MVP, B2B portal, manufacturing website, or custom web tool. We review scope, timeline, and goals before quoting."
         canonical="https://lorvixsolutions.in/contact"
-        keywords="Chennai website quote, website design Chennai, emailjs contact form, hire web developer Chennai, web development quote Chennai"
+        keywords="request web development proposal, global web development quote, B2B portal development proposal, MVP development quote, manufacturing website quote"
         schema={contactSchema}
       />
       <Header />
@@ -139,7 +139,7 @@ const Contact = () => {
       <section className="py-20 bg-gradient-hero">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
-            Get Your Business <span className="bg-gradient-primary bg-clip-text text-transparent">Online in Chennai</span>
+            Request a <span className="bg-gradient-primary bg-clip-text text-transparent">Website Proposal</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
             Submit your project requirements for a practical quote. We review your goals, timeline, and budget before suggesting the right website structure.
@@ -241,7 +241,7 @@ const Contact = () => {
                       "Sending..."
                     ) : (
                       <>
-                        Submit for Fast Quote
+                        Submit Project Details
                         <Send className="ml-2 h-5 w-5" />
                       </>
                     )}

@@ -7,9 +7,8 @@ import Home from "./pages/Home";
 import Software from "./pages/lorvix-billing";
 import WebDevelopment from "./pages/WebDevelopment";
 import {
-  BusinessWebsiteDesignChennai,
-  WebDesignCompanyChennai,
-  WebsiteDesignCostChennai,
+  BusinessWebsiteDevelopment,
+  WebsiteDesignAgency,
 } from "./pages/SEOLandingPages";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
@@ -66,9 +65,8 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/web-development" element={<WebDevelopment />} />
-          <Route path="/web-design-company-chennai" element={<WebDesignCompanyChennai />} />
-          <Route path="/website-design-cost-chennai" element={<WebsiteDesignCostChennai />} />
-          <Route path="/business-website-design-chennai" element={<BusinessWebsiteDesignChennai />} />
+          <Route path="/website-design-agency" element={<WebsiteDesignAgency />} />
+          <Route path="/business-website-development" element={<BusinessWebsiteDevelopment />} />
           <Route path="/lorvix-billing" element={<Software />} />
           <Route path="/contact" element={<Contact />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

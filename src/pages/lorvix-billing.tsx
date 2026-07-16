@@ -35,7 +35,7 @@ const Software = () => {
       "alternateName": ["Lorvix Billing", "Lorvix Billing Software", "Lorvix Billing accounting software", "Lorvix invoice software", "Lorvix GST billing software"],
       "applicationCategory": "BusinessApplication, AccountingApplication, FinancialApplication",
       "operatingSystem": "Web",
-      "description": "Lorvix Billing is professional invoice software and billing software for small businesses in India. Create GST invoices, track expenses, monitor profit & loss, and calculate tax liability efficiently.",
+      "description": "Lorvix Billing is professional invoice software and billing software for small businesses. Create GST invoices, track expenses, monitor profit & loss, and calculate tax liability efficiently.",
       "brand": {
         "@type": "Brand",
         "name": "Lorvix Solutions"
@@ -121,7 +121,7 @@ const Software = () => {
     'Know instantly which invoices are pending or paid',
     'Access your business data securely from anywhere',
     'Generate professional PDF invoices for every client',
-    'Built specifically for Indian small businesses',
+    'Built specifically for growing small businesses',
   ];
 
   const plans = [
@@ -221,7 +221,7 @@ const Software = () => {
     },
     {
       q: 'Does Lorvix Billing support GST billing and tax calculations?',
-      a: 'Yes. Lorvix Billing is optimized for Indian businesses. You can create GST-compliant invoices and automatically calculate your GST tax liability based on sales and expenses.',
+      a: 'Yes. Lorvix Billing supports GST-compliant invoices and automatically calculates GST tax liability based on sales and expenses.',
     },
     {
       q: 'Can I track business profit and loss (P&L)?',
@@ -243,7 +243,7 @@ const Software = () => {
         title="Free GST Billing Software with Expense & Due Tracking | Lorvix Billing"
         description="Lorvix Billing provides streamlined invoice management, expense tracking, and tax liability calculation for growing businesses. Create GST invoices and manage finances with ease."
         canonical="https://lorvixsolutions.in/lorvix-billing"
-        keywords="Lorvix Billing, affordable invoice software, budget-friendly billing software, GST billing software, business accounting tool, profit loss tracking software, expense management India, tax liability calculator, professional billing software India, cost-effective accounting system"
+        keywords="Lorvix Billing, affordable invoice software, budget-friendly billing software, GST billing software, business accounting tool, profit loss tracking software, expense management, tax liability calculator, professional billing software, cost-effective accounting system"
         schema={softwareSchema}
       />
       <Header />
@@ -361,7 +361,7 @@ const Software = () => {
                 Everything Your Business Needs
               </h2>
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                Built for Indian businesses that want clear invoicing, structured billing, and
+                Built for small businesses that want clear invoicing, structured billing, and
                 smarter payment tracking.
               </p>
             </div>

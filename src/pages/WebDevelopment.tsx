@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import ptlogo from '../assets/pt-160.png';
 import sclogo from '../assets/sc-160.png';
-import jslogo from '../assets/js-160.png';
 import webPortfolioImage from '../assets/web-portfolio.jpg';
 
 function useReveal() {
@@ -36,9 +35,9 @@ const portfolio = [
     name: 'Pavithra Travels',
     url: 'https://pavithratravels.com',
     industry: 'Travel & Tourism',
-    location: 'Chennai, Tamil Nadu',
-    desc: 'A travel agency website that showcases tour packages, captures visitor details, and drives booking enquiries — 24 hours a day, without manual effort.',
-    outcome: 'Online presence generating enquiries around the clock',
+    location: 'Travel services',
+    desc: 'A travel website with package pages, enquiry flows, and mobile-first layouts designed to convert trip research into booking conversations.',
+    outcome: 'Clear travel enquiries through a focused web presence',
     built: ['Responsive tour package listings','Multi-destination image showcase','WhatsApp one-tap integration','Mobile-first, fast-loading pages','Google-indexed content structure'],
     grad: 'linear-gradient(135deg,#1d4ed8 0%,#0ea5e9 100%)',
     accent: '#2563eb', check: '#60a5fa', init: 'PT',
@@ -50,9 +49,9 @@ const portfolio = [
     name: 'Spectrum Cutting Tools',
     url: 'https://spectrumcuttingtools.com',
     industry: 'Industrial Manufacturing · B2B',
-    location: 'Tamil Nadu',
-    desc: 'A B2B product catalogue website for a precision cutting tools manufacturer — professional, credible, and built to attract wholesale buyers across India.',
-    outcome: 'B2B platform driving wholesale buyer enquiries across India',
+    location: 'Industrial catalogue',
+    desc: 'A B2B catalogue website that presents industrial products clearly for buyers, dealers, and procurement teams.',
+    outcome: 'Structured product discovery for serious buyers',
     built: ['Full product catalogue with categories','Professional brand identity design','B2B enquiry & quote request forms','Optimised for industry search terms','Trust-building about & certification sections'],
     grad: 'linear-gradient(135deg,#6d28d9 0%,#a855f7 100%)',
     accent: '#7c3aed', check: '#c084fc', init: 'SC',
@@ -61,18 +60,55 @@ const portfolio = [
     logoHeight: 129,
   },
   {
-    name: 'JS Engineering',
-    url: 'https://jsenggineering.in',
-    industry: 'Engineering Services',
-    location: 'Tamil Nadu',
-    desc: 'An authority-building website for an engineering firm — showcasing expertise, project history, and technical credentials to convert visitors into clients.',
-    outcome: 'Authority website that turns visitors into qualified leads',
-    built: ['Services & expertise showcase','Project portfolio with outcomes','Client lead capture forms','Professional typography & layout','Location & contact integration'],
-    grad: 'linear-gradient(135deg,#1e40af 0%,#3b82f6 100%)',
-    accent: '#1d4ed8', check: '#93c5fd', init: 'JS',
-    logo: jslogo,
-    logoWidth: 120,
-    logoHeight: 180,
+    name: 'Pixel Frames',
+    url: 'https://pixelframes.co.in',
+    industry: 'Creative Services',
+    location: 'Portfolio website',
+    desc: 'A clean portfolio-led website that helps a creative brand present services, visuals, and enquiry paths with confidence.',
+    outcome: 'Portfolio-first experience for brand trust',
+    built: ['Portfolio structure','Service positioning','Fast mobile pages','Enquiry flow','Professional visual presentation'],
+    grad: 'linear-gradient(135deg,#0f172a 0%,#2563eb 100%)',
+    accent: '#2563eb', check: '#60a5fa', init: 'PF',
+    logo: 'https://pixelframes.co.in/favicon.ico',
+    logoWidth: 96,
+    logoHeight: 96,
+  },
+  {
+    name: 'NanoTech PVD',
+    url: 'https://nanotechpvd.in',
+    industry: 'Industrial Coatings',
+    location: 'Technical service website',
+    desc: 'A focused industrial website that explains coating services, technical capability, and lead paths for commercial buyers.',
+    outcome: 'Technical service clarity for B2B enquiries',
+    built: ['Service pages','Industrial positioning','Buyer-focused copy','Mobile-ready layout','Clear contact paths'],
+    grad: 'linear-gradient(135deg,#0f766e 0%,#0f172a 100%)',
+    accent: '#0f766e', check: '#14b8a6', init: 'NT',
+    logo: 'https://nanotechpvd.in/favicon.ico',
+    logoWidth: 96,
+    logoHeight: 96,
+  },
+];
+
+const globalTrust = [
+  {
+    icon: <Clock className="h-6 w-6" />,
+    title: 'Timezone overlap management',
+    desc: 'We plan working windows for US, UK, Canada, Australia, and Europe with async updates, milestone reviews, and written next steps.',
+  },
+  {
+    icon: <MessageCircle className="h-6 w-6" />,
+    title: 'English-fluent communication',
+    desc: 'Clear business English, direct project discussion, practical status updates, and no confusing handoffs between sales and delivery.',
+  },
+  {
+    icon: <Shield className="h-6 w-6" />,
+    title: 'IP protection and confidentiality',
+    desc: 'NDA-ready collaboration, client-owned source code, secure credential handling, and controlled access to project materials.',
+  },
+  {
+    icon: <Search className="h-6 w-6" />,
+    title: 'Corporate and industrial security',
+    desc: 'HTTPS-ready builds, protected admin areas, role-aware workflows, backup planning, form security, and privacy-conscious data handling.',
   },
 ];
 
@@ -97,6 +133,7 @@ export default function WebDevelopment() {
   const port1    = useReveal();
   const port2    = useReveal();
   const port3    = useReveal();
+  const port4    = useReveal();
   const svcRef   = useReveal();
   const procRef  = useReveal();
   const ctaRef   = useReveal();
@@ -105,21 +142,31 @@ export default function WebDevelopment() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "name": "Website Development for Business Enquiries",
+      "name": "Global Web Development Services for Startups, Corporates, and Manufacturers",
       "provider": { "@id": "https://lorvixsolutions.in/#organization" },
-      "description": "Website development services for businesses that need fast mobile pages, clear service structure, enquiry forms, WhatsApp actions, and practical SEO foundations.",
-      "areaServed": ["Worldwide"],
+      "description": "International web development services for startups, small corporates, and manufacturing companies that need professional websites, MVPs, B2B portals, workflow tools, and practical SEO foundations.",
+      "areaServed": ["United States", "United Kingdom", "Canada", "Australia", "Europe", "Worldwide"],
+      "audience": [
+        { "@type": "BusinessAudience", "name": "Tech founders and startup teams" },
+        { "@type": "BusinessAudience", "name": "Small corporate marketing and operations teams" },
+        { "@type": "BusinessAudience", "name": "Manufacturing companies and B2B operations teams" }
+      ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Global Web Solutions",
-        "itemListElement": services.map((s, i) => ({
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": s.title,
-            "description": s.desc
-          }
-        }))
+        "name": "Global B2B Web Development Services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "MVP web development", "description": "Rapid MVP websites, SaaS dashboards, landing pages, and founder-ready product workflows." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corporate website redesign", "description": "Professional redesigns, service pages, security foundations, and conversion-focused corporate websites." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Manufacturing website and B2B portal development", "description": "Product catalogues, RFQ workflows, client portals, inventory web tools, and operational dashboards." } },
+          ...services.map((s) => ({
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": s.title,
+              "description": s.desc
+            }
+          }))
+        ]
       }
     },
     {
@@ -140,40 +187,40 @@ export default function WebDevelopment() {
   return (
     <div className="lx-root min-h-screen bg-white">
       <SEOHead 
-        title="Web Design Company in Chennai | Website Development Services"
-        description="Lorvix Solutions is a Chennai web design and website development company serving India, USA, and worldwide clients with fast, SEO-ready websites and live portfolio proof."
+        title="Global Web Development Services | B2B Websites, MVPs & Portals"
+        description="International web development services for startups, small corporates, and manufacturing companies needing websites, MVPs, B2B portals, and secure web tools."
         canonical="https://lorvixsolutions.in/web-development"
-        keywords="web design company in Chennai, web development company in Chennai, website designers in Chennai, website development services Chennai, ecommerce website design Chennai, affordable web design services Chennai, corporate website design company Chennai, mobile responsive web design Chennai"
+        keywords="global web development services, MVP web development agency, B2B customer portal development, corporate website redesign agency, manufacturing website development company"
         schema={webDevSchema}
       />
       <Header />
       <main>
 
       {/* ════ HERO ════ */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50/60 to-violet-50 pt-24 pb-20">
-        <div className="absolute -top-40 -right-40 w-[580px] h-[580px] rounded-full opacity-25 pointer-events-none"
+      <section className="relative overflow-hidden bg-white pt-10 pb-12 lg:pt-12 lg:pb-14">
+        <div className="hidden absolute -top-40 -right-40 w-[580px] h-[580px] rounded-full opacity-25 pointer-events-none"
           style={{ background:'radial-gradient(circle,#93c5fd,#c4b5fd 60%,transparent 80%)' }} />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.85fr)] gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.85fr)] gap-10 items-center">
           <div ref={h1Ref} className="lx-hidden max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 text-xs font-bold px-4 py-2 rounded-full mb-6 uppercase tracking-wider">
               <span className="relative lx-pulse-dot w-2 h-2 rounded-full bg-blue-500 flex-shrink-0" />
-              Scalable Digital Solutions
+              Global Website Design
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.08] mb-6 tracking-tight">
-              Business Websites <span className="lx-grad-text">Built for Enquiries</span>
+            <h1 className="text-4xl md:text-5xl lg:text-[4.5rem] font-semibold text-slate-950 leading-[1] mb-5 tracking-tight">
+              Strategic Websites <span className="lx-grad-text">Built to Convert</span>
             </h1>
 
-            <p className="text-lg md:text-xl text-slate-500 mb-8 max-w-[480px] leading-relaxed">
-              We build <strong>fast, mobile-first websites</strong> that explain your services clearly, earn trust quickly, and make it easy for customers to call, WhatsApp, or request a quote.
+            <p className="text-lg md:text-xl text-slate-500 mb-7 max-w-[520px] leading-relaxed">
+              We build <strong>fast, professional websites</strong> that explain your offer clearly, support global search visibility, and make it easy for qualified buyers to start a conversation.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 mb-8">
               <Button asChild size="lg"
-                className="bg-white text-blue-700 hover:bg-blue-50 font-extrabold text-base px-10  transition-all hover:scale-105 rounded-xl">
-                <Link to="/contact">Get a Free Quote <ArrowRight className="ml-2 h-5 w-5" /></Link>
+                className="bg-gradient-to-r from-blue-600 to-violet-600 text-white hover:opacity-90 font-extrabold text-base px-10 transition-all hover:scale-105 rounded-xl shadow-xl shadow-blue-200/60">
+                <Link to="/contact">Request a Proposal <ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
               <a href="https://wa.me/919884948383" target="_blank" rel="noopener noreferrer"
                 className="lx-wa-btn inline-flex items-center justify-center gap-2 border-2 border-emerald-400 text-emerald-700 hover:bg-emerald-50 font-bold text-base px-8 py-3 rounded-lg transition-all">
@@ -192,8 +239,8 @@ export default function WebDevelopment() {
 
           <div className="hidden lg:block">
             <div className="relative">
-              <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-200/70 via-white to-violet-200/70 blur-2xl opacity-80" />
-              <div className="relative overflow-hidden rounded-3xl border border-white/80 bg-white shadow-2xl shadow-blue-200/50">
+              <div className="hidden absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-200/70 via-white to-violet-200/70 blur-2xl opacity-80" />
+              <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
                 <img
                   src={webPortfolioImage}
                   alt="Lorvix Solutions website portfolio preview"
@@ -217,17 +264,16 @@ export default function WebDevelopment() {
             <div>
               <p className="text-xs font-bold uppercase tracking-[.15em] text-blue-600 mb-3">Plan your website</p>
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
-                Helpful guides for Chennai businesses
+                Strategy guides for serious website projects
               </h2>
               <p className="text-slate-500 leading-relaxed">
-                If you are comparing agencies, planning a budget, or checking whether your industry needs a specific website structure, these pages give Chennai and worldwide clients a clearer starting point.
+                If you are comparing agencies, planning a budget, or checking whether your industry needs a specific website structure, these guides give you a clearer starting point.
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
-                ['Web Design Chennai', '/web-design-company-chennai', 'How we build credible websites for local business enquiries.'],
-                ['Website Cost', '/website-design-cost-chennai', 'What affects pricing, packages, redesigns, and e-commerce scope.'],
-                ['Business Websites', '/business-website-design-chennai', 'Website structures for travel, manufacturing, clinics, retail, and more.'],
+                ['Website Strategy', '/website-design-agency', 'How we plan credible websites for qualified enquiries.'],
+                ['Business Websites', '/business-website-development', 'Website structures for services, B2B, creative brands, and more.'],
               ].map(([title, href, text]) => (
                 <Link key={href} to={href} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-md shadow-slate-100 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-100">
                   <h3 className="text-lg font-extrabold text-slate-900 mb-2">{title}</h3>
@@ -258,9 +304,9 @@ export default function WebDevelopment() {
 
           <div className="space-y-10">
             {portfolio.map((p, i) => {
-              const ref = [port1, port2, port3][i];
+              const ref = [port1, port2, port3, port4][i];
               return (
-                <div key={i} ref={ref} className="lx-hidden group rounded-3xl border-2 border-slate-100 overflow-hidden bg-white transition-all duration-300 hover:border-blue-200 hover:shadow-2xl hover:shadow-blue-100/50">
+                <div key={i} ref={ref} className="lx-hidden group rounded-2xl border border-slate-200 overflow-hidden bg-white transition-all duration-300 hover:border-slate-300 hover:shadow-lg">
                   <div className="grid grid-cols-1 lg:grid-cols-5">
                     {/* Visual */}
                     <div className="lg:col-span-2 min-h-[240px] flex flex-col items-center justify-center relative overflow-hidden p-10"
@@ -321,16 +367,41 @@ export default function WebDevelopment() {
           </div>
 
           <div className="text-center mt-14">
-            <p className="text-lg text-slate-500 mb-5">Ready to join our portfolio?</p>
+            <p className="text-lg text-slate-500 mb-5">Ready to build something credible?</p>
             <Button asChild size="lg"
               className="lx-btn-shine text-base font-bold px-12 bg-gradient-to-r from-blue-600 to-violet-600 hover:opacity-90 shadow-xl shadow-blue-200/60 transition-all hover:scale-105">
-              <Link to="/contact">Let's Build Your Website <ArrowRight className="ml-2 h-5 w-5" /></Link>
+              <Link to="/contact">Request a Website Proposal <ArrowRight className="ml-2 h-5 w-5" /></Link>
             </Button>
           </div>
         </div>
       </section>
 
       {/* ════ SERVICES ════ */}
+      <section className="py-24 bg-slate-50" aria-label="International project trust and security">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <p className="text-xs font-bold uppercase tracking-[.15em] text-blue-600 mb-3">Built for Global Clients</p>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+              International Web Development Without Local Agency Overhead
+            </h2>
+            <p className="text-lg text-slate-500 max-w-3xl mx-auto leading-relaxed">
+              Lorvix Solutions supports startups, small corporates, and manufacturing companies in the US, UK, Canada, Australia, Europe, and remote-first markets with clear delivery standards.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {globalTrust.map((item) => (
+              <article key={item.title} className="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white">
+                  {item.icon}
+                </div>
+                <h3 className="mb-3 text-xl font-extrabold text-slate-950">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-slate-500">{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="py-24" style={{ background:'linear-gradient(135deg,#f0f7ff,#f5f3ff)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div ref={svcRef} className="lx-hidden">
@@ -395,31 +466,28 @@ export default function WebDevelopment() {
       <section className="py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div ref={ctaRef} className="lx-hidden">
-            <div className="relative overflow-hidden rounded-3xl p-10 md:p-16 text-center shadow-2xl"
-              style={{ background:'linear-gradient(135deg,#1d4ed8,#6d28d9)' }}>
-              <div className="absolute inset-0 opacity-[.07]"
-                style={{ backgroundImage:'radial-gradient(circle at 1px 1px,white 1.5px,transparent 0)', backgroundSize:'28px 28px' }} />
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm md:p-16">
               <div className="relative">
                 <Star className="h-10 w-10 mx-auto mb-4" style={{ color:'#fde68a', fill:'#fde68a' }} />
-                <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-5 tracking-tight">
-                  Ready to Get Online?
+                <h2 className="text-3xl md:text-5xl font-extrabold text-slate-950 mb-5 tracking-tight">
+                  Ready for a sharper web presence?
                 </h2>
-                <p className="text-lg text-blue-100 mb-3 max-w-2xl mx-auto leading-relaxed">
-                  Our slots fill fast. Get a free consultation today — we'll tell you exactly what your website will look like, what it'll cost, and when it'll be live.
+                <p className="text-lg text-slate-500 mb-3 max-w-2xl mx-auto leading-relaxed">
+                  Share your scope and we will map the pages, structure, content gaps, and realistic launch path before quoting.
                 </p>
-                <p className="text-blue-300 text-sm mb-10">No jargon. No hidden fees. Straight answers.</p>
+                <p className="text-slate-500 text-sm mb-10">Clear scope. Practical timeline. Measured execution.</p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button asChild size="lg"
-                    className="bg-white text-blue-700 hover:bg-blue-50 font-extrabold text-base px-10  transition-all hover:scale-105 rounded-xl">
-                    <Link to="/contact">Get a Free Quote <ArrowRight className="ml-2 h-5 w-5" /></Link>
+                    className="bg-gradient-to-r from-blue-600 to-violet-600 text-white hover:opacity-90 font-extrabold text-base px-10 transition-all hover:scale-105 rounded-xl">
+                    <Link to="/contact">Request a Proposal <ArrowRight className="ml-2 h-5 w-5" /></Link>
                   </Button>
                   <a href="https://wa.me/919884948383" target="_blank" rel="noopener noreferrer"
                     className="lx-wa-btn inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-base px-10 py-3 rounded-lg shadow-xl transition-colors">
                     <MessageCircle className="h-5 w-5" /> WhatsApp Now
                   </a>
                 </div>
-                <p className="text-blue-300 text-sm mt-7">
-                  <Phone className="inline h-3.5 w-3.5 mr-1" />+91 98849 48383 · +91 72001 59832 · Chennai, Tamil Nadu
+                <p className="text-slate-500 text-sm mt-7">
+                  <Phone className="inline h-3.5 w-3.5 mr-1" />+91 98849 48383 · +91 72001 59832 · Remote collaboration available
                 </p>
               </div>
             </div>

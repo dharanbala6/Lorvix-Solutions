@@ -1,17 +1,27 @@
 {
   "name": "Lorvix Solutions",
   "short_name": "Lorvix",
-  "description": "Professional Web and Custom Software Development",
+  "description": "Global web development agency for professional websites, MVPs, B2B portals, and custom web tools.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#ffffff",
   "theme_color": "#2563eb",
+  "categories": ["business", "productivity", "technology"],
   "icons": [
     {
       "src": "/logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "/logo-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

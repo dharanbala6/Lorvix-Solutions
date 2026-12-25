@@ -4,7 +4,36 @@ import { faqSchema, markets, origin, provider } from '@/lib/structuredData'
 import { businessFaq, designFaq } from '@/lib/faq'
 
 const guides = {
+  'shopify-development': {
+    title: 'Shopify Store Setup & Migration | Lorvix Solutions',
+    description: 'Plan your Shopify store, theme, collections, migration, payments and shipping. See what affects setup costs and request a custom estimate.',
+    heading: 'Shopify store setup and migration',
+    intro: 'Launching a clothing store or moving an existing shop? We organise products into collections, build size and colour choices into the theme and test the path from product page to checkout.',
+    client: 'Pixel Frames',
+    domain: 'pixelframes.co.in',
+    preview: 'pixelframes',
+    caption: 'An example of our e-commerce work. Pixel Frames groups prints and frames by format. A clothing shop can use the same approach for fit, fabric and occasion.',
+    cta: 'Get a store setup estimate',
+    scope: 'Send a product count, a sample spreadsheet, photos, brand files and shipping regions. We agree on templates, migration and integrations before quoting. Shopify subscriptions, paid apps, licences and transaction fees are separate from development.',
+    topics: [
+      ['Collections and variants', 'A shirt in three colours and four sizes can have twelve stock records. We map each SKU to an image, price and available quantity before importing the catalogue.'],
+      ['Moving an existing store', 'We inventory products, collections and old links, agree which data to migrate and test a sample import. We map changed URLs to their closest replacement.'],
+      ['Checkout and handover', 'You choose providers and own the accounts. We configure agreed payment and delivery options, check a test order and show your team how to edit a product and fulfil an order.'],
+    ],
+    faq: [
+      {
+        q: 'How much does it cost to set up a Shopify store?',
+        a: 'We quote after reviewing the number of products and variants, your theme, the quality of the catalogue data and any systems that need connecting. A store using an existing theme and prepared product files needs different work from a migration with custom templates and stock synchronisation.',
+      },
+      {
+        q: 'Can I keep my domain when moving to Shopify?',
+        a: 'You can generally keep your domain if you control its settings. We review the current domain records, identify email settings that must stay in place and map old product links to their new destinations. Your team checks the store before approving the switch.',
+      },
+    ],
+  },
   'website-design-agency': {
+    cta: 'Request a redesign quote',
+    scope: 'Send your current domain and key pages. We list URLs to keep, map redirects for changed paths and review layouts with you before launch. Page templates and content migration affect the quote. Hosting, licences and new copy are separate unless included. You own the custom files at handover.',
     title: 'Website Design & Redesign Studio | Lorvix Solutions',
     description:
       'Explore custom website design and redesign for growing businesses. See how Lorvix planned the Pixel Frames store and request a design quote.',
@@ -33,6 +62,8 @@ const guides = {
     faq: designFaq,
   },
   'business-website-development': {
+    cta: 'Request a catalogue website quote',
+    scope: 'Send one sample specification sheet and a typical enquiry. We agree on filters, compare a sample product page with your data and test the quote request before rollout. Product families, document preparation and integrations affect cost. Data cleanup and CRM licences require separate agreement.',
     title: 'B2B & Manufacturing Website Development | Lorvix',
     description:
       'Explore manufacturing websites, product catalogues and quote forms. See the Nanotech PVD project and discuss your B2B website with Lorvix.',
@@ -61,6 +92,8 @@ const guides = {
     faq: businessFaq,
   },
   'web-development': {
+    cta: 'Discuss a software project',
+    scope: 'Show us one workflow and the systems involved. We agree on access rules, test a working version with your team and quote based on roles, integrations and data migration. Third-party licences and ongoing hosting are separate unless specified.',
     title: 'Custom Web Development & ERP Systems | Lorvix Solutions',
     description:
       'Plan custom software, customer portals and ERP integrations with Lorvix Solutions. Explore workflow examples and discuss your requirements.',
@@ -99,7 +132,15 @@ const guides = {
   },
 }
 
-export default function ServicePage({ slug }: { slug: keyof typeof guides }) {
+type ServiceSlug = keyof typeof guides
+const related: Record<ServiceSlug, ServiceSlug[]> = {
+  'business-website-development': ['web-development', 'website-design-agency'],
+  'shopify-development': ['website-design-agency', 'web-development'],
+  'website-design-agency': ['business-website-development', 'shopify-development'],
+  'web-development': ['shopify-development', 'business-website-development'],
+}
+
+export default function ServicePage({ slug }: { slug: ServiceSlug }) {
   const guide = guides[slug]
   const url = origin + '/' + slug
   const service = {
@@ -109,7 +150,6 @@ export default function ServicePage({ slug }: { slug: keyof typeof guides }) {
     description: guide.description,
     provider,
     areaServed: markets,
-    offers: { '@type': 'Offer', url: origin + '/contact', seller: provider, name: guide.heading },
   }
   return (
     <main>
@@ -117,14 +157,21 @@ export default function ServicePage({ slug }: { slug: keyof typeof guides }) {
         title={guide.title}
         description={guide.description}
         canonical={url}
-        schema={[service, faqSchema(guide.faq)]}
+        schema={[service, faqSchema(guide.faq), {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
+            { '@type': 'ListItem', position: 2, name: guide.heading, item: url },
+          ],
+        }]}
       />
       <section className="wrap split guide-intro">
         <div>
+          <nav aria-label="Breadcrumb" className="mb-4"><a className="text-link" href="/">Home</a> / {guide.heading}</nav>
           <h1>{guide.heading}</h1>
           <p>{guide.intro}</p>
-          <a className="action" href="/contact">
-            Discuss your project
+          <a className="action" href={`/contact?service=${slug}#project-form`}>
+            {guide.cta}
           </a>
         </div>
         <figure>
@@ -160,8 +207,21 @@ export default function ServicePage({ slug }: { slug: keyof typeof guides }) {
         </div>
       </section>
       <section className="wrap questions guide-questions">
+        <h2>What affects your quote?</h2>
+        <p className="max-w-3xl mb-6">{guide.scope}</p>
+        <a className="text-link inline-block mb-12" href={'/contact?service=' + slug + '#project-form'}>{guide.cta}</a>
         <h2>Frequently asked questions</h2>
         <FAQ items={guide.faq} />
+        <nav aria-label="Related services" className="mt-12 border-t pt-8">
+          <h2>Related services</h2>
+          <ul className="grid gap-5 md:grid-cols-2">
+            {related[slug].map(path => (
+              <li key={path}>
+                <a className="text-link" href={'/' + path}>{guides[path].heading}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </section>
     </main>
   )

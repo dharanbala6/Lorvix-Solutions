@@ -1,19 +1,32 @@
 export const origin = 'https://lorvixsolutions.in'
-export const provider = { '@id': origin + '/#organization' }
-export const markets = ['US', 'GB', 'AU', 'EU', 'IN', 'AE', 'NZ']
+export const provider = { '@id': origin }
+export const markets = ['US', 'GB', 'EU', 'AE', 'AU', 'NZ', 'IN']
+const email = 'support@lorvixsolutions.in'
+const telephone = '+91 98849 48383'
 export const organization = {
+  '@type': 'Organization',
   ...provider,
-  '@type': ['Organization', 'ProfessionalService'],
   name: 'Lorvix Solutions',
-  url: origin + '/',
-  logo: origin + '/icon-512.png',
-  image: origin + '/client-work.jpg',
+  url: origin,
+  logo: { '@type': 'ImageObject', url: origin, contentUrl: origin + '/icon-512.png' },
+  image: origin + '/icon-512.png',
   description:
-    'Lorvix Solutions is an India-based studio building websites, Shopify stores, custom software and ERP systems for international businesses.',
-  email: 'support@lorvixsolutions.in',
-  telephone: '+91 98849 48383',
+    'Custom website design, Shopify e-commerce, B2B product catalogues, and ERP software development studio serving businesses in the US, UK, EU, UAE, Australia, and India.',
+  email,
+  telephone,
   address: { '@type': 'PostalAddress', addressCountry: 'IN' },
   areaServed: markets,
+  contactPoint: [
+    { '@type': 'ContactPoint', telephone, email, contactType: 'sales', availableLanguage: ['English'] },
+  ],
+}
+export const professionalService = {
+  ...organization,
+  '@type': 'ProfessionalService',
+  '@id': origin + '/#professional-service',
+  parentOrganization: provider,
+  logo: origin + '/icon-512.png',
+  image: origin + '/client-work.jpg',
   priceRange: 'Custom quote based on project scope',
   knowsAbout: [
     'Web Design',
@@ -49,21 +62,12 @@ export function faqSchema(items: Question[]) {
 
 export function serviceCatalog(services: { name: string; text: string }[]) {
   return {
-    '@type': 'OfferCatalog',
+    '@type': 'ItemList',
     name: 'Website and software services',
-    itemListElement: services.map(({ name, text }) => ({
-      '@type': 'Offer',
-      name,
-      seller: provider,
-      url: origin + '/#enquiry',
-      itemOffered: {
-        '@type': 'Service',
-        name,
-        serviceType: name,
-        description: text,
-        provider,
-        areaServed: markets,
-      },
+    itemListElement: services.map(({ name, text }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: { '@type': 'Service', name, description: text, provider, areaServed: markets },
     })),
   }
 }

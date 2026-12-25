@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet'
-import { organization, website, provider } from '@/lib/structuredData'
+import { organization, professionalService, website, provider } from '@/lib/structuredData'
 
 interface SEOHeadProps {
   title: string
@@ -24,6 +24,7 @@ export default function SEOHead({
   const nodes = schema ? [schema].flat() : []
   const graph = [
     organization,
+    professionalService,
     website,
     {
       '@type': 'WebPage',

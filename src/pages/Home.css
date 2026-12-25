@@ -700,3 +700,12 @@
     gap: 28px;
   }
 }
+
+.contact-page .quote .scope-builder {
+  grid-column: 1 / -1;
+  font-size: .94rem;
+}
+.scope-builder summary { cursor: pointer; color: #004ad8; font-weight: 600; }
+.scope-builder label, .scope-builder p, .scope-builder output { display: block; margin-top: .8rem; }
+.scope-builder button { margin-top: 1rem; }
+.scope-builder output:empty { display: none; }

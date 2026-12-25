@@ -1,6 +1,8 @@
 <IfModule mod_mime.c>
   AddType application/manifest+json .webmanifest
   AddType text/plain .txt
+  AddType application/json .json
+  AddType application/agent-skills+md .md
 </IfModule>
 <IfModule mod_deflate.c>
   <IfModule mod_filter.c>
@@ -14,21 +16,38 @@
   <FilesMatch "\.(png|webp|jpg|ico)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
-  <FilesMatch "\.(html|webmanifest|xml)$">
+  # Only the public, prerendered pages may be shared by a cache.
+  <FilesMatch "^(index|shopify-development|web-development|website-design-agency|business-website-development|privacy-policy|contact)\.html$">
+    Header set Cache-Control "public, max-age=0, s-maxage=300, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(webmanifest|xml|json|md)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteCond %{HTTP_HOST} ^www\.lorvixsolutions\.in$ [NC]
+  # Normalize public page aliases before the host rule to avoid a second hop.
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?lorvixsolutions\.in(?::\d+)?$ [NC]
+  RewriteCond %{THE_REQUEST} "\s/+index\.html[?\s]" [NC]
+  RewriteRule ^index\.html$ https://lorvixsolutions.in/ [R=301,L]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?lorvixsolutions\.in(?::\d+)?$ [NC]
+  RewriteCond %{THE_REQUEST} "\s/+[^? ]+(\.html|/)[?\s]" [NC]
+  RewriteRule ^(shopify-development|web-development|website-design-agency|business-website-development|privacy-policy|contact)(?:\.html|/)$ https://lorvixsolutions.in/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^lorvixsolutions\.in(?::80)?$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
   RewriteRule ^ https://lorvixsolutions.in%{REQUEST_URI} [R=301,L]
-  RewriteRule ^(?:assets/|.*\.(?:js|css|png|jpg|webp|webmanifest|xml|woff2)) - [L,NC]
+  RewriteCond %{HTTP_HOST} ^www\.lorvixsolutions\.in(?::\d+)?$ [NC]
+  RewriteRule ^ https://lorvixsolutions.in%{REQUEST_URI} [R=301,L]
+
+  # Keep local previews on their own host.
   RewriteCond %{THE_REQUEST} "\s/+index\.html[?\s]" [NC]
   RewriteRule ^index\.html$ / [R=301,L]
-  RewriteCond %{THE_REQUEST} "\s/+[^? ]+\.html[?\s]" [NC]
-  RewriteRule ^(web-development|website-design-agency|business-website-development|privacy-policy|contact)\.html$ /$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} "\s/+[^? ]+(\.html|/)[?\s]" [NC]
+  RewriteRule ^(shopify-development|web-development|website-design-agency|business-website-development|privacy-policy|contact)(?:\.html|/)$ /$1 [R=301,L]
 
-  RewriteRule ^(web-development|website-design-agency|business-website-development|privacy-policy|contact)/?$ /$1.html [L]
+  RewriteRule ^(shopify-development|web-development|website-design-agency|business-website-development|privacy-policy|contact)/?$ /$1.html [L]
   ErrorDocument 404 /404.html
 </IfModule>

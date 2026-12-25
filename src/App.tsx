@@ -31,6 +31,7 @@ export default function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/shopify-development" element={<ServicePage slug="shopify-development" />} />
         <Route path="/web-development" element={<ServicePage slug="web-development" />} />
         <Route path="/website-design-agency" element={<ServicePage slug="website-design-agency" />} />
         <Route

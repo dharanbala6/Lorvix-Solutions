@@ -1,8 +1,9 @@
+import { track } from '@/lib/measurement'
 import FAQ from '@/components/FAQ'
 import { homeFaq } from '@/lib/faq'
 import { faqSchema, serviceCatalog, provider } from '@/lib/structuredData'
 import { useFieldErrors } from '@/hooks/useFieldErrors'
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import emailjs from '@emailjs/browser'
 import { Check, MessageCircle, CalendarDays } from 'lucide-react'
 import SEOHead from '@/components/SEOHead'
@@ -56,6 +57,7 @@ const services = [
   },
   {
     name: 'Shopify websites and online stores',
+    href: '/shopify-development',
     text: 'Set up a Shopify store, move your products from another platform or customise your theme, shipping options and payment setup.',
   },
   {
@@ -130,6 +132,7 @@ const empty = { name: '', email: '', project: '', message: '' }
 
 function useQuote() {
   const [fields, setFields] = useState(empty)
+  const pending = useRef(false)
   const [status, setStatus] = useState<'ready' | 'sending' | 'sent' | 'error'>('ready')
   function update(key: keyof typeof empty, value: string) {
     setFields((current) => ({ ...current, [key]: value }))
@@ -137,8 +140,9 @@ function useQuote() {
   }
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (status === 'sending') return
+    if (pending.current) return
     if (!fields.message.trim()) {
+      track('form_error')
       const message = event.currentTarget.querySelector('textarea')!
       message.setCustomValidity('Please describe your project.')
       message.reportValidity()
@@ -146,12 +150,13 @@ function useQuote() {
       return
     }
     setStatus('sending')
+    pending.current = true
     try {
       await emailjs.send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         {
-          businessName: fields.email.split('@')[1],
+          businessName: 'Not specified',
           contactPerson: fields.name.trim(),
           email: fields.email.trim(),
           phone: 'Reply by email',
@@ -160,9 +165,13 @@ function useQuote() {
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
       )
       setFields(empty)
+      track('generate_lead')
       setStatus('sent')
     } catch {
+      track('form_error')
       setStatus('error')
+    } finally {
+      pending.current = false
     }
   }
   return { fields, status, update, send }
@@ -446,6 +455,14 @@ export default function Home() {
           </p>
         </section>
         <section id="process" className="wrap block-space">
+          <div id="about" className="mb-10 max-w-3xl">
+            <h2>About Lorvix Solutions</h2>
+            <p>
+              We’re a website and software studio based in India. We work remotely with business owners
+              and operations teams. Review the build through a live link, share feedback in your time zone
+              and discuss handover with us at <a className="text-link" href="mailto:support@lorvixsolutions.in">support@lorvixsolutions.in</a>.
+            </p>
+          </div>
           <h2>How we work</h2>
           <ol className="grid md:grid-cols-3 gap-8">
             {steps.map(([title, body], i) => (

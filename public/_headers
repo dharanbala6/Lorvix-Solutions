@@ -31,3 +31,10 @@
 
 /robots.txt
   Cache-Control: public, max-age=3600
+
+/.well-known/ard.json
+  Content-Type: application/json
+  Cache-Control: no-cache
+
+/project-brief.md
+  Content-Type: application/agent-skills+md

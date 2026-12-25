@@ -7,7 +7,7 @@
 - [Custom website design](https://lorvixsolutions.in/website-design-agency): business websites, landing pages, redesigns and maintenance.
 - [Business website development](https://lorvixsolutions.in/business-website-development): industrial websites, B2B product catalogues and quote forms.
 - [Web development](https://lorvixsolutions.in/web-development): MVPs, customer portals, workflow software and integrations.
-- [Shopify and custom e-commerce](https://lorvixsolutions.in/#services): store setup, migration, product pages and payment integrations.
+- [Shopify and custom e-commerce](https://lorvixsolutions.in/shopify-development): store setup, migration, product pages and payment integrations.
 - [ERP and automation](https://lorvixsolutions.in/#services): inventory, purchasing, sales, invoicing and connections to existing tools.
 
 ## Commitments

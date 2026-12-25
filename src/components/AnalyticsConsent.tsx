@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { measure, serviceSlug, track } from '@/lib/measurement'
 import { useLocation } from 'react-router-dom'
 
 type Choice = 'accepted' | 'declined'
@@ -25,7 +26,7 @@ function enableClarity() {
 }
 
 export default function AnalyticsConsent() {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const [choice, setChoice] = useState<Choice>()
   const [open, setOpen] = useState(false)
   useEffect(() => {
@@ -42,19 +43,30 @@ export default function AnalyticsConsent() {
   useEffect(() => {
     if (choice !== 'accepted') return
     enableClarity()
+    const service = serviceSlug(pathname, search)
+    const page = service && pathname !== '/contact' ? '/' + service :
+      ['/', '/contact', '/privacy-policy'].includes(pathname) ? pathname : '/404'
+    const page_location = location.origin + page
+    const page_referrer = document.referrer ? new URL(document.referrer).origin : ''
+    let stop: (() => void) | undefined
     let cancelled = false
     import('react-ga4').then(({ default: ga }) => {
       if (cancelled) return
       if (!gaReady) {
-        ga.initialize('G-4K8GZHM1P9', { gtagOptions: { send_page_view: false } })
+        ga.initialize('G-4K8GZHM1P9', { gtagOptions: { send_page_view: false, page_location, page_referrer } })
         gaReady = true
       }
-      ga.send({ hitType: 'pageview', page: pathname })
+      ga.event('page_view', { page_location, page_referrer })
+      stop = measure((action, channel) => {
+        ga.event(action, { page_location, page_referrer, service: service || 'general', ...(channel && { channel }) })
+      })
+      if (service && pathname !== '/contact') track('service_view')
     })
     return () => {
+      stop?.()
       cancelled = true
     }
-  }, [choice, pathname])
+  }, [choice, pathname, search])
 
   function decide(value: Choice) {
     try {

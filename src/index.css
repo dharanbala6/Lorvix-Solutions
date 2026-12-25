@@ -2,133 +2,119 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Lorvix Professional Design System - All colors MUST be HSL */
-
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 223 84% 10%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 223 84% 10%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 223 84% 10%;
-
-    /* Professional blue primary colors */
-    --primary: 217 91% 59%;
-    --primary-foreground: 0 0% 100%;
-    --primary-dark: 217 91% 45%;
-    
-    /* Professional purple accent */
-    --secondary: 262 83% 58%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 262 83% 58%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 217 91% 59%;
-
-    --radius: 0.75rem;
-
-    /* Professional gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 59%), hsl(262 83% 58%));
-    --gradient-hero: linear-gradient(135deg, hsl(217 91% 59% / 0.1), hsl(262 83% 58% / 0.1));
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 40% 98%));
-    
-    /* Professional shadows */
-    --shadow-professional: 0 10px 40px -10px hsl(217 91% 59% / 0.2);
-    --shadow-card: 0 4px 20px -4px hsl(217 91% 59% / 0.1);
-    --shadow-hover: 0 20px 60px -10px hsl(217 91% 59% / 0.25);
-    
-    /* Smooth transitions */
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+body {
+  margin: 0;
+  background: white;
+  color: #111;
+  font-family: system-ui, sans-serif;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
-
-@layer base {
-  * {
-    @apply border-border;
+.buyer-faq details {
+  border-top: 1px solid #d9dce2;
+}
+.buyer-faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+.buyer-faq summary::-webkit-details-marker {
+  display: none;
+}
+.buyer-faq summary h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0;
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.45;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.buyer-faq svg {
+  flex: none;
+}
+.buyer-faq details[open] svg {
+  transform: rotate(45deg);
+}
+.buyer-faq p {
+  color: #424956;
+  max-width: 76ch;
+  padding-bottom: 20px;
+  line-height: 1.65;
+}
+.field-error {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: #a11717;
+}
+.privacy-settings {
+  padding: 12px 5%;
+  text-align: center;
+  background: white;
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+.analytics-choice {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  z-index: 30;
+  max-width: min(440px, calc(100vw - 28px));
+  padding: 14px 18px;
+  background: #fff;
+  color: #111;
+  border: 1px solid #c7cad0;
+  border-radius: 8px;
+  box-shadow: 0 5px 22px #1112;
+  font:
+    400 0.875rem/1.5 system-ui,
+    sans-serif;
+}
+.analytics-choice div {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+.analytics-choice button {
+  flex: 1;
+  border: 1px solid #111;
+  padding: 7px;
+  border-radius: 4px;
+  min-height: 40px;
+  font-weight: 600;
+}
+@media (max-width: 850px) {
+  body:has(.mobile-enquiry) .analytics-choice {
+    bottom: calc(70px + env(safe-area-inset-bottom));
   }
-
-  body {
-    @apply bg-background text-foreground;
-    font-family: "Aptos", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    text-rendering: geometricPrecision;
+}
+body:has(form:focus-within) .analytics-choice {
+  display: none;
+}
+@media (max-width: 540px) {
+  .analytics-choice {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+    right: 6px;
+    max-width: calc(100vw - 12px);
+    padding: 9px 12px;
+    font-size: 0.8125rem;
+    line-height: 1.35;
   }
-
-  h1,
-  h2,
-  h3 {
-    font-family: "Aptos Display", "Aptos", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    letter-spacing: -0.01em;
+  .analytics-choice div {
+    display: grid;
+    gap: 5px;
+    margin: 0;
   }
-
-  main h1:not(.font-normal),
-  main h2:not(.font-normal) {
-    font-weight: 650;
+  .analytics-choice button {
+    min-height: 36px;
   }
 }

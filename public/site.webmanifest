@@ -1,27 +1,37 @@
 {
   "name": "Lorvix Solutions",
   "short_name": "Lorvix",
-  "description": "Global web development agency for professional websites, MVPs, B2B portals, and custom web tools.",
+  "description": "Websites, Shopify stores, custom software and ERP solutions from Lorvix Solutions.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "background_color": "#ffffff",
-  "theme_color": "#2563eb",
-  "categories": ["business", "productivity", "technology"],
+  "theme_color": "#0052ff",
+  "categories": [
+    "business",
+    "productivity",
+    "technology"
+  ],
   "icons": [
     {
-      "src": "/logo.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/logo-96.png",
-      "sizes": "96x96",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "lang": "en"
 }

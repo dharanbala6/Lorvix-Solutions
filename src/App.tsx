@@ -1,80 +1,49 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import Software from "./pages/lorvix-billing";
-import WebDevelopment from "./pages/WebDevelopment";
-import {
-  BusinessWebsiteDevelopment,
-  WebsiteDesignAgency,
-} from "./pages/SEOLandingPages";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
-import { useEffect } from "react"; // Added
-import { useLocation } from "react-router-dom"; // Added
-import ScrollToTop from "@/components/ScrollToTop"; // ✅ Import ScrollToTop
-const queryClient = new QueryClient();
-const GA_MEASUREMENT_ID = 'G-4K8GZHM1P9';
-let gaInitialized = false;
+import { MessageCircle } from 'lucide-react'
+import { Routes, Route, useLocation } from 'react-router-dom'
+import Home from './pages/Home'
+import ServicePage from './pages/ServicePage'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+import Contact from './pages/Contact'
+import NotFound from './pages/NotFound'
+import ScrollToTop from '@/components/ScrollToTop'
+import AnalyticsConsent from '@/components/AnalyticsConsent'
 
-const GoogleAnalyticsTracker = () => {
-  const location = useLocation();
+function QuickContact() {
+  const { pathname } = useLocation()
+  const quote = pathname === '/' ? '#quote' : pathname === '/contact' ? '#project-form' : '/#quote'
+  return (
+    <nav className="mobile-enquiry" aria-label="Quick contact">
+      <a href={quote}>Get Quote</a>
+      <a href="https://wa.me/919884948383">
+        <MessageCircle size={18} aria-hidden />
+        WhatsApp
+      </a>
+    </nav>
+  )
+}
 
-  useEffect(() => {
-    const sendPageView = async () => {
-      const { default: ReactGA } = await import('react-ga4');
-      if (!gaInitialized) {
-        ReactGA.initialize(GA_MEASUREMENT_ID);
-        gaInitialized = true;
-      }
-      ReactGA.send({ hitType: "pageview", page: location.pathname });
-    };
-
-    const idleWindow = window as Window & {
-      requestIdleCallback?: (callback: IdleRequestCallback, options?: IdleRequestOptions) => number;
-      cancelIdleCallback?: (handle: number) => void;
-    };
-
-    if (idleWindow.requestIdleCallback) {
-      const idleId = idleWindow.requestIdleCallback(() => {
-        void sendPageView();
-      }, { timeout: 3000 });
-      return () => idleWindow.cancelIdleCallback?.(idleId);
-    }
-
-    const timeoutId = window.setTimeout(() => {
-      void sendPageView();
-    }, 1500);
-    return () => window.clearTimeout(timeoutId);
-  }, [location]);
-
-  return null;
-};
-
-const App = () => (
-
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <GoogleAnalyticsTracker />
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/web-development" element={<WebDevelopment />} />
-          <Route path="/website-design-agency" element={<WebsiteDesignAgency />} />
-          <Route path="/business-website-development" element={<BusinessWebsiteDevelopment />} />
-          <Route path="/lorvix-billing" element={<Software />} />
-          <Route path="/contact" element={<Contact />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
-
-export default App;
+export default function App() {
+  return (
+    <div className="studio" id="top">
+      <ScrollToTop />
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/web-development" element={<ServicePage slug="web-development" />} />
+        <Route path="/website-design-agency" element={<ServicePage slug="website-design-agency" />} />
+        <Route
+          path="/business-website-development"
+          element={<ServicePage slug="business-website-development" />}
+        />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      <Footer />
+      <QuickContact />
+      <AnalyticsConsent />
+    </div>
+  )
+}

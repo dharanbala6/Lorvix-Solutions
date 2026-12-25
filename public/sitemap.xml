@@ -2,38 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lorvixsolutions.in/</loc>
-    <lastmod>2026-07-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://lorvixsolutions.in/web-development</loc>
-    <lastmod>2026-07-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://lorvixsolutions.in/website-design-agency</loc>
-    <lastmod>2026-07-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://lorvixsolutions.in/business-website-development</loc>
-    <lastmod>2026-07-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://lorvixsolutions.in/lorvix-billing</loc>
-    <lastmod>2026-07-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
+    <loc>https://lorvixsolutions.in/privacy-policy</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://lorvixsolutions.in/contact</loc>
-    <lastmod>2026-07-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>

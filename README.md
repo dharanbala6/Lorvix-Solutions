@@ -1,73 +1,19 @@
-# Welcome to your Lovable project
+# Lorvix Solutions
 
-## Project info
+The site uses React, TypeScript, Tailwind and Vite. Use Node.js 22.12 or later and npm.
 
-**URL**: https://lovable.dev/projects/192c29f1-d7f3-4efc-8cf2-39557c823f8f
+## Local development
 
-## How can I edit this code?
+Run `npm ci` and `npm run dev`. Configure these public build variables in a local `.env` file or your hosting build settings.
 
-There are several ways of editing your application.
+- `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` enable enquiries.
+- `VITE_CALENDLY_LINK` optionally enables a booking calendar. The default is WhatsApp.
+- `VITE_CLARITY_PROJECT_ID` optionally overrides the configured Clarity project. Google Analytics and Clarity load only after consent.
 
-**Use Lovable**
+Never put private credentials in client-side variables.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/192c29f1-d7f3-4efc-8cf2-39557c823f8f) and start prompting.
+## Production
 
-Changes made via Lovable will be committed automatically to this repo.
+Run `npm run lint`, `npx tsc -b` and `npm run build`. The build prerenders the sitemap URLs and an error page. Keep the router, sitemap, hosting rules and public/llms.txt in sync when changing URLs.
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/192c29f1-d7f3-4efc-8cf2-39557c823f8f) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Deploy the contents of `dist/` including `.htaccess` to the site document root on LiteSpeed. Replace obsolete generated HTML and assets from earlier releases. Preserve unrelated hosted files and subdomains. Clear the site cache, check direct page loads, test an enquiry and confirm the message reaches the project inbox.

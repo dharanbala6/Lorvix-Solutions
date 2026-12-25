@@ -12,6 +12,7 @@
     "isolatedModules": true,
     "moduleDetection": "force",
     "noEmit": true,
+    "tsBuildInfoFile": "./node_modules/.cache/tsconfig.app.json.tsbuildinfo",
     "jsx": "react-jsx",
 
     /* Linting */
@@ -21,8 +22,6 @@
     "noImplicitAny": false,
     "noFallthroughCasesInSwitch": false,
 
-    "ignoreDeprecations": "6.0",
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }

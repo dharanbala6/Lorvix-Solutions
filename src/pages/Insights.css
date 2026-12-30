@@ -1,0 +1,56 @@
+.studio .journal {padding-block:clamp(28px,5vw,80px);overflow-wrap:anywhere}
+.journal :is(a:not(.action),button) {color:#1645c1;text-decoration:underline;text-underline-offset:4px}
+.studio .journal h1 {font-size:clamp(2.1rem,5vw,4.4rem);line-height:1.08;margin:24px 0 16px;letter-spacing:-.048em}
+.studio .journal h2 {font-size:clamp(1.6rem,3vw,2.35rem);margin:44px 0 18px;line-height:1.14}
+.journal :is(p,li) {line-height:1.7;color:#334155}
+.journal .byline {font-size:14px;margin:14px 0 22px}
+.journal img {border-radius:15px;width:100%;aspect-ratio:1200/630}
+.journal .filters {display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:24px 0 32px}
+.filters :is(button,input) {min-height:44px;border:1px solid #cbd5e1;padding:8px 14px;border-radius:8px;text-decoration:none;max-width:100%;font-size:15px}
+.filters button[aria-pressed=true] {background:#102245;color:white;border-color:#102245}
+.filters input {margin-left:auto}
+.stories,.featured {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.journal .featured {grid-template-columns:1.25fr 1fr;align-items:center;padding-block:28px;border-block:1px solid #d8dfea}
+.journal :is(.story,.featured) {position:relative}
+.journal h3 a {color:#101c32;text-decoration:none}
+.journal h3 a:after {content:'';position:absolute;inset:0}
+.journal .byline a {position:relative}
+.journal h3 a:hover {color:#1645c1;text-decoration:underline}
+.studio .journal h3 {font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.16;margin:8px 0 12px;letter-spacing:-.035em}
+.studio .featured h3 {font-size:clamp(1.75rem,3vw,3.2rem)}
+.journal .section-label {margin-top:16px;color:#1645c1;font-size:14px;font-weight:650}
+.journal .reading {max-width:760px;margin:auto;font-size:clamp(1rem,1.5vw,1.16rem)}
+.reading :is(p,ol,ul,.table-scroll) {margin-bottom:1.15em}
+.reading :is(ul,ol) {padding-left:1.4em;list-style:disc}
+.reading ol {list-style:decimal}
+.reading li {margin:8px 0}
+.reading :is(.contents,.next-step) {padding:clamp(18px,3vw,32px);background:#f1f5ff;border-radius:14px;margin:30px 0}
+.contents a {display:block;margin:12px 0}
+.studio .next-step h2 {margin-top:0}
+.reading .next-step p {margin-bottom:6px}
+.table-scroll {overflow:auto}
+.reading table {font-size:.92em;min-width:460px;text-align:left}
+.reading :is(th,td) {padding:14px;border:1px solid #cbd5e1;vertical-align:top}
+.reading th {background:#eef3ff}
+@media(max-width:980px){.stories {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){.journal .featured,.stories {grid-template-columns:minmax(0,1fr);gap:12px}.filters input {width:100%}}
+
+.journal .filters button {text-decoration:none}
+.journal .filters input::placeholder {color:#53627a}
+.journal .filters button:hover {border-color:#1645c1}
+.studio .journal .sr-only {margin:0}
+
+.feed-options {max-width: 620px}
+.feed-options summary {display:flex;align-items:center;gap:8px;width:fit-content;min-height:44px;color:#1645c1;font-weight:600;cursor:pointer;list-style:none}
+.feed-options summary::-webkit-details-marker {display:none}
+.feed-options summary::after {content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:4px}
+.feed-options[open] summary::after {transform:translateY(2px) rotate(225deg)}
+.feed-panel {padding:18px;background:#f4f7fb;border:1px solid #d8dfea;border-radius:12px;font-size:16px}
+.feed-panel p {margin:0 0 12px}
+.feed-row {display:flex;flex-wrap:wrap;gap:10px}
+.feed-row input {flex:1 1 300px;width:100%;min-width:0;border:1px solid #aab8cb;border-radius:7px;padding:10px;background:white}
+.journal .feed-row button {background:#143eb1;color:white;text-decoration:none;padding:10px 16px;min-height:44px;border-radius:7px}
+.feed-panel [role=status]:not(:empty) {display:block;margin-top:10px;color:#173c60}
+.feed-panel a {display:inline-block;margin-top:12px;font-size:14px}
+
+@media print {header,footer,.mobile-enquiry,.analytics-choice,.feed-options,.stories,.next-step,.journal button,.journal img,.privacy-settings {display:none!important}.journal .table-scroll{overflow:visible}.journal #checklist{break-inside:avoid}}

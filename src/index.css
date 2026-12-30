@@ -20,6 +20,10 @@ body {
   list-style: none;
   cursor: pointer;
 }
+.buyer-faq summary:focus-visible {
+  outline: 2px solid #004de6;
+  outline-offset: 3px;
+}
 .buyer-faq summary::-webkit-details-marker {
   display: none;
 }
@@ -28,7 +32,8 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 20px 0;
+  padding: 14px 0;
+  min-height: 48px;
   margin: 0;
   font-size: 1.06rem;
   line-height: 1.45;

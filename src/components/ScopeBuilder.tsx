@@ -11,7 +11,7 @@ export default function ScopeBuilder({ onBuild, remaining }: {
   remaining: number
 }) {
   return (
-    <details className="scope-builder">
+    <details id="brief-builder" className="scope-builder">
       <summary>Need help writing your brief?</summary>
       <p>Add what you know. You can edit the result before sending.</p>
       {prompts.map(([label, hint]) => (

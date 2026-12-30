@@ -12,7 +12,7 @@ export default function PrivacyPolicy() {
       <article>
         <h1>Privacy policy</h1>
         <p className="policy-date">
-          Last updated <time dateTime="2026-12-25">25 December 2026</time>
+          Last updated <time dateTime="2026-12-28">28 December 2026</time>
         </p>
         <p>
           Lorvix Solutions, based in India, is responsible for the personal information we collect through
@@ -50,6 +50,11 @@ export default function PrivacyPolicy() {
           You can decline analytics and still use the site and request a quote. To change your decision, open{' '}
           <a href="#analytics-settings">Analytics settings</a> at the bottom of any page. Withdrawing consent
           stops future tracking in this browser. You can also clear cookies and site data in your browser.
+        </p>
+        <p>
+          With your permission, we remember the first page viewed with analytics enabled in this
+          browser tab. We use that page name to understand which services visitors explore before
+          enquiring. Our enquiry events exclude the text you submit. We measure reading progress and contact clicks and remember the last guide and recognised campaign in this tab with analytics consent. A guide or project you choose may also appear in your editable enquiry context. WhatsApp opens a suggested message that you can edit before sending.
         </p>
         <h2>Calls, messages and other websites</h2>
         <p>

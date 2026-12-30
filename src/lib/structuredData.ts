@@ -1,6 +1,6 @@
 export const origin = 'https://lorvixsolutions.in'
 export const provider = { '@id': origin }
-export const markets = ['US', 'GB', 'EU', 'AE', 'AU', 'NZ', 'IN']
+export const markets = ['US', 'GB', 'EU', 'AE', 'AU', 'NZ', 'IN', 'CA', 'IE', 'SG', 'MT', 'QA', 'SA', 'OM', 'BH', 'KW', 'EE', 'SI', 'CH', 'SE']
 const email = 'support@lorvixsolutions.in'
 const telephone = '+91 98849 48383'
 export const organization = {
@@ -8,13 +8,13 @@ export const organization = {
   ...provider,
   name: 'Lorvix Solutions',
   url: origin,
-  logo: { '@type': 'ImageObject', url: origin, contentUrl: origin + '/icon-512.png' },
+  logo: { '@type': 'ImageObject', url: origin + '/icon-512.png', contentUrl: origin + '/icon-512.png' },
   image: origin + '/icon-512.png',
   description:
-    'Custom website design, Shopify e-commerce, B2B product catalogues, and ERP software development studio serving businesses in the US, UK, EU, UAE, Australia, and India.',
+    'Lorvix Solutions builds manufacturing websites, custom ERP software and Shopify stores from Chennai, India for businesses worldwide.',
   email,
   telephone,
-  address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
   areaServed: markets,
   contactPoint: [
     { '@type': 'ContactPoint', telephone, email, contactType: 'sales', availableLanguage: ['English'] },
@@ -29,7 +29,7 @@ export const professionalService = {
   image: origin + '/client-work.jpg',
   priceRange: 'Custom quote based on project scope',
   knowsAbout: [
-    'Web Design',
+    'Manufacturing website design', 'ERP systems', 'Web Design',
     'Frontend Development',
     'B2B Websites',
     'E-Commerce Development',
@@ -60,7 +60,7 @@ export function faqSchema(items: Question[]) {
   }
 }
 
-export function serviceCatalog(services: { name: string; text: string }[]) {
+export function serviceList(services: { name: string; text: string }[]) {
   return {
     '@type': 'ItemList',
     name: 'Website and software services',

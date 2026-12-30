@@ -19,6 +19,14 @@ function check(path, domain, secure, expected) {
 async function run() {
   const cases = [
     ['/', '/'],
+    ['/case-studies/nanotech-pvd/','/case-studies/nanotech-pvd'],
+    ['/insights--manufacturing-website-guide.html','/insights/manufacturing-website-guide'],
+    ['/website-design-cost-chennai?utm_source=google','/insights/business-website-development-cost?utm_source=google'],
+    ['/business-website-design-chennai','/business-website-development'],
+    ['/website-redesign','/website-design-agency'],
+    ['/manufacturing-website-design/','/manufacturing-website-design'],
+    ['/custom-erp-development','/custom-erp-development'],
+    ['/b2b-product-catalogue-development','/custom-erp-development'],
     ['/index.html', '/'],
     ['/contact', '/contact'],
     ['/contact/?test=1', '/contact?test=1'],
@@ -32,7 +40,7 @@ async function run() {
       }
     }
   }
-  console.log('Passed 20 canonical and cache checks')
+  console.log('Passed 52 canonical and cache checks')
 }
 
 run()

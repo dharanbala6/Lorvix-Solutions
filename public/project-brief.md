@@ -8,7 +8,7 @@ description: Draft a website, Shopify or software project brief for a Lorvix Sol
 Ask the buyer what task they want to improve and who will use the result.
 Capture the business type, current setup, approximate page or product count,
 essential features, integrations and preferred timing. Mark unknowns as open questions.
-For industrial catalogues ask for sample specifications and the quote request process.
+For ERP systems, describe how orders move from sales to production and invoicing. List any existing tools that need to share data.
 For Shopify include variants, existing orders to migrate, payment and delivery regions.
 For redesigns ask which URLs must stay available.
 

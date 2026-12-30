@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict'
+import {readFileSync,existsSync} from 'node:fs'
+import {articles} from './editorial.mjs'
+const read = path=>readFileSync('dist/'+path,'utf8')
+const root='https://lorvixsolutions.in'
+const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
+const pages=new Map(), titles=new Set(), descriptions=new Set(), inbound=new Map()
+assert(urls.length>0 && urls.length===new Set(urls).size)
+for(const url of urls){
+  const path=new URL(url).pathname
+  assert.equal(url,root+path)
+  const html=read((path.slice(1).replaceAll('/','--')||'index')+'.html')
+  pages.set(path,html)
+  inbound.set(path,new Set())
+  if(process.argv.includes('--links'))continue
+  const title=html.match(/<title[^>]*>(.*?)<\/title>/)?.[1]
+  const desc=html.match(/name="description" content="(.*?)"/)?.[1]
+  assert(title && !titles.has(title) && desc && !descriptions.has(desc),url)
+  titles.add(title);descriptions.add(desc)
+  assert.equal(html.match(/<h1\b/g)?.length,1,url)
+  assert.equal(html.match(/rel="canonical"/g)?.length,1,url)
+  assert(html.includes('rel="canonical" href="'+url+'"') && html.includes('property="og:url" content="'+url+'"'),url)
+  assert(html.includes('name="robots" content="index, follow') && !html.includes('content="noindex') && html.includes('lang="en"'),url)
+  for(const name of ['og:image','og:title','og:description','twitter:card','twitter:image'])assert(html.includes('"'+name+'"'),url)
+  const graph=JSON.parse(html.match(/<script[^>]*application\/ld\+json[^>]*>(.*?)<\/script>/s)[1])['@graph']
+  const faqs=graph.filter(n=>n['@type']==='FAQPage')
+  const section=html.match(/<div id="faq" class="buyer-faq">(.*?)<\/div>/s)?.[1]
+  assert.equal(faqs.length,section ? 1 : 0,url)
+  if(path==='/')assert(section,url)
+  if(section){
+    assert(html.split('</head>')[0].includes('"@type":"FAQPage"'),url)
+    const rows=[...section.matchAll(/<details([^>]*)><summary><h3>(.*?)<\/h3><\/summary><p>(.*?)<\/p><\/details>/gs)]
+    const entries=faqs[0].mainEntity
+    assert.equal(rows.length,entries.length,url)
+    assert(rows.length>0,url)
+    if(path==='/')assert.equal(rows.length,7)
+    const text=value=>value.replace(/<[^>]+>/g,'').replaceAll('&#x27;',"'").replaceAll('&quot;','"').replaceAll('&amp;','&')
+    rows.forEach(([,attrs,heading,answer],i)=>{
+      assert.equal(/\bopen\b/.test(attrs),i===0,url)
+      const words=text(answer).trim().split(/\s+/).length
+      assert(words>=45 && words<=55,url+' '+text(heading)+' '+words)
+      assert.deepEqual(entries[i],{'@type':'Question',name:text(heading),acceptedAnswer:{'@type':'Answer',text:text(answer)}},url)
+    })
+  }
+  assert.equal(graph.filter(n=>n['@type']==='Organization'&&n['@id']===root).length,1)
+  assert(graph.some(n=>n['@id']===url+'#page'))
+  if(path.startsWith('/insights/'))assert(graph.some(n=>n['@type']==='BlogPosting'&&n.author['@id']===root))
+  for(const [tag] of html.matchAll(/<img\b[^>]*>/g)){
+    assert(['width','height','alt'].every(k=>tag.includes(k+'="')),tag)
+    const src=tag.match(/ src="([^"]+)"/)?.[1]
+    assert(src && existsSync('dist'+src),src)
+  }
+}
+if(process.argv.includes('--links')){
+  for(const [path,html] of pages)for(const [,href] of html.matchAll(/<a\b[^>]*?\bhref="([^"]*)"/g)){
+    const u=new URL(href.replaceAll('&amp;','&'),root+path)
+    if(u.origin!==root || u.pathname==='/rss.xml')continue
+    const target=pages.get(u.pathname)
+    assert(target && (!u.hash || target.includes('id="'+u.hash.slice(1)+'"')),path+' → '+href)
+    if(u.pathname!==path)inbound.get(u.pathname).add(path)
+  }
+  for(const [path,refs] of inbound)assert(refs.size>=2,path)
+}
+for(const a of articles())assert(pages.has('/insights/'+a.slug)&&read('rss.xml').includes('<link>'+a.url+'</link>'))
+assert(read('404.html').includes('noindex'))
+console.log('Passed',pages.size,process.argv.includes('--links')?'linked routes':'pages with unique metadata')

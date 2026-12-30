@@ -1,7 +1,9 @@
+import { approvedPricing, approvedTestimonials } from '@/lib/approvedContent'
+import { chat, similar, useChatContext } from '@/lib/measurement'
 import { track } from '@/lib/measurement'
 import FAQ from '@/components/FAQ'
 import { homeFaq } from '@/lib/faq'
-import { faqSchema, serviceCatalog, provider } from '@/lib/structuredData'
+import { faqSchema, serviceList, provider } from '@/lib/structuredData'
 import { useFieldErrors } from '@/hooks/useFieldErrors'
 import { useRef, useState, type FormEvent } from 'react'
 import emailjs from '@emailjs/browser'
@@ -9,94 +11,22 @@ import { Check, MessageCircle, CalendarDays } from 'lucide-react'
 import SEOHead from '@/components/SEOHead'
 import './Home.css'
 
-const projects = [
-  {
-    name: 'Nanotech PVD',
-    domain: 'nanotechpvd.in',
-    sector: 'Industrial PVD coating manufacturer',
-    problem:
-      'A tooling buyer needs to know which coating suits a particular drill, die or mould before requesting a price.',
-    build: 'We organised coatings by application and paired the technical pages with a quote request.',
-    outcome: 'Buyers can narrow down a coating and take a specific requirement to the engineering team.',
-  },
-  {
-    name: 'Pixel Frames',
-    domain: 'pixelframes.co.in',
-    sector: 'E-commerce · Custom printing',
-    problem:
-      'A shopper with a favourite photo has to choose between acrylic prints, framed prints and albums.',
-    build: 'We built a visual storefront with product categories, best sellers and individual product pages.',
-    outcome: 'Customers can compare formats and shop for a print directly from their phone.',
-  },
-  {
-    name: 'Spectrum Cutting Tools',
-    domain: 'spectrumcuttingtools.com',
-    sector: 'B2B · Precision tooling',
-    problem:
-      'Procurement teams need to distinguish standard cutting tools from jobs that require custom machining.',
-    build:
-      'We separated the product catalogue from manufacturing services and added direct quote and call options.',
-    outcome:
-      'An OEM buyer can find the relevant tool family and contact the manufacturer about a specification.',
-  },
-  {
-    name: 'Pavithra Travels',
-    domain: 'pavithratravels.com',
-    sector: 'Travel planning',
-    problem: 'Travellers need enough detail to pick a package before they speak to a planner.',
-    build: 'We connected mobile-friendly tour listings to a dedicated trip enquiry form.',
-    outcome: 'Travellers can go from browsing destinations to asking the team about their trip in one visit.',
-  },
-]
+import { projects, studyPath } from '@/lib/projects'
 
 const services = [
-  {
-    name: 'Website design and development',
-    href: '/website-design-agency',
-    text: 'Launch a new business website, redesign an existing one or get help with maintenance, mobile layouts and enquiry forms.',
-  },
-  {
-    name: 'Shopify websites and online stores',
-    href: '/shopify-development',
-    text: 'Set up a Shopify store, move your products from another platform or customise your theme, shipping options and payment setup.',
-  },
-  {
-    name: 'Custom software development',
-    href: '/web-development',
-    text: 'Give customers a portal to track orders, or build an internal tool for bookings, approvals and reports.',
-  },
-  {
-    name: 'ERP solutions',
-    text: 'Bring purchasing, stock, sales and invoicing into one system so your team can follow an order from purchase to payment.',
-  },
-  {
-    name: 'B2B websites and product catalogues',
-    href: '/business-website-development',
-    text: 'Organise products by application, publish technical specifications and let buyers request a quote for a specific part.',
-  },
-  {
-    name: 'Integrations and automation',
-    text: 'Connect your store, CRM and accounting software so staff can stop copying order details from one system to another.',
-  },
+  {name:'Manufacturing and industrial websites',href:'/manufacturing-website-design',text:'Show engineers the materials, tolerances and machine capacity you handle. Give purchasing teams a clear route to request a quotation.'},
+  {name:'Custom ERP systems',href:'/custom-erp-development',text:'Connect purchasing, stock, orders and invoices around the way your team handles exceptions.'},
+  {name:'Business websites',href:'/business-website-development',text:'Explain your services with project examples and give buyers an easy way to contact the right person.'},
+  {name:'Custom web applications',href:'/web-development',text:'Build distributor portals, approval tools and integrations for work that falls between existing systems.'},
+  {name:'Shopify websites and online stores',href:'/shopify-development',text:'Organise products and variants, set up shipping and payments, or move an existing store.'},
+  {name:'Website redesign',href:'/website-design-agency',text:'Improve a dated site on phones while keeping important pages, product links and enquiry routes working.'},
+  {name:'First business websites',href:'/small-business-website-development',text:'Plan a small site around one service, a credible example and a way for customers to get in touch.'},
 ]
 const commitments = [
-  {
-    title: '24/7 live development link',
-    detail: 'Follow progress in real time from any device, wherever you are.',
-  },
-  {
-    title: 'Designs refined until you love them',
-    detail:
-      'We refine the layout, colours and details until you love the design, with no extra revision fees.',
-  },
-  {
-    title: 'Lifetime free bug-fix support',
-    detail: 'You can contact us directly for bug fixes at no extra cost, even years after launch.',
-  },
-  {
-    title: '100% ownership of custom code and assets',
-    detail: 'At handover, you get the source files and designs so you can work with any developer.',
-  },
+  { title: 'Direct access to developers', detail: 'Discuss a change with the people building your site.' },
+  { title: 'Working previews', detail: 'Try key pages on your phone and give feedback at agreed review stages.' },
+  { title: 'Clear handover', detail: 'We list the custom files you’ll own and any third-party licences you’ll need.' },
+  { title: 'Support after launch', detail: 'Lifetime bug fixes are free. We quote separately for maintenance and new features.' },
 ]
 
 const steps = [
@@ -115,7 +45,7 @@ const steps = [
 ]
 const homeSchema = [
   faqSchema(homeFaq),
-  serviceCatalog(services),
+  serviceList(services),
   {
     '@type': 'ItemList',
     name: 'Lorvix Solutions client websites',
@@ -126,7 +56,7 @@ const homeSchema = [
     })),
   },
 ]
-const whatsapp = 'https://wa.me/919884948383'
+
 const calendar = import.meta.env.VITE_CALENDLY_LINK?.trim()
 const empty = { name: '', email: '', project: '', message: '' }
 
@@ -141,6 +71,7 @@ function useQuote() {
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (pending.current) return
+    if (new FormData(event.currentTarget).get('leave_empty')) return
     if (!fields.message.trim()) {
       track('form_error')
       const message = event.currentTarget.querySelector('textarea')!
@@ -151,6 +82,7 @@ function useQuote() {
     }
     setStatus('sending')
     pending.current = true
+    track('quote_request')
     try {
       await emailjs.send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
@@ -195,6 +127,7 @@ function QuoteForm({ id, quote }: { id: string; quote: ReturnType<typeof useQuot
       method="post"
       onSubmit={send}
     >
+      <input hidden name="leave_empty" tabIndex={-1} autoComplete="off" aria-label="Leave empty" />
       <h2 id={id + '-title'}>Request a project quote</h2>
       {status === 'sent' ? (
         <div role="status" className="my-8">
@@ -231,7 +164,7 @@ function QuoteForm({ id, quote }: { id: string; quote: ReturnType<typeof useQuot
               required
               pattern=".+@.+\..+"
               maxLength={254}
-              placeholder="Work email"
+              placeholder="Email address"
               value={fields.email}
               onChange={(e) => update('email', e.target.value)}
             />
@@ -243,7 +176,7 @@ function QuoteForm({ id, quote }: { id: string; quote: ReturnType<typeof useQuot
               name="project"
               list={id + '-types'}
               maxLength={400}
-              placeholder="Select a service or type a URL"
+              placeholder="Service or website URL"
               value={fields.project}
               onChange={(e) => update('project', e.target.value)}
             />
@@ -261,7 +194,7 @@ function QuoteForm({ id, quote }: { id: string; quote: ReturnType<typeof useQuot
               rows={2}
               required
               maxLength={2000}
-              placeholder="What would you like to build, fix or automate?"
+              placeholder="Tell us briefly what you need. A few sentences are enough."
               value={fields.message}
               onChange={(e) => update('message', e.target.value)}
             />
@@ -278,12 +211,12 @@ function QuoteForm({ id, quote }: { id: string; quote: ReturnType<typeof useQuot
         </fieldset>
       )}
       <p className="form-privacy">
-        We use your details to reply.{' '}
+        We’ll email you about scope and next steps. There’s no obligation.{' '}
         <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
           Privacy policy
         </a>
       </p>
-      <a href={whatsapp} className="chat">
+      <a href={chat(services.find(item => item.name === fields.project)?.href || '/')} className="chat" >
         <MessageCircle size={18} aria-hidden />
         Chat on WhatsApp (+91 98849 48383)
       </a>
@@ -291,21 +224,40 @@ function QuoteForm({ id, quote }: { id: string; quote: ReturnType<typeof useQuot
   )
 }
 
+function Why() {
+  return (<section className="wrap why industrial-why">
+              <h2>Why Lorvix?</h2>
+              <ul>
+                {commitments.map(({ title, detail }) => (
+                  <li key={title}>
+                    <Check size={18} aria-hidden />
+                    <span>
+                      <strong>{title}.</strong> {detail}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>)
+}
+
 function Work() {
   const [active, select] = useState(0)
   const project = projects[active]
-  function browser(item: typeof project) {
+  function browser(item: typeof project, thumbnail = false) {
+    const image = '/' + item.domain.split('.')[0]
     return (
       <span className="browser">
-        <span aria-hidden="true">
+        <span aria-hidden="true" title={item.name}>
           <i />
-          {item.domain}
+          {item.name}
         </span>
         <img
           loading="lazy"
           width="1440"
           height="900"
-          src={'/' + item.domain.split('.')[0] + '.webp'}
+          src={image + '.webp'}
+          srcSet={image + '-720.webp 720w, ' + image + '.webp 1440w'}
+          sizes={thumbnail ? '(max-width: 1023px) 44vw, 300px' : '(max-width: 850px) 89vw, 620px'}
           alt={item.name + ' desktop website — ' + item.sector}
         />
       </span>
@@ -314,21 +266,28 @@ function Work() {
   return (
     <section id="work" className="band">
       <div className="wrap">
-        <h2>Selected client work</h2>
+        <h2>Selected client projects</h2>
         <p className="work-intro">
-          Lorvix Solutions built the industrial coatings website for Nanotech PVD, the B2B catalogue for
-          Spectrum Cutting Tools, the Pixel Frames online store and the Pavithra Travels booking enquiry site.
+          Explore our work for <a target="_blank" rel="noopener noreferrer" href="https://nanotechpvd.in/">Nanotech PVD</a>,{' '}
+          <a target="_blank" rel="noopener noreferrer" href="https://spectrumcuttingtools.com/">Spectrum Cutting Tools</a> and{' '}
+          <a target="_blank" rel="noopener noreferrer" href="https://dhanalakshmienterprises.netlify.app/">Dhanalakshmi Enterprises</a>, or see
+          how <a target="_blank" rel="noopener noreferrer" href="https://pixelframes.co.in/">Pixel Frames</a> organises its online shop.
         </p>
+        <a className="text-link inline-block mb-6" href="/case-studies">Read the four project case studies</a>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
           {projects.map((item, i) => (
             <button
-              key={item.domain}
+              key={item.name}
               className="sample"
               aria-pressed={i === active}
               aria-controls="study"
-              onClick={() => select(i)}
+              onClick={() => {
+                if (i !== active) track('case_study_view')
+                select(i)
+                track('portfolio_view')
+              }}
             >
-              {browser(item)}
+              {browser(item, true)}
               {item.name}
             </button>
           ))}
@@ -349,7 +308,7 @@ function Work() {
             <h3>{project.name}</h3>
             <p>{project.sector}</p>
             <dl>
-              {['The Problem', 'What Lorvix Built', 'Business Outcome'].map((key, i) => (
+              {['The Problem', 'What Lorvix Built', 'What visitors can do'].map((key, i) => (
                 <div key={key}>
                   <dt>{key}</dt>
                   <dd>{[project.problem, project.build, project.outcome][i]}</dd>
@@ -358,12 +317,17 @@ function Work() {
             </dl>
             <a
               className="text-link"
-              href={'https://' + project.domain}
+              onClick={() => track('portfolio_site_click')}
+              href={'https://' + project.domain + '/'}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Visit Live Site
+              Visit {project.name}
             </a>
+            <div className="flex flex-wrap gap-5 mt-5">
+              <a className="text-link" href={studyPath(project.domain.split('.')[0])}>Read case study</a>
+              <a className="text-link" href={similar(project.domain)}>Request a similar project</a>
+            </div>
           </div>
         </article>
       </div>
@@ -373,65 +337,49 @@ function Work() {
 
 export default function Home() {
   const quote = useQuote()
+  const selected = services.find(item => item.name === quote.fields.project)?.href || '/'
+  useChatContext(chat(selected))
   return (
     <>
       <SEOHead
-        title="Custom Website Design & Software | Lorvix Solutions"
+        title="Manufacturing & Industrial Website Development | Lorvix"
         schema={homeSchema}
         canonical="https://lorvixsolutions.in/"
-        description="Explore B2B websites, Shopify stores, ERP and custom software by Lorvix Solutions. See live client projects and request a personalised quote."
+        description="Industrial website design for manufacturers and engineering suppliers. Explore custom ERP systems and RFQ workflows from Lorvix."
         ogImage="https://lorvixsolutions.in/client-work.jpg"
         ogImageAlt="Lorvix Solutions websites for Nanotech PVD and Pixel Frames"
       />
       <main>
         <section className="wrap split intro">
           <div>
-            <h1>Custom Website Design &amp; Development Studio for Growing Brands</h1>
-            <p>
-              We build business websites, Shopify stores and custom ERP software. Tell us what you want to
-              sell, simplify or automate.
-            </p>
+            <h1>Website design for manufacturers and industrial suppliers</h1>
+            <p>We build <a className="text-link" href="/manufacturing-website-design">industrial websites</a> that help buyers check your capabilities and request a quote. Our <a className="text-link" href="/custom-erp-development">ERP systems</a> connect orders, production, stock and invoicing.</p>
             <div className="actions flex flex-wrap items-center">
-              <a
-                href="#quote"
-                className="action"
-                onClick={() =>
-                  document.querySelector<HTMLInputElement>('#quote input')?.focus({ preventScroll: true })
-                }
-              >
-                Get a quote
-              </a>
-              <a href="#work" className="text-link">
-                View client work
-              </a>
+              <a className="action desktop-quote" href="#quote">Discuss Your Project</a>
+              <a className="action mobile-quote" href="#enquiry">Discuss Your Project</a>
+              <a href="#work" className="text-link">Explore Our Work</a>
             </div>
-            <section className="why" aria-labelledby="why-title">
-              <h2 id="why-title">Why Lorvix?</h2>
-              <ul>
-                {commitments.map(({ title, detail }) => (
-                  <li key={title}>
-                    <Check size={18} aria-hidden />
-                    <span>
-                      <strong>{title}.</strong> {detail}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+
+            <aside className="hero-evidence" aria-label="Industrial project examples">
+              <strong>Industrial work by Lorvix</strong>
+              <a href="/case-studies/nanotech-pvd">Nanotech PVD · Find a coating by application →</a>
+              <a href="/case-studies/spectrum-cutting-tools">Spectrum Cutting Tools · Browse cutting tool families →</a>
+            </aside>
           </div>
           <QuoteForm id="quote" quote={quote} />
         </section>
         <Work />
+        <Why />
         <section id="services" className="wrap block-space">
           <h2>What we build</h2>
           <p className="service-options">
-            Choose a landing page, a full business website or a custom software project. We quote each option
+            Start with one product family, a complete industrial website or a software workflow. We quote each option
             individually based on content, features and integrations.
           </p>
           {services.map((service) => (
             <article key={service.name} className="service-row">
               <h3>{service.href ? <a href={service.href}>{service.name}</a> : service.name}</h3>
-              <p>{service.text}</p>
+              <p>{service.text} <a className="text-link" href={service.href}>Explore {service.name.toLowerCase()} →</a></p>
               <a
                 href="#enquiry"
                 className="text-link"
@@ -446,6 +394,8 @@ export default function Home() {
               </a>
             </article>
           ))}
+          {approvedPricing.map(row => <p key={row.service}>{row.service} — {row.guidance}</p>)}
+          <p className="my-6"><a className="text-link" href="/insights/business-website-development-cost">Compare project costs and recurring fees</a></p>
           <p className="other-project">
             Need something else?{' '}
             <a className="text-link" href="#enquiry">
@@ -458,7 +408,7 @@ export default function Home() {
           <div id="about" className="mb-10 max-w-3xl">
             <h2>About Lorvix Solutions</h2>
             <p>
-              We’re a website and software studio based in India. We work remotely with business owners
+              We’re a website and software studio based in Chennai, Tamil Nadu, India. We work remotely with business owners
               and operations teams. Review the build through a live link, share feedback in your time zone
               and discuss handover with us at <a className="text-link" href="mailto:support@lorvixsolutions.in">support@lorvixsolutions.in</a>.
             </p>
@@ -473,6 +423,9 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <p className="mt-8"><a className="text-link" href="/insights/website-quote-checklist">What to prepare for a website quote</a></p>
+        {approvedTestimonials.length > 0 && <section className="block-space"><h2>Client feedback</h2>
+          {approvedTestimonials.map(t => <blockquote key={t.attribution}>{t.quote} <cite>{t.attribution}</cite></blockquote>)}</section>}
           <div className="questions">
             <h2>Frequently asked questions</h2>
             <FAQ items={homeFaq} />
@@ -483,8 +436,8 @@ export default function Home() {
             <div id="booking">
               <h2>Book a discovery call</h2>
               <p>
-                We work remotely across the US, UK, EU, UAE, India, Australia and New Zealand. Share your time
-                zone and a convenient time to talk.
+                We work remotely from India. Share your time zone and two convenient times to talk,
+                or send your requirements by email if you prefer written feedback.
               </p>
               {calendar ? (
                 <iframe
@@ -497,7 +450,7 @@ export default function Home() {
               ) : (
                 <a
                   className="action"
-                  href={whatsapp + '?text=I%27d%20like%20to%20schedule%20a%20discovery%20call.'}
+                  href={'https://wa.me/919884948383?text=I%27d%20like%20to%20schedule%20a%20discovery%20call.'}
                 >
                   <CalendarDays size={19} />
                   Arrange a call on WhatsApp

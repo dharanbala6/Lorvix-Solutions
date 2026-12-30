@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
+import { editorial } from './scripts/editorial.mjs'
 import path from 'path'
 
 export default defineConfig(() => ({
@@ -12,7 +13,7 @@ export default defineConfig(() => ({
     port: Number(process.env.PORT) || 4173,
     allowedHosts: ['lorvix-solutions.onrender.com'], // <-- Also allow on preview server
   },
-  plugins: [react()],
+  plugins: [react(), editorial()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

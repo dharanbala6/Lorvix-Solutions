@@ -22,12 +22,14 @@ export default function SEOHead({
   ogImageAlt = 'Lorvix Solutions websites for Nanotech PVD and Pixel Frames',
 }: SEOHeadProps) {
   const nodes = schema ? [schema].flat() : []
+  const pageNode = nodes.find(n=>['CollectionPage','ProfilePage','ContactPage'].includes(String(n['@type'])))
   const graph = [
     organization,
     professionalService,
     website,
     {
       '@type': 'WebPage',
+      ...pageNode,
       '@id': canonical + '#page',
       url: canonical,
       name: title,
@@ -36,7 +38,7 @@ export default function SEOHead({
       isPartOf: { '@id': website['@id'] },
       inLanguage: 'en',
     },
-    ...nodes.map((node) =>
+    ...nodes.filter(n=>n!==pageNode).map((node) =>
       node['@type'] === 'FAQPage'
         ? {
             ...node,
@@ -57,7 +59,7 @@ export default function SEOHead({
         content={noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
       />
       <link rel="canonical" href={canonical} />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={nodes.some(n => n["@type"] === "BlogPosting") ? "article" : "website"} />
       <meta property="og:site_name" content="Lorvix Solutions" />
       <meta property="og:locale" content="en_US" />
       <meta property="og:url" content={canonical} />

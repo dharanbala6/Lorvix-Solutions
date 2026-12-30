@@ -1,6 +1,8 @@
-import { serviceSlug, services, track } from '@/lib/measurement'
+import FAQ from '@/components/FAQ'
+import { chat, contextLabel, track, useChatContext } from '@/lib/measurement'
 import ScopeBuilder from '@/components/ScopeBuilder'
-import { provider } from '@/lib/structuredData'
+import { contactFaq } from '@/lib/faq'
+import { faqSchema, provider } from '@/lib/structuredData'
 import { useFieldErrors } from '@/hooks/useFieldErrors'
 import { useEffect, useRef, useState } from 'react'
 import SEOHead from '@/components/SEOHead'
@@ -25,8 +27,9 @@ const Contact = () => {
   })
 
   const [service, setService] = useState('')
+  useChatContext(chat('/contact', service))
   useEffect(() => {
-    setService(services.get(serviceSlug(location.pathname, location.search)) || '')
+    setService(contextLabel(location.search))
   }, [])
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -41,6 +44,7 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (pending.current) return
+    if (new FormData(e.target as HTMLFormElement).get('leave_empty')) return
     if (!formData.contactPerson.trim() || !formData.requirements.trim()) {
       track('form_error')
       setStatus('invalid')
@@ -57,6 +61,7 @@ const Contact = () => {
     setIsSubmitting(true)
 
     pending.current = true
+    track('quote_request')
     try {
       await emailjs.send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
@@ -90,7 +95,6 @@ const Contact = () => {
   }
 
   const contactSchema = {
-    '@context': 'https://schema.org',
     '@type': 'ContactPage',
     name: 'Contact Lorvix Solutions',
     description:
@@ -106,18 +110,20 @@ const Contact = () => {
         description="Request a quote from Lorvix Solutions for a business website, Shopify store, B2B portal, ERP integration or custom application."
         canonical="https://lorvixsolutions.in/contact"
         keywords="request web development proposal, global web development quote, B2B portal development proposal, MVP development quote, manufacturing website quote"
-        schema={contactSchema}
+        schema={[contactSchema, faqSchema(contactFaq)]}
       />
       <div id="booking">
+        <nav aria-label="Breadcrumb"><a className="text-link" href="/">Home</a> / Contact</nav>
         <h1>Tell us about your project</h1>
         <p>
-          Share the task you want to simplify, the website you need or the tools you want to connect. We’ll
-          follow up by email to discuss your requirements.
+          Tell us what a customer or colleague needs to do. For a new website, a short description
+          of your business is enough. A developer will follow up by email to clarify scope and costs.
         </p>
-        <a className="action" href="https://wa.me/919884948383">
+        <a className="action" href={chat("/contact", service)}>
           Chat on WhatsApp
         </a>
         <address>
+          <span>Based in Chennai, Tamil Nadu, India · Working remotely worldwide</span>
           <a href="mailto:support@lorvixsolutions.in">support@lorvixsolutions.in</a>
           <a href="tel:+919884948383">+91 98849 48383</a>
         </address>
@@ -130,7 +136,9 @@ const Contact = () => {
         onSubmit={handleSubmit}
       >
         <h2>Request a project quote</h2>
+        <p className="mb-4">We’ll email you about the next steps. There’s no obligation. Please leave out confidential drawings and customer records. We can agree on a secure way to share them.</p>
         {service && <p className="mb-4">{service} <button type="button" className="text-link" onClick={() => setService('')}>Remove</button></p>}
+        <input hidden name="leave_empty" tabIndex={-1} autoComplete="off" aria-label="Leave empty" />
         <fieldset disabled={isSubmitting}>
           <ScopeBuilder onBuild={brief => {
             setFormData(data => ({ ...data, requirements: [data.requirements.trim(), brief].filter(Boolean).join('\n') }))
@@ -151,7 +159,7 @@ const Contact = () => {
           </div>
 
           <div className="contact-field">
-            <label htmlFor="contactPerson">Contact Person *</label>
+            <label htmlFor="contactPerson">Your name *</label>
             <input
               id="contactPerson"
               name="contactPerson"
@@ -204,7 +212,7 @@ const Contact = () => {
               {...validation('requirements', 'contact')}
               value={formData.requirements}
               onChange={handleInputChange}
-              placeholder="What would you like to build, fix or automate?"
+              placeholder="Tell us briefly what you need. A few sentences are enough."
               maxLength={2000}
               rows={5}
               required
@@ -217,10 +225,10 @@ const Contact = () => {
           </button>
         </fieldset>
         {status === 'sent' && <p role="status">Thanks for your enquiry. We’ll reply by email.</p>}
-        {status === 'draft' && <p role="alert">Add your draft to requirements or clear the brief fields before sending.</p>}
+        {status === 'draft' && <p role="alert">Add your brief to the project details or clear the brief fields before sending.</p>}
         {status === 'invalid' && <p role="alert">Please complete the required fields.</p>}
         {status === 'error' && (
-          <p role="alert">We couldn’t send your message. Try again or email support@lorvixsolutions.in.</p>
+          <p role="alert">We couldn’t send your message. Try again or <a className="text-link" href={chat('/contact',service)}>contact us on WhatsApp</a>.</p>
         )}
         <p className="form-privacy">
           We use your details to reply.{' '}
@@ -229,6 +237,16 @@ const Contact = () => {
           </a>
         </p>
       </form>
+      <section className="questions col-span-full w-full">
+        <h2>What happens after you enquire?</h2>
+        <ol className="list-decimal pl-6 my-6">
+          <li>A developer reviews the task, product range or website you describe.</li>
+          <li>We clarify any missing details, such as which systems need to connect or who approves changes.</li>
+          <li>We prepare a proposal with deliverables, exclusions and pricing for your review.</li>
+        </ol>
+        <h2>Before you send a request</h2>
+        <FAQ items={contactFaq} />
+      </section>
     </main>
   )
 }

@@ -1,0 +1,102 @@
+ M README.md
+ M index.html
+ M package-lock.json
+ M package.json
+ M public/.htaccess
+ M public/_redirects
+ M public/llms.txt
+ D public/pavithratravels-phone.webp
+ D public/pavithratravels.webp
+ M public/sitemap.xml
+ M scripts/check-browser.cjs
+ M scripts/prerender.mjs
+ M src/App.tsx
+ M src/components/AnalyticsConsent.tsx
+ M src/components/Footer.tsx
+ M src/components/Header.tsx
+ M src/components/SEOHead.tsx
+ M src/components/ScopeBuilder.tsx
+ M src/components/ScrollToTop.tsx
+ M src/entry-server.tsx
+ M src/lib/faq.ts
+ M src/lib/measurement.ts
+ M src/lib/structuredData.ts
+ M src/pages/Contact.tsx
+ M src/pages/Home.css
+ M src/pages/Home.tsx
+ M src/pages/PrivacyPolicy.tsx
+ M src/pages/ServicePage.tsx
+ M vite.config.js
+?? content/insights/business-website-development-cost.md
+?? content/insights/custom-erp-vs-ready-made-erp.md
+?? content/insights/how-long-to-build-a-website.md
+?? content/insights/how-to-hire-a-website-developer.md
+?? content/insights/industrial-website-lead-generation.md
+?? content/insights/manufacturing-website-guide.md
+?? content/insights/shopify-vs-custom-ecommerce.md
+?? content/insights/website-quote-checklist.md
+?? content/insights/website-redesign-checklist.md
+?? docs/seo/01-current-seo-audit.md
+?? docs/seo/02-keyword-research.md
+?? docs/seo/03-competitor-analysis.md
+?? docs/seo/04-international-seo-strategy.md
+?? docs/seo/05-keyword-page-mapping.md
+?? docs/seo/06-technical-seo-improvements.md
+?? docs/seo/07-content-strategy.md
+?? docs/seo/08-ai-search-optimisation.md
+?? docs/seo/09-performance-report.md
+?? docs/seo/10-conversion-optimisation.md
+?? docs/seo/11-backlink-strategy.md
+?? docs/seo/12-search-console-analysis.md
+?? docs/seo/13-90-day-growth-roadmap.md
+?? docs/seo/14-implementation-checklist.md
+?? docs/seo/15-skills-used.md
+?? docs/seo/16-editorial-strategy.md
+?? docs/seo/17-google-favorites-readiness.md
+?? docs/seo/18-content-publishing-guide.md
+?? docs/seo/19-international-content-calendar.md
+?? docs/seo/20-topical-authority-map.md
+?? docs/seo/21-rss-and-discovery.md
+?? docs/seo/22-article-conversion-tracking.md
+?? docs/seo/23-editorial-quality-checklist.md
+?? docs/seo/24-release-checks.md
+?? docs/seo/article-template.md
+?? docs/seo/changed-urls.txt
+?? docs/seo/files.txt
+?? docs/seo/live-checks.txt
+?? docs/seo/weekly-growth.csv
+?? public/covers/business-website-development-cost.webp
+?? public/covers/custom-erp-vs-ready-made-erp.webp
+?? public/covers/how-long-to-build-a-website.webp
+?? public/covers/how-to-hire-a-website-developer.webp
+?? public/covers/manufacturing-website-guide.webp
+?? public/covers/shopify-vs-custom-ecommerce.webp
+?? public/covers/website-quote-checklist.webp
+?? public/covers/website-redesign-checklist.webp
+?? public/dhanalakshmienterprises-720.webp
+?? public/dhanalakshmienterprises-phone.webp
+?? public/dhanalakshmienterprises.webp
+?? public/nanotechpvd-720.webp
+?? public/pixelframes-720.webp
+?? public/rss.xml
+?? public/spectrumcuttingtools-720.webp
+?? scripts/editorial.mjs
+?? src/hooks/useDraft.tsx
+?? src/insights.d.ts
+?? src/lib/approvedContent.ts
+?? src/lib/projects.ts
+?? src/pages/CaseStudies.tsx
+?? src/pages/Insights.css
+?? src/pages/Insights.tsx
+?? src/sitePages.tsx
+
+Removed prior working-copy components
+src/components/ExploreTools.tsx
+src/components/ExploreTools.css
+
+Generated outputs
+Lorvix-Search-Ready-LiteSpeed.zip
+Lorvix-Insights-Source.zip
+Lorvix-Insights-Review.zip
+Lorvix-Insights-Lighthouse.zip
+Lorvix-Indexable-URLs.txt

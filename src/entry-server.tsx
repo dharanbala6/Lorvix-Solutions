@@ -15,3 +15,5 @@ export function render(path: string) {
     head: [head.title, head.meta, head.link, head.script].map((tag) => tag.toString()).join('\n'),
   }
 }
+
+export { pages } from './sitePages'

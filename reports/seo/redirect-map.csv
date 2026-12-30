@@ -1,0 +1,7 @@
+source,destination,status,reason
+/website-design-cost-chennai,/insights/business-website-development-cost,301,Retired cost page. Closest current budgeting guide.
+/business-website-design-chennai,/business-website-development,301,Retired business design route. General commercial offer with Chennai studio details.
+/website-redesign,/website-design-agency,301,Existing redesign service owns the intent
+www or HTTP,HTTPS apex,301,Preserve path and query
+known trailing slash or HTML alias,clean path,301,Canonical URL
+unknown paths and /lorvix-billing,custom error page,404,No catch-all homepage redirect

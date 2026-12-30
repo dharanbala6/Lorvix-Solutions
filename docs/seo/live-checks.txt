@@ -1,0 +1,17 @@
+https://lorvixsolutions.in/ 200  1 True
+https://lorvixsolutions.in/web-development 200  1 True
+https://lorvixsolutions.in/website-design-agency 200  1 True
+https://lorvixsolutions.in/business-website-development 200  1 True
+https://lorvixsolutions.in/privacy-policy 200  1 True
+https://lorvixsolutions.in/contact 200  1 True
+https://lorvixsolutions.in/shopify-development 200  1 True
+https://lorvixsolutions.in/robots.txt 200   False
+https://lorvixsolutions.in/sitemap.xml 200   False
+https://lorvixsolutions.in/.well-known/ard.json 200   False
+https://lorvixsolutions.in/llms.txt 200   False
+https://lorvixsolutions.in/missing-check-28-dec 404  1 False
+http://www.lorvixsolutions.in/ 301 https://www.lorvixsolutions.in/  False
+https://nanotechpvd.in/ 200  0 True
+https://spectrumcuttingtools.com/ 200  0 False
+https://pixelframes.co.in/ 200  0 True
+https://dhanalakshmienterprises.netlify.app/ 200  0 False

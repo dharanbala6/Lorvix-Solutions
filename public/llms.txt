@@ -1,28 +1,30 @@
 # Lorvix Solutions
 
-> Lorvix Solutions is an India-based website design and software development studio for growing brands, B2B teams, manufacturers, retailers and service businesses. We work remotely with clients in the United States, United Kingdom, European Union, Australia, India, United Arab Emirates and New Zealand.
+> Lorvix Solutions is a manufacturing website design and software development studio in Chennai, India for growing brands, B2B teams, manufacturers, retailers and service businesses. We work remotely from India and welcome international enquiries, including those from the United States, United Kingdom, Canada, Australia, Ireland, United Arab Emirates, New Zealand, Singapore, Malta and Qatar.
 
 ## Services
 
+- [Industrial website design](https://lorvixsolutions.in/manufacturing-website-design) for manufacturers, machine shops and suppliers.
+- [Custom ERP systems](https://lorvixsolutions.in/custom-erp-development) for stock, purchasing and invoicing.
+
+- [First business website](https://lorvixsolutions.in/small-business-website-development): content, domain setup, hosting choices and handover.
 - [Custom website design](https://lorvixsolutions.in/website-design-agency): business websites, landing pages, redesigns and maintenance.
-- [Business website development](https://lorvixsolutions.in/business-website-development): industrial websites, B2B product catalogues and quote forms.
+- [Business website development](https://lorvixsolutions.in/business-website-development): professional services, project pages and quote forms.
 - [Web development](https://lorvixsolutions.in/web-development): MVPs, customer portals, workflow software and integrations.
 - [Shopify and custom e-commerce](https://lorvixsolutions.in/shopify-development): store setup, migration, product pages and payment integrations.
 - [ERP and automation](https://lorvixsolutions.in/#services): inventory, purchasing, sales, invoicing and connections to existing tools.
 
 ## Commitments
 
-- A 24/7 live development link for reviewing work in progress.
-- Designs refined until the client approves, with no extra design revision fees.
-- Lifetime free bug-fix support for work delivered by Lorvix Solutions.
-- 100% ownership of custom code and design assets at handover. Third-party platforms, apps and fonts retain their own licences.
+- Work directly with developers and review progress through a shared preview.
+- Lorvix provides free lifetime bug fixes for its work. Maintenance and new features are quoted separately.
 
 ## Project pricing
 
-Lorvix Solutions quotes website and software work individually. There are no published fixed prices or delivery deadlines. Content, features, integrations and migrations affect the quote.
+Lorvix Solutions quotes website and software work individually. A custom business website or Shopify store typically costs $700 to $3,500+ (₹60,000 to ₹3,00,000+). A standard build usually takes 2 to 4 weeks. These are planning estimates. The proposal confirms scope, price and schedule. Content, features, integrations and migrations affect the quote.
 
 - Landing page tier: a single service, campaign or product page, priced by scope.
-- Business website tier: a multi-page brand website or B2B product catalogue, priced by scope.
+- Business website tier: a multi-page brand website, priced by scope.
 - Custom development tier: a Shopify store, custom application or ERP integration, priced by scope.
 
 - [Request a project quote](https://lorvixsolutions.in/#enquiry)
@@ -30,10 +32,15 @@ Lorvix Solutions quotes website and software work individually. There are no pub
 ## Featured client websites built by Lorvix Solutions
 
 - [Nanotech PVD](https://nanotechpvd.in/): industrial coatings, tooling applications and quotation enquiries.
-- [Spectrum Cutting Tools](https://spectrumcuttingtools.com/): B2B cutting tool catalogue and manufacturing services.
+- [Spectrum Cutting Tools](https://spectrumcuttingtools.com/): Cutting tools and manufacturing services.
 - [Pixel Frames](https://pixelframes.co.in/): e-commerce store for photo frames, albums and prints.
-- [Pavithra Travels](https://pavithratravels.com/): travel packages and trip enquiries.
+- [Dhanalakshmi Enterprises](https://dhanalakshmienterprises.netlify.app/): industrial engineering, PVD coatings, tool regrinding and quotation requests.
+- [Detailed case studies](https://lorvixsolutions.in/case-studies): how buyers navigate three industrial sites and a photo store.
 - [Portfolio and project examples](https://lorvixsolutions.in/#work)
+
+## Planning a project
+
+- [Website planning guides](https://lorvixsolutions.in/insights): scope, ERP planning, migration and cost drivers.
 
 ## Contact
 
@@ -43,3 +50,15 @@ Lorvix Solutions quotes website and software work individually. There are no pub
 - [Phone +91 98849 48383](tel:+919884948383)
 - [WhatsApp](https://wa.me/919884948383)
 - [Privacy policy](https://lorvixsolutions.in/privacy-policy): enquiry data, optional analytics, session recordings and privacy choices.
+
+## Lorvix Insights
+
+- [RSS](https://lorvixsolutions.in/rss.xml)
+- [How much does a business website cost?](https://lorvixsolutions.in/insights/business-website-development-cost): Estimate your first year of website costs by separating the build, content, migration and recurring fees. Compare five common types of project.
+- [Custom ERP vs ready-made ERP software](https://lorvixsolutions.in/insights/custom-erp-vs-ready-made-erp): Test a changed order, compare permissions and integration costs, and plan data exports before choosing an ERP system.
+- [How long does it take to build a website?](https://lorvixsolutions.in/insights/how-long-to-build-a-website): Map planning, content, design, testing and approval time. Work through a sample schedule and find the tasks most likely to delay launch.
+- [How to hire a reliable website developer for your business](https://lorvixsolutions.in/insights/how-to-hire-a-website-developer): Interview a developer using a real customer task. Check their portfolio, payment milestones, account ownership and support before signing.
+- [What should a manufacturing website include?](https://lorvixsolutions.in/insights/manufacturing-website-guide): Help engineers check capability, compare specifications and send a useful RFQ. See three Lorvix projects for tooling and coating suppliers.
+- [Shopify vs custom e-commerce development](https://lorvixsolutions.in/insights/shopify-vs-custom-ecommerce): Compare checkout control, payments, hosting and daily operations. Test the hardest order in your store before choosing a platform.
+- [How to compare website quotes and prepare a brief](https://lorvixsolutions.in/insights/website-quote-checklist): Compare scope, migration, testing and handover on equal terms. Use a five-point brief to get proposals your team can evaluate.
+- [Does your business website need a redesign?](https://lorvixsolutions.in/insights/website-redesign-checklist): Run a mobile enquiry test, check speed and search visibility, and decide whether targeted repairs, a redesign or a rebuild makes sense.

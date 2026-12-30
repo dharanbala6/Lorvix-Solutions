@@ -1,0 +1,93 @@
+Passed 52 canonical and cache checks
+PASS local key, parameters and genuine 404 responses
+/case-studies/nanotech-pvd 1 1 1 1 1 [ 'network-dependency-tree-insight', 'render-blocking-insight' ]
+/case-studies/spectrum-cutting-tools 0.99 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/case-studies/dhanalakshmi-enterprises 1 1 1 1 1 [ 'network-dependency-tree-insight', 'render-blocking-insight' ]
+/case-studies/pixel-frames 1 1 1 1 1 [ 'network-dependency-tree-insight', 'render-blocking-insight' ]
+/manufacturing-website-design 0.99 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/b2b-product-catalogue-development 0.99 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/custom-erp-development 0.99 1 1 1 1 [ 'unused-javascript', 'network-dependency-tree-insight' ]
+/insights/business-website-development-cost 0.99 1 1 1 1 [ 'network-dependency-tree-insight', 'render-blocking-insight' ]
+/insights/custom-erp-vs-ready-made-erp 0.99 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/insights/how-long-to-build-a-website 1 1 1 1 1 [ 'network-dependency-tree-insight', 'render-blocking-insight' ]
+/insights/how-to-hire-a-website-developer 0.99 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/insights/manufacturing-website-guide 1 1 1 1 1 [ 'network-dependency-tree-insight', 'render-blocking-insight' ]
+/insights/shopify-vs-custom-ecommerce 1 1 1 1 1 [ 'network-dependency-tree-insight', 'render-blocking-insight' ]
+/insights/website-quote-checklist 0.99 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/insights/website-redesign-checklist 0.99 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/authors/lorvix-solutions 0.99 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/ 0.99 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/small-business-website-development 1 1 1 1 1 [
+  'cache-insight',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/business-website-development 0.99 1 1 1 1 [
+  'unused-javascript',
+  'cache-insight',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/website-design-agency 1 1 1 1 1 [ 'network-dependency-tree-insight', 'render-blocking-insight' ]
+/web-development 0.99 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/shopify-development 0.99 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/case-studies 0.99 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/insights 0.98 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/contact 1 1 1 1 1 [ 'network-dependency-tree-insight', 'render-blocking-insight' ]
+/privacy-policy 0.99 1 1 1 1 [
+  'unused-javascript',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]

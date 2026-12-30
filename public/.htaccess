@@ -1,5 +1,8 @@
 <IfModule mod_mime.c>
   AddType application/manifest+json .webmanifest
+  <Files "rss.xml">
+    ForceType application/rss+xml
+  </Files>
   AddType text/plain .txt
   AddType application/json .json
   AddType application/agent-skills+md .md
@@ -17,7 +20,7 @@
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
   # Only the public, prerendered pages may be shared by a cache.
-  <FilesMatch "^(index|shopify-development|web-development|website-design-agency|business-website-development|privacy-policy|contact)\.html$">
+  <FilesMatch "^(index|case-studies--[a-z0-9-]+|insights--[a-z0-9-]+|authors--[a-z0-9-]+|manufacturing-website-design|custom-erp-development|case-studies|small-business-website-development|insights|shopify-development|web-development|website-design-agency|business-website-development|privacy-policy|contact)\.html$">
     Header set Cache-Control "public, max-age=0, s-maxage=300, must-revalidate"
   </FilesMatch>
   <FilesMatch "\.(webmanifest|xml|json|md)$">
@@ -27,13 +30,26 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?lorvixsolutions\.in(?::\d+)?$ [NC]
+  RewriteRule ^b2b-product-catalogue-development(?:/|\.html)?$ https://lorvixsolutions.in/custom-erp-development [R=301,L]
+  RewriteRule ^b2b-product-catalogue-development(?:/|\.html)?$ /custom-erp-development [R=301,L]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?lorvixsolutions\.in(?::\d+)?$ [NC]
+  RewriteRule ^website-design-cost-chennai(?:/|\.html)?$ https://lorvixsolutions.in/insights/business-website-development-cost [R=301,L]
+  RewriteRule ^website-design-cost-chennai(?:/|\.html)?$ /insights/business-website-development-cost [R=301,L]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?lorvixsolutions\.in(?::\d+)?$ [NC]
+  RewriteRule ^business-website-design-chennai(?:/|\.html)?$ https://lorvixsolutions.in/business-website-development [R=301,L]
+  RewriteRule ^business-website-design-chennai(?:/|\.html)?$ /business-website-development [R=301,L]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?lorvixsolutions\.in(?::\d+)?$ [NC]
+  RewriteRule ^website-redesign(?:/|\.html)?$ https://lorvixsolutions.in/website-design-agency [R=301,L]
+  RewriteRule ^website-redesign(?:/|\.html)?$ /website-design-agency [R=301,L]
+
   # Normalize public page aliases before the host rule to avoid a second hop.
   RewriteCond %{HTTP_HOST} ^(?:www\.)?lorvixsolutions\.in(?::\d+)?$ [NC]
   RewriteCond %{THE_REQUEST} "\s/+index\.html[?\s]" [NC]
   RewriteRule ^index\.html$ https://lorvixsolutions.in/ [R=301,L]
   RewriteCond %{HTTP_HOST} ^(?:www\.)?lorvixsolutions\.in(?::\d+)?$ [NC]
   RewriteCond %{THE_REQUEST} "\s/+[^? ]+(\.html|/)[?\s]" [NC]
-  RewriteRule ^(shopify-development|web-development|website-design-agency|business-website-development|privacy-policy|contact)(?:\.html|/)$ https://lorvixsolutions.in/$1 [R=301,L]
+  RewriteRule ^(manufacturing-website-design|custom-erp-development|case-studies|small-business-website-development|insights|shopify-development|web-development|website-design-agency|business-website-development|privacy-policy|contact)(?:\.html|/)$ https://lorvixsolutions.in/$1 [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^lorvixsolutions\.in(?::80)?$ [NC]
   RewriteCond %{HTTPS} !=on
@@ -46,8 +62,8 @@
   RewriteCond %{THE_REQUEST} "\s/+index\.html[?\s]" [NC]
   RewriteRule ^index\.html$ / [R=301,L]
   RewriteCond %{THE_REQUEST} "\s/+[^? ]+(\.html|/)[?\s]" [NC]
-  RewriteRule ^(shopify-development|web-development|website-design-agency|business-website-development|privacy-policy|contact)(?:\.html|/)$ /$1 [R=301,L]
+  RewriteRule ^(manufacturing-website-design|custom-erp-development|case-studies|small-business-website-development|insights|shopify-development|web-development|website-design-agency|business-website-development|privacy-policy|contact)(?:\.html|/)$ /$1 [R=301,L]
 
-  RewriteRule ^(shopify-development|web-development|website-design-agency|business-website-development|privacy-policy|contact)/?$ /$1.html [L]
+  RewriteRule ^(manufacturing-website-design|custom-erp-development|case-studies|small-business-website-development|insights|shopify-development|web-development|website-design-agency|business-website-development|privacy-policy|contact)/?$ /$1.html [L]
   ErrorDocument 404 /404.html
 </IfModule>

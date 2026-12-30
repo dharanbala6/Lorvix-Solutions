@@ -12,7 +12,7 @@ export default function PrivacyPolicy() {
       <article>
         <h1>Privacy policy</h1>
         <p className="policy-date">
-          Last updated <time dateTime="2026-12-28">28 December 2026</time>
+          Last updated <time dateTime="2026-12-30">30 December 2026</time>
         </p>
         <p>
           Lorvix Solutions, based in India, is responsible for the personal information we collect through
@@ -36,6 +36,16 @@ export default function PrivacyPolicy() {
           time of each request. We use technical information to deliver the site, investigate errors and
           prevent abuse. We store your analytics choice in this browser’s local storage so we can respect it
           on future visits.
+        </p>
+        <h2>Chat with Lily</h2>
+        <p>
+          Lily is our AI assistant. The live chat widget connects your browser to
+          Tawk.to. Tawk.to can receive your IP address, page address, browser information and messages,
+          and use cookies to keep the conversation available across pages. Our team can review chats
+          and follow up on support requests. Please keep passwords and confidential files out of chat.
+        </p>
+        <p>
+          Chat works independently of analytics. You can also use our <a href="/contact">contact form</a>.
         </p>
         <h2>Optional analytics and session recordings</h2>
         <p>

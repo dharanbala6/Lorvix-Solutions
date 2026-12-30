@@ -6,6 +6,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import NotFound from './pages/NotFound'
 import ScrollToTop from '@/components/ScrollToTop'
+import Lily from '@/components/Lily'
 import AnalyticsConsent from '@/components/AnalyticsConsent'
 
 
@@ -35,6 +36,7 @@ export default function App() {
       <Footer />
       <QuickContact />
       <AnalyticsConsent />
+      <Lily />
     </div>
   )
 }

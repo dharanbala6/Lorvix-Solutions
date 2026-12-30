@@ -14,6 +14,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert'),fs=req
  await p.route('**/*',r=>{
   const u=new URL(r.request().url())
   if(u.origin===base)return r.continue()
+  if(u.hostname==='embed.tawk.to')return r.fulfill({contentType:'application/javascript',body:'window.Tawk_API.onLoad()'})
   if(['www.clarity.ms','api.emailjs.com','www.googletagmanager.com','www.google-analytics.com'].includes(u.hostname))return r.fallback()
   return r.abort()
  })

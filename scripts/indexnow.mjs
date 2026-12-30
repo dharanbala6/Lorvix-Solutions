@@ -1,15 +1,14 @@
-import { readFileSync, writeFileSync, renameSync, existsSync, readdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, renameSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
 
 const host = 'lorvixsolutions.in'
 const origin = 'https://' + host
-const files = readdirSync('public').filter(name => /^[a-f0-9]{32}\.txt$/.test(name))
-if (files.length !== 1) throw Error('Expected one public IndexNow verification file')
-const key = files[0].slice(0,-4)
-const keyLocation = origin + '/' + files[0]
+const key = '1445e19763c347ce9d04a2fa5bfe6e34'
+const keyFile = key + '.txt'
+const keyLocation = origin + '/' + keyFile
 const read = name => readFileSync(name,'utf8')
-if (read('public/'+files[0]) !== key || read('dist/'+files[0]) !== key) throw Error('Rebuild with the IndexNow key')
+if (read('public/'+keyFile) !== key || read('dist/'+keyFile) !== key) throw Error('Rebuild with the IndexNow key')
 const state = '.indexnow-state.json'
 const prior = existsSync(state) ? JSON.parse(read(state)) : {}
 const sitemap = read('dist/sitemap.xml')

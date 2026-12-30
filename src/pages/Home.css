@@ -433,6 +433,7 @@
     color: white;
     border-radius: 5px;
   }
+  .mobile-enquiry a {min-width:0;font-size:clamp(12px,3.7vw,16px)}
   .mobile-enquiry a + a,
   .studio .mobile-enquiry a + a:hover {
     background: #111;

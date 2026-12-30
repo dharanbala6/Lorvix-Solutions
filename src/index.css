@@ -68,7 +68,9 @@ body {
 .analytics-choice {
   position: fixed;
   bottom: 14px;
-  right: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 440px;
   z-index: 30;
   max-width: min(440px, calc(100vw - 28px));
   padding: 14px 18px;
@@ -108,7 +110,6 @@ body:has(form:focus-within) .analytics-choice {
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 10px;
-    right: 6px;
     max-width: calc(100vw - 12px);
     padding: 9px 12px;
     font-size: 0.8125rem;
@@ -123,3 +124,27 @@ body:has(form:focus-within) .analytics-choice {
     min-height: 36px;
   }
 }
+
+/* Only shown when the provider fails. The native widget has no position overrides. */
+.chat-recovery {
+  position:fixed;
+  z-index:14;
+  inset:auto 0 calc(18px + env(safe-area-inset-bottom));
+  margin:auto;
+  width:fit-content;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  background:#fff;
+  border:1px solid #dfe4ed;
+  border-radius:40px;
+  padding:8px 8px 8px 18px;
+  box-shadow:0 4px 18px #10244a1a;
+}
+.chat-recovery a {display:block;font-weight:600}
+.chat-recovery a + a {font-size:12px;font-weight:500;color:#0052ff;text-decoration:underline}
+.chat-recovery button {display:grid;place-items:center;width:36px;height:36px}
+@media(max-width:850px){
+  .chat-recovery {bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+body:has(.analytics-choice,form:focus-within,.mobile-menu[open],dialog[open]) .chat-recovery {display:none}

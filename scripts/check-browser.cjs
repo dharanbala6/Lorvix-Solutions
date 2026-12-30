@@ -34,7 +34,14 @@ const {chromium}=require('playwright-core'),assert=require('node:assert'),fs=req
  if(['/web-development','/small-business-website-development','/business-website-development','/website-design-agency','/shopify-development','/manufacturing-website-design','/custom-erp-development'].includes(path)){
   assert.equal(await p.locator('.mobile-enquiry a').first().getAttribute('href'),'/contact?service='+path.slice(1)+'#project-form')
  }
- const graph=await p.locator('head script[type="application/ld+json"]').evaluate(el=>JSON.parse(el.textContent)['@graph'])
+ const schemas=await p.locator('head script[type="application/ld+json"]').evaluateAll(els=>els.map(el=>JSON.parse(el.textContent)))
+ const graph=schemas.find(schema=>schema['@graph'])['@graph']
+ const faqSchemas=schemas.filter(schema=>schema['@type']==='FAQPage')
+ const faqRows=await p.locator('.buyer-faq details').evaluateAll(rows=>rows.map(row=>[
+   row.querySelector('h3').textContent.trim(),row.querySelector('p').textContent.trim()
+ ]))
+ assert.equal(faqSchemas.length,faqRows.length ? 1 : 0,path)
+ if(faqRows.length)assert.deepEqual(faqSchemas[0].mainEntity.map(q=>[q.name,q.acceptedAnswer.text]),faqRows,path)
  const org=graph.filter(n=>n['@type']==='Organization')
  assert.equal(org.length,1)
  assert.equal(org[0]['@id'],'https://lorvixsolutions.in')

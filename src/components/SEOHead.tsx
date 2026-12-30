@@ -38,18 +38,18 @@ export default function SEOHead({
       isPartOf: { '@id': website['@id'] },
       inLanguage: 'en',
     },
-    ...nodes.filter(n=>n!==pageNode).map((node) =>
-      node['@type'] === 'FAQPage'
-        ? {
-            ...node,
-            '@id': canonical + '#faq',
-            url: canonical + '#faq',
-            isPartOf: { '@id': canonical + '#page' },
-          }
-        : node,
-    ),
+    ...nodes.filter(node => node !== pageNode && node['@type'] !== 'FAQPage'),
   ]
-  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
+  const faq = nodes.find(node => node['@type'] === 'FAQPage')
+  const serialize = (data: object) =>
+    JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')
+  const json = serialize({ '@graph': graph })
+  const faqJson = faq && serialize({
+    ...faq,
+    '@id': canonical + '#faq',
+    url: canonical + '#faq',
+    isPartOf: { '@id': canonical + '#page' },
+  })
   return (
     <Helmet defer={false}>
       <title>{title}</title>
@@ -75,6 +75,7 @@ export default function SEOHead({
       <meta name="twitter:image" content={ogImage} />
       <meta name="twitter:image:alt" content={ogImageAlt} />
       {!noIndex && <script type="application/ld+json">{json}</script>}
+      {!noIndex && faqJson && <script type="application/ld+json">{faqJson}</script>}
     </Helmet>
   )
 }

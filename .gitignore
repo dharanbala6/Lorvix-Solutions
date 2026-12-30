@@ -27,3 +27,10 @@ dist-ssr
 .env
 .env.*
 .indexnow-state.json*
+
+# Local SEO audits, review data and rendering artefacts
+/docs/seo/
+/reports/seo/
+/review/*
+!/review/weekly.py
+/.render

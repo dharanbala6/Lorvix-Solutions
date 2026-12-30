@@ -55,8 +55,13 @@ for (const path of [...paths, '/404']) {
   if (path !== '/404') {
     if (!head.includes('name="robots" content="index, follow')) throw Error('Non-indexable page ' + path)
     const blocks = [...head.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
-    if (blocks.length !== 1) throw Error('Missing or duplicate JSON-LD on ' + path)
-    const graph = JSON.parse(blocks[0][1])['@graph']
+    const schemas = blocks.map(block => JSON.parse(block[1]))
+    const graph = schemas.find(schema => schema['@graph'])?.['@graph']
+    const faqCount = body.includes('class="buyer-faq"') ? 1 : 0
+    if (!Array.isArray(graph) || schemas.length !== 1 + faqCount ||
+        schemas.filter(schema => schema['@type'] === 'FAQPage').length !== faqCount ||
+        graph.some(node => node['@type'] === 'FAQPage'))
+      throw Error('Missing or duplicate JSON-LD on ' + path)
     const orgs = graph.filter(node => node['@type'] === 'Organization')
     const service = graph.find(node => node['@type'] === 'ProfessionalService')
     if (orgs.length !== 1 || orgs[0]['@id'] !== 'https://lorvixsolutions.in' ||

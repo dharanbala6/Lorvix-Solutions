@@ -22,13 +22,16 @@ for(const url of urls){
   assert(html.includes('rel="canonical" href="'+url+'"') && html.includes('property="og:url" content="'+url+'"'),url)
   assert(html.includes('name="robots" content="index, follow') && !html.includes('content="noindex') && html.includes('lang="en"'),url)
   for(const name of ['og:image','og:title','og:description','twitter:card','twitter:image'])assert(html.includes('"'+name+'"'),url)
-  const graph=JSON.parse(html.match(/<script[^>]*application\/ld\+json[^>]*>(.*?)<\/script>/s)[1])['@graph']
-  const faqs=graph.filter(n=>n['@type']==='FAQPage')
+  const blocks=[...html.split('</head>')[0].matchAll(/<script[^>]*application\/ld\+json[^>]*>(.*?)<\/script>/gs)]
+  const schemas=blocks.map(block=>JSON.parse(block[1]))
+  const graph=schemas.find(schema=>schema['@graph'])['@graph']
+  assert(!graph.some(node=>node['@type']==='FAQPage'),url)
+  const faqs=schemas.filter(schema=>schema['@type']==='FAQPage')
   const section=html.match(/<div id="faq" class="buyer-faq">(.*?)<\/div>/s)?.[1]
   assert.equal(faqs.length,section ? 1 : 0,url)
   if(path==='/')assert(section,url)
   if(section){
-    assert(html.split('</head>')[0].includes('"@type":"FAQPage"'),url)
+    assert.equal(faqs[0]['@context'],'https://schema.org',url)
     const rows=[...section.matchAll(/<details([^>]*)><summary><h3>(.*?)<\/h3><\/summary><p>(.*?)<\/p><\/details>/gs)]
     const entries=faqs[0].mainEntity
     assert.equal(rows.length,entries.length,url)

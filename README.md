@@ -20,10 +20,10 @@ Deploy the contents of `dist/` including `.htaccess` to the site document root o
 
 ## Lorvix Insights
 
-See docs/seo/18-content-publishing-guide.md for editorial workflow and docs/seo/24-release-checks.md for release verification. Use the generated dist/.htaccess for article routing.
+The local audit folder is excluded from Git. If available, see docs/seo/18-content-publishing-guide.md for editorial workflow and docs/seo/24-release-checks.md for release verification. Use the generated dist/.htaccess for article routing.
 
 ## Industrial website release
 
 Use npm ci, npm run build, npm run lint and npm test. Run npm run preview:apache in a separate terminal for the local Windows XAMPP preview. APACHE_ROOT defaults to D:/xampp/apache. The Apache process listens on loopback port 4498 and reads dist/.htaccess. Stop it with Ctrl+C. In another terminal run npm run test:redirects, npm run test:e2e (Edge) and npm run audit:lighthouse (Chrome). Use a local Apache-compatible server if your distribution uses different modules. For individual audits pass paths after --, for example npm run audit:lighthouse -- /insights /manufacturing-website-design.
 
-Run npm run indexnow:dry-run locally. Read reports/seo/deployment-checklist.md before any release or submission. Keep the submission state outside the web root. The production ZIP is for the marketing domain only.
+Run npm run indexnow:dry-run locally. Run npm run build and npm test before release. The local deployment checklist, when available, is at reports/seo/deployment-checklist.md. Keep the submission state outside the web root. The production ZIP is for the marketing domain only.

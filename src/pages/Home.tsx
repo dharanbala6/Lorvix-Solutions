@@ -1,3 +1,4 @@
+import { jumpToProject, watchShowcase } from '@/lib/showcase'
 import { approvedPricing, approvedTestimonials } from '@/lib/approvedContent'
 import { chat, similar, useChatContext } from '@/lib/measurement'
 import { track } from '@/lib/measurement'
@@ -5,7 +6,7 @@ import FAQ from '@/components/FAQ'
 import { homeFaq } from '@/lib/faq'
 import { faqSchema, serviceList, provider } from '@/lib/structuredData'
 import { useFieldErrors } from '@/hooks/useFieldErrors'
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import emailjs from '@emailjs/browser'
 import { Check, MessageCircle, CalendarDays } from 'lucide-react'
 import SEOHead from '@/components/SEOHead'
@@ -241,9 +242,11 @@ function Why() {
 }
 
 function Work() {
+  const stage = useRef<HTMLDivElement>(null)
   const [active, select] = useState(0)
-  const project = projects[active]
-  function browser(item: typeof project, thumbnail = false) {
+  useEffect(() => watchShowcase(stage.current, select), [])
+
+  function browser(item: typeof projects[number]) {
     const image = '/' + item.domain.split('.')[0]
     return (
       <span className="browser">
@@ -257,7 +260,7 @@ function Work() {
           height="900"
           src={image + '.webp'}
           srcSet={image + '-720.webp 720w, ' + image + '.webp 1440w'}
-          sizes={thumbnail ? '(max-width: 1023px) 44vw, 300px' : '(max-width: 850px) 89vw, 620px'}
+          sizes="(max-width: 899px) 83vw, (max-width: 1440px) 44vw, 620px"
           alt={item.name + ' desktop website — ' + item.sector}
         />
       </span>
@@ -266,7 +269,7 @@ function Work() {
   return (
     <section id="work" className="band">
       <div className="wrap">
-        <h2>Selected client projects</h2>
+        <h2 className="work-title">Selected client projects</h2>
         <p className="work-intro">
           Explore our work for <a target="_blank" rel="noopener noreferrer" href="https://nanotechpvd.in/">Nanotech PVD</a>,{' '}
           <a target="_blank" rel="noopener noreferrer" href="https://spectrumcuttingtools.com/">Spectrum Cutting Tools</a> and{' '}
@@ -274,62 +277,75 @@ function Work() {
           how <a target="_blank" rel="noopener noreferrer" href="https://pixelframes.co.in/">Pixel Frames</a> organises its online shop.
         </p>
         <a className="text-link inline-block mb-6" href="/case-studies">Read the four project case studies</a>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-          {projects.map((item, i) => (
-            <button
-              key={item.name}
-              className="sample"
-              aria-pressed={i === active}
-              aria-controls="study"
-              onClick={() => {
-                if (i !== active) track('case_study_view')
-                select(i)
-                track('portfolio_view')
-              }}
-            >
-              {browser(item, true)}
-              {item.name}
-            </button>
-          ))}
-        </div>
-        <article id="study" aria-live="polite" className="split">
-          <div className="devices">
-            {browser(project)}
-            <img
-              className="phone"
-              loading="lazy"
-              width="585"
-              height="1200"
-              src={'/' + project.domain.split('.')[0] + '-phone.webp'}
-              alt={project.name + ' mobile website — ' + project.sector}
-            />
-          </div>
-          <div>
-            <h3>{project.name}</h3>
-            <p>{project.sector}</p>
-            <dl>
-              {['The Problem', 'What Lorvix Built', 'What visitors can do'].map((key, i) => (
-                <div key={key}>
-                  <dt>{key}</dt>
-                  <dd>{[project.problem, project.build, project.outcome][i]}</dd>
-                </div>
+        <div className="work-track">
+          <div className="work-stage" ref={stage}>
+            <div className="project-nav" role="group" aria-label="Choose a project">
+              <span className="project-count" aria-hidden="true">
+                <b>0{active + 1}</b> / 0{projects.length}
+              </span>
+              {projects.map((item, i) => (
+                <button
+                  key={item.name}
+                  className="sample"
+                  aria-pressed={i === active}
+                  aria-controls={'project-' + i}
+                  onClick={() => {
+                    if (i !== active) track('case_study_view')
+                    select(i)
+                    jumpToProject(stage.current, i)
+                    track('portfolio_view')
+                  }}
+                >
+                  {item.name}
+                </button>
               ))}
-            </dl>
-            <a
-              className="text-link"
-              onClick={() => track('portfolio_site_click')}
-              href={'https://' + project.domain + '/'}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Visit {project.name}
-            </a>
-            <div className="flex flex-wrap gap-5 mt-5">
-              <a className="text-link" href={studyPath(project.domain.split('.')[0])}>Read case study</a>
-              <a className="text-link" href={similar(project.domain)}>Request a similar project</a>
+              <span className="project-progress" aria-hidden="true"
+                style={{ transform: 'scaleX(' + (active + 1) / projects.length + ')' }} />
+            </div>
+            <div id="study">
+              {projects.map((project, index) => (
+                <article key={project.domain} id={'project-' + index} className="project-panel" data-active={index === active}>
+                  <div className="devices">
+                    {browser(project)}
+                    <img
+                      className="phone"
+                      loading="lazy"
+                      width="585"
+                      height="1200"
+                      src={'/' + project.domain.split('.')[0] + '-phone.webp'}
+                      alt={project.name + ' mobile website — ' + project.sector}
+                    />
+                  </div>
+                  <div>
+                    <h3>{project.name}</h3>
+                    <p>{project.sector}</p>
+                    <dl>
+                      {['The Problem', 'What Lorvix Built', 'What visitors can do'].map((key, i) => (
+                        <div key={key}>
+                          <dt>{key}</dt>
+                          <dd>{[project.problem, project.build, project.outcome][i]}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <a
+                      className="text-link"
+                      onClick={() => track('portfolio_site_click')}
+                      href={'https://' + project.domain + '/'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Visit {project.name}
+                    </a>
+                    <div className="project-links">
+                      <a className="text-link" href={studyPath(project.domain.split('.')[0])}>Read case study</a>
+                      <a className="text-link" href={similar(project.domain)}>Request a similar project</a>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
-        </article>
+        </div>
       </div>
     </section>
   )
@@ -342,18 +358,18 @@ export default function Home() {
   return (
     <>
       <SEOHead
-        title="Manufacturing & Industrial Website Development | Lorvix"
+        title="B2B Web Development & Custom ERP Studio | Lorvix Solutions"
         schema={homeSchema}
         canonical="https://lorvixsolutions.in/"
-        description="Industrial website design for manufacturers and engineering suppliers. Explore custom ERP systems and RFQ workflows from Lorvix."
+        description="Lorvix Solutions is a B2B web development studio in Chennai, India. We build custom websites, ERP systems and web apps for businesses worldwide."
         ogImage="https://lorvixsolutions.in/client-work.jpg"
         ogImageAlt="Lorvix Solutions websites for Nanotech PVD and Pixel Frames"
       />
       <main>
         <section className="wrap split intro">
           <div>
-            <h1>Website design for manufacturers and industrial suppliers</h1>
-            <p>We build <a className="text-link" href="/manufacturing-website-design">industrial websites</a> that help buyers check your capabilities and request a quote. Our <a className="text-link" href="/custom-erp-development">ERP systems</a> connect orders, production, stock and invoicing.</p>
+            <h1>Custom websites and ERP software for growing businesses</h1>
+            <p>Based in Chennai, India, Lorvix Solutions specialises in <a className="text-link" href="/manufacturing-website-design">industrial websites for manufacturers</a>. We also build <a className="text-link" href="/custom-erp-development">custom ERP systems</a> and <a className="text-link" href="/web-development">business web apps</a> for teams worldwide.</p>
             <div className="actions flex flex-wrap items-center">
               <a className="action desktop-quote" href="#quote">Discuss Your Project</a>
               <a className="action mobile-quote" href="#enquiry">Discuss Your Project</a>
@@ -404,7 +420,7 @@ export default function Home() {
             and we’ll help you find a way to solve it.
           </p>
         </section>
-        <section id="process" className="wrap block-space">
+        <section className="wrap block-space process-block">
           <div id="about" className="mb-10 max-w-3xl">
             <h2>About Lorvix Solutions</h2>
             <p>
@@ -413,16 +429,27 @@ export default function Home() {
               and discuss handover with us at <a className="text-link" href="mailto:support@lorvixsolutions.in">support@lorvixsolutions.in</a>.
             </p>
           </div>
-          <h2>How we work</h2>
-          <ol className="grid md:grid-cols-3 gap-8">
-            {steps.map(([title, body], i) => (
-              <li key={title}>
-                <span>0{i + 1}</span>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </li>
-            ))}
-          </ol>
+          <div id="process">
+            <div className="process-stage">
+              <h2>How <em>we</em> work</h2>
+              <div className="process-body">
+                <div className="step-counter" aria-hidden="true">
+                  <span>0</span>
+                  <div className="digit-window">
+                    {steps.map(([title], i) => <span key={title}>{i + 1}</span>)}
+                  </div>
+                </div>
+                <ol className="grid md:grid-cols-3 gap-8">
+                  {steps.map(([title, body], i) => (
+                    <li key={title}>
+                      <span>0{i + 1}</span>
+                      <div><h3>{title}</h3><p>{body}</p></div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
           <p className="mt-8"><a className="text-link" href="/insights/website-quote-checklist">What to prepare for a website quote</a></p>
         {approvedTestimonials.length > 0 && <section className="block-space"><h2>Client feedback</h2>
           {approvedTestimonials.map(t => <blockquote key={t.attribution}>{t.quote} <cite>{t.attribution}</cite></blockquote>)}</section>}

@@ -1,6 +1,6 @@
 # Lorvix Solutions
 
-> Lorvix Solutions is a manufacturing website design and software development studio in Chennai, India for growing brands, B2B teams, manufacturers, retailers and service businesses. We work remotely from India and welcome international enquiries, including those from the United States, United Kingdom, Canada, Australia, Ireland, United Arab Emirates, New Zealand, Singapore, Malta and Qatar.
+> Lorvix Solutions is a B2B web development and custom ERP studio in Chennai, India for growing brands, B2B teams, manufacturers, retailers and service businesses. We work remotely from India and welcome international enquiries, including those from the United States, United Kingdom, Canada, Australia, Ireland, United Arab Emirates, New Zealand, Singapore, Malta and Qatar.
 
 ## Services
 
@@ -10,9 +10,8 @@
 - [First business website](https://lorvixsolutions.in/small-business-website-development): content, domain setup, hosting choices and handover.
 - [Custom website design](https://lorvixsolutions.in/website-design-agency): business websites, landing pages, redesigns and maintenance.
 - [Business website development](https://lorvixsolutions.in/business-website-development): professional services, project pages and quote forms.
-- [Web development](https://lorvixsolutions.in/web-development): MVPs, customer portals, workflow software and integrations.
+- [Custom web applications](https://lorvixsolutions.in/web-development): customer portals, booking systems, dashboards and API integrations.
 - [Shopify and custom e-commerce](https://lorvixsolutions.in/shopify-development): store setup, migration, product pages and payment integrations.
-- [ERP and automation](https://lorvixsolutions.in/#services): inventory, purchasing, sales, invoicing and connections to existing tools.
 
 ## Commitments
 
@@ -21,7 +20,7 @@
 
 ## Project pricing
 
-Lorvix Solutions quotes website and software work individually. A custom business website or Shopify store typically costs $700 to $3,500+ (₹60,000 to ₹3,00,000+). A standard build usually takes 2 to 4 weeks. These are planning estimates. The proposal confirms scope, price and schedule. Content, features, integrations and migrations affect the quote.
+Lorvix Solutions quotes website and software work individually. A custom business website or Shopify store typically costs $700 to $3,500+ USD, depending on the scope of work. A standard build usually takes 2 to 4 weeks. These are planning estimates. The proposal confirms scope, price and schedule. Content, features, integrations and migrations affect the quote.
 
 - Landing page tier: a single service, campaign or product page, priced by scope.
 - Business website tier: a multi-page brand website, priced by scope.

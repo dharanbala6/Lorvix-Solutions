@@ -1,9 +1,13 @@
+import { enableScrolling, resetScroll, revealOnScroll } from '@/lib/scroll'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation()
+  useEffect(enableScrolling, [])
+  useEffect(revealOnScroll, [pathname])
   useEffect(() => {
+    resetScroll()
     if (hash) {
       const id = hash === '#quote' && matchMedia('(max-width:850px)').matches ? 'enquiry' : hash.slice(1)
       const target = document.getElementById(id)

@@ -11,7 +11,7 @@ export const organization = {
   logo: { '@type': 'ImageObject', url: origin + '/icon-512.png', contentUrl: origin + '/icon-512.png' },
   image: origin + '/icon-512.png',
   description:
-    'Lorvix Solutions builds manufacturing websites, custom ERP software and Shopify stores from Chennai, India for businesses worldwide.',
+    'Lorvix Solutions is a B2B web development and custom ERP studio in Chennai, India, building websites, web applications and Shopify stores for businesses worldwide.',
   email,
   telephone,
   address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },

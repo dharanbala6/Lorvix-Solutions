@@ -6,6 +6,10 @@ const root='https://lorvixsolutions.in'
 const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const pages=new Map(), titles=new Set(), descriptions=new Set(), inbound=new Map()
 assert(urls.length>0 && urls.length===new Set(urls).size)
+const robots=read('robots.txt')
+assert(robots.split(/\r?\n/).includes('Sitemap: '+root+'/sitemap.xml'))
+assert(/^Allow:\s*\/\s*$/m.test(robots) && !/^Disallow:\s*\/\s*$/m.test(robots))
+const faqOwners = new Map()
 for(const url of urls){
   const path=new URL(url).pathname
   assert.equal(url,root+path)
@@ -34,12 +38,20 @@ for(const url of urls){
     assert.equal(faqs[0]['@context'],'https://schema.org',url)
     const rows=[...section.matchAll(/<details([^>]*)><summary><h3>(.*?)<\/h3><\/summary><p>(.*?)<\/p><\/details>/gs)]
     const entries=faqs[0].mainEntity
+    if(path==='/web-development'){
+      assert(!/\bERP\b/i.test([title,desc,JSON.stringify(entries)].join(' ')), 'Keep ERP topics on the ERP service page')
+      assert(!html.includes('From order to invoice'), 'Use a web application example')
+    }
+    if(path==='/custom-erp-development')assert(entries.every(q=>/\bERP\b/i.test(q.name)),url)
     assert.equal(rows.length,entries.length,url)
     assert(rows.length>0,url)
     if(path==='/')assert.equal(rows.length,7)
     const text=value=>value.replace(/<[^>]+>/g,'').replaceAll('&#x27;',"'").replaceAll('&quot;','"').replaceAll('&amp;','&')
     rows.forEach(([,attrs,heading,answer],i)=>{
       assert.equal(/\bopen\b/.test(attrs),i===0,url)
+      const question=text(heading).trim().toLowerCase().replace(/\s+/g,' ')
+      assert(!faqOwners.has(question), 'Duplicate FAQ on '+url+' and '+faqOwners.get(question)+': '+question)
+      faqOwners.set(question,url)
       const words=text(answer).trim().split(/\s+/).length
       assert(words>=45 && words<=55,url+' '+text(heading)+' '+words)
       assert.deepEqual(entries[i],{'@type':'Question',name:text(heading),acceptedAnswer:{'@type':'Answer',text:text(answer)}},url)
@@ -55,6 +67,20 @@ for(const url of urls){
   }
 }
 if(process.argv.includes('--links')){
+  for(const [path,html] of pages){
+    if(!/^\/(insights|case-studies)\//.test(path))continue
+    const main=html.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1]
+    assert(main,path)
+    for(const [,href,content] of main.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>(.*?)<\/a>/gs)){
+      const u=new URL(href,root+path)
+      // Keep in-page navigation, client examples and related editorial links distinct.
+      if(u.origin!==root || href.startsWith('#') || /^\/(insights|case-studies)\//.test(u.pathname))continue
+      const label=content.replace(/<[^>]+>/g,' ').trim()
+      const target=/\bERP\b/i.test(label) ? '/custom-erp-development'
+        : /\b(industrial|manufactur\w*)\b/i.test(label) ? '/manufacturing-website-design' : null
+      if(target)assert.equal(u.href,root+target,path+' → '+label)
+    }
+  }
   for(const [path,html] of pages)for(const [,href] of html.matchAll(/<a\b[^>]*?\bhref="([^"]*)"/g)){
     const u=new URL(href.replaceAll('&amp;','&'),root+path)
     if(u.origin!==root || u.pathname==='/rss.xml')continue

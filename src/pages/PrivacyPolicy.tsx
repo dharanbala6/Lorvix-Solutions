@@ -12,7 +12,7 @@ export default function PrivacyPolicy() {
       <article>
         <h1>Privacy policy</h1>
         <p className="policy-date">
-          Last updated <time dateTime="2026-12-30">30 December 2026</time>
+          Last updated <time dateTime="2027-01-02">2 January 2027</time>
         </p>
         <p>
           Lorvix Solutions, based in India, is responsible for the personal information we collect through
@@ -34,7 +34,7 @@ export default function PrivacyPolicy() {
         <p>
           Our hosting provider may process your IP address, browser information, the pages requested and the
           time of each request. We use technical information to deliver the site, investigate errors and
-          prevent abuse. We store your analytics choice in this browser’s local storage so we can respect it
+          prevent abuse. We store your analytics choice in this browserÃ¢â‚¬â„¢s local storage so we can respect it
           on future visits.
         </p>
         <h2>Chat with Lily</h2>
@@ -47,24 +47,55 @@ export default function PrivacyPolicy() {
         <p>
           Chat works independently of analytics. You can also use our <a href="/contact">contact form</a>.
         </p>
-        <h2>Optional analytics and session recordings</h2>
+        <h2>Cookieless Analytics and Visitor Measurement</h2>
         <p>
-          If you select “Allow analytics”, we use{' '}
-          <a href="https://policies.google.com/technologies/partner-sites">Google Analytics</a> to understand
-          traffic and page visits, and{' '}
-          <a href="https://privacy.microsoft.com/en-us/privacystatement">Microsoft Clarity</a> for heatmaps
-          and session recordings. These services may use cookies and process device and browser details, page
-          addresses, clicks, taps and scrolling. We configure Clarity to mask our enquiry forms.
+          We use <a href="https://policies.google.com/technologies/partner-sites">Google Analytics 4 (GA4)</a> to
+          measure visits, campaigns and enquiries, and <a href="https://privacy.microsoft.com/en-us/privacystatement">Microsoft Clarity</a> to
+          understand how people use pages and where they encounter problems.
         </p>
         <p>
-          You can decline analytics and still use the site and request a quote. To change your decision, open{' '}
-          <a href="#analytics-settings">Analytics settings</a> at the bottom of any page. Withdrawing consent
-          stops future tracking in this browser. You can also clear cookies and site data in your browser.
+          <strong>Before you decide.</strong> We start with analytics and advertising storage denied.
+          Where permitted, Google Analytics 4 and Microsoft Clarity can start measuring activity
+          without analytics cookies as soon as the page opens. Clarity uses a new value for each page
+          view in this mode. It does not use a cookie to connect those views into a browsing history.
+          If we cannot confirm permission for a service, we wait for your consent.
+          Leaving the banner unanswered never grants consent.
         </p>
         <p>
-          With your permission, we remember the first page viewed with analytics enabled in this
-          browser tab. We use that page name to understand which services visitors explore before
-          enquiring. Our enquiry events exclude the text you submit. We measure reading progress and contact clicks and remember the last guide and recognised campaign in this tab with analytics consent. A guide or project you choose may also appear in your editable enquiry context. WhatsApp opens a suggested message that you can edit before sending.
+          Cookieless requests can reveal your IP address during transmission, time, browser, device, language,
+          page address, referring site, campaign, consent state and actions such as a contact click or a successful
+          enquiry. Providers may use temporary page-level values. Clarity can transmit page content and interactions for playback
+          within a single page, even without cookies. Cookieless does not mean anonymous. We do not use fingerprinting or substitute
+          identifiers to link visits. Our enquiry events exclude the text you enter.
+        </p>
+        <p>
+          <strong>Your choices.</strong> Decline stops both services, including cookieless measurement.
+          A final consent change may be transmitted. Where offered, Cookieless only declines analytics cookies
+          but allows the limited measurement described above. Allow analytics permits analytics cookies,
+          GA4 visit and campaign reporting, and Clarity session recordings, heatmaps, clicks and scrolling.
+          We mask enquiry forms in Clarity. We never grant advertising consent. With analytics enabled, Microsoft services including Bing may
+          also receive requests and set third-party cookies. We cannot erase another domainÃ¢â‚¬â„¢s cookies.
+          You can remove these using your browserÃ¢â‚¬â„¢s site data controls.
+        </p>
+        <p>
+          With consent we store the landing page, last guide and recognised campaign in this tab until it
+          closes or you withdraw. Project and article links can also prefill your enquiry, and WhatsApp
+          messages are editable before sending. You can use the site and contact us without analytics.
+          Open <a href="#analytics-settings">Analytics settings</a> at the bottom of any page to change
+          your choice. We honour Global Privacy Control and Do Not Track as opt-outs. Your choice stays in
+          this browser until you change it or clear site data. Withdrawal stops future measurement and
+          cannot recall information already sent.
+        </p>
+        <p>
+          <strong>Legal basis and retention.</strong> We rely on consent for full analytics. Only where
+          permitted after assessment do we rely on our legitimate interest in measuring site performance
+          for limited cookieless statistics. Where permission is required, we wait for it. Google and
+          Microsoft process information under their respective terms and may process it abroad.
+          <a href="https://support.google.com/analytics/answer/7667196"> Standard GA4 retention settings</a> for
+          event and user data are two or fourteen months. Aggregate reports can last longer.
+          <a href="https://learn.microsoft.com/en-us/clarity/faq/"> Clarity recordings</a> are generally available
+          for 30 days. Saved recordings and aggregated reports may have longer retention periods.
+          Contact us for information about your data or to object to processing.
         </p>
         <h2>Calls, messages and other websites</h2>
         <p>
@@ -77,8 +108,7 @@ export default function PrivacyPolicy() {
         <h2>Why we use information and how long we keep it</h2>
         <p>
           We use enquiry information to take steps you request before a contract and to provide agreed
-          services. We rely on our legitimate interests in running and securing this site, and on your consent
-          for optional analytics. We may also need to keep records to meet legal obligations or resolve
+          services. We rely on our legitimate interests in running and securing this site, and on the analytics choices and legal bases described above. We may also need to keep records to meet legal obligations or resolve
           disputes.
         </p>
         <p>

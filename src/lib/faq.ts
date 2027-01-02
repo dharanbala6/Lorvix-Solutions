@@ -3,7 +3,7 @@ import type { Question } from './structuredData'
 export const homeFaq: Question[] = [
   {
     q: 'How much does a custom business website or Shopify store cost?',
-    a: 'A custom business website or Shopify store typically costs $700 to $3,500+ (₹60,000 to ₹3,00,000+). The price depends on page count, custom design, product variants and CRM or ERP integrations. Lorvix Solutions provides an itemised, fixed-price quote before development begins, with no hidden agency retainers.',
+    a: 'A custom business website or Shopify store typically costs $700 to $3,500+ USD, depending on the scope of work. Page count, custom design, product variants and CRM or ERP integrations all affect the estimate. Lorvix Solutions provides an itemised, fixed-price quote before development begins, with no hidden agency retainers.',
   },
   {
     q: 'How long does it take to build a custom website?',
@@ -44,12 +44,24 @@ export const designFaq: Question[] = [
     q: 'How do I review design changes remotely?',
     a: 'Open your development link on a phone or computer and send feedback by email or WhatsApp. Point to the page and describe the change you want. Lorvix Solutions refines the layout, colours and details during the agreed review stages and explains any extra costs before additional work begins.',
   },
+  {
+    q: 'Can you redesign an outdated B2B or industrial website without losing SEO?',
+    a: 'Yes, we can reduce the risk of losing search traffic during a redesign. We map existing URLs, preserve relevant metadata, set up permanent 301 redirects and improve mobile page speed. After launch, we check indexing, broken links and search traffic. Rankings can still fluctuate during the transition.',
+  },
 ]
 
 export const manufacturingFaq: Question[] = [
   {
-    q: 'What should a manufacturing website include?',
-    a: 'A manufacturing website should explain what you make, which applications you support and how a buyer can request a quote. For Nanotech PVD, Lorvix Solutions organised coating information by application so buyers can explore options for specific tools before contacting the engineering team. Include current certifications and sample specifications.',
+    q: 'What features should a B2B manufacturing website include?',
+    a: 'A B2B manufacturing website should include technical specifications, part-number search, downloadable PDF datasheets or CAD files, current certifications such as ISO 9001 and a request for quote form with secure file upload. Group products by application so engineers can compare suitable options before sending drawings to your team.',
+  },
+  {
+    q: 'How can I show buyers that my factory can handle their order?',
+    a: 'Show buyers the materials, tolerances, batch sizes and inspection methods your factory supports. Pair each capability with a real example, such as a machined part with its dimensions and surface finish. Include a dated certificate where relevant and explain how buyers can request a sample.',
+  },
+  {
+    q: 'How should we organise technical information for buyers?',
+    a: 'Group technical information by the application buyers have in mind. For Nanotech PVD, Lorvix Solutions organised coatings by application so engineers could compare options for specific tools. Link each application to relevant materials, performance limits and a way to ask an engineer about unusual requirements.',
   },
   {
     q: 'Can buyers request a quote for a specific product?',
@@ -90,61 +102,57 @@ export const shopifyFaq: Question[] = [
 export const businessFaq: Question[] = [
   {
     q: 'Do we need a separate page for every service?',
-    a: 'Give a service its own page when it has different buyers, evidence or requirements. Closely related options can share a comparison on a single page. For example, buyers comparing two surface finishes may find one table of material compatibility and tolerances more useful than two separate pages.',
+    a: 'Give a service its own page when it serves a different audience or solves a different problem. For example, a consultancy might separate strategy workshops from ongoing advisory services. If two maintenance packages differ only in response times and included hours, compare them in a single table.',
+  },
+  {
+    q: 'What should we ask for on a service enquiry form?',
+    a: 'Ask for a name, a way to reply and a short description of the work. Add a service selector if different teams handle different requests. For example, a maintenance company might ask for a postcode to confirm coverage before arranging a visit. Leave nonessential fields optional.',
+  },
+  {
+    q: 'Can you connect our booking calendar and CRM to the website?',
+    a: 'Yes, if your booking calendar and CRM support the connection. We can show available appointments, record the selected service and assign the enquiry to the right adviser. Before launch, we test bookings, cancellations and rescheduling to check that your team sees the correct time and customer details.',
+  },
+  {
+    q: 'Do we need a separate page for each area we serve?',
+    a: 'Create a separate area page when customers need local information to decide whether to book. Include the services available, travel charges, appointment hours or a local project example. If your offer is the same across several towns, list them together on one clear service area page.',
   },
   {
     q: 'Can we keep our domain and email?',
     a: 'Usually. We inventory current records, agree on access and check email delivery before and after the website switch. Your domain can stay with your current registrar. Before launch, we record the settings that direct mail to your provider. We then test incoming and outgoing messages from an external account.',
   },
-  {
-    q: 'What features should a B2B manufacturing website include?',
-    a: 'A B2B manufacturing website should include technical specifications, part-number search, downloadable PDF datasheets or CAD files, current certifications such as ISO 9001 and a request for quote form with secure file upload. Group products by application so engineers can compare suitable options before sending drawings to your team.',
-  },
-  {
-    q: 'Can you redesign an outdated B2B or industrial website without losing SEO?',
-    a: 'Yes, we can reduce the risk of losing search traffic during a redesign. We map existing URLs, preserve relevant metadata, set up permanent 301 redirects and improve mobile page speed. After launch, we check indexing, broken links and search traffic. Rankings can still fluctuate during the transition.',
-  },
-  {
-    q: 'How can I show buyers that my factory can handle their order?',
-    a: 'Show buyers the materials, tolerances, batch sizes and inspection methods your factory supports. Pair each capability with a real example, such as a machined part with its dimensions and surface finish. Include a dated certificate where relevant and explain how buyers can request a sample.',
-  },
 ]
 
 export const erpFaq: Question[] = [
   {
-    q: 'When should we configure an existing ERP?',
-    a: 'If staff can complete a representative order, change it and reconcile the result within an existing product, configuration may be the simplest option. Price the licences and support against the cost of maintaining a custom system. Test returns and partial deliveries as well as routine sales.',
+    q: 'What is ERP software?',
+    a: 'Enterprise resource planning (ERP) software connects business functions such as purchasing, production, inventory and finance through shared records. When a manufacturer confirms a sales order, the system can reserve materials, flag shortages for purchasing and give finance the delivery details needed to prepare an invoice.',
   },
   {
-    q: 'Can we migrate in stages?',
-    a: 'Yes, provided each record has a clear owner during the transition. Choose one warehouse or product family, agree which system accepts changes and reconcile both systems before expanding. Compare physical stock, outstanding orders and invoice totals at the end of the pilot. Resolve discrepancies before moving the next warehouse.',
+    q: 'How much does ERP cost?',
+    a: 'ERP costs include software licences or custom development, data migration, integrations, training and ongoing support. Compare proposals over the same period and for the same number of users and locations. Ask suppliers to itemise recurring fees and price any changes needed to handle your production process.',
   },
   {
-    q: 'Who maintains the application?',
-    a: 'Your team can manage routine administration while a developer handles software updates. We agree on responsibility for access reviews, backups, recovery tests and urgent support in the proposal. At handover, you receive documentation covering data exports and who to contact if an overnight transfer fails.',
+    q: 'How long does ERP implementation take?',
+    a: 'ERP implementation time depends on how many departments, sites and records you need to move. A single warehouse can go live before a wider rollout. To estimate the schedule, time a trial data import, test a complete order and allow for staff training and stock reconciliation.',
+  },
+  {
+    q: 'What is ERP integration?',
+    a: 'ERP integration connects your ERP system to other software so teams can share records without entering the same information twice. For example, a Shopify sale can create a sales order in your ERP. The ERP can then send updated stock quantities back to the store.',
   },
 ]
 
 export const webFaq: Question[] = [
   {
-    q: 'Should I build a custom ERP or buy off-the-shelf software?',
-    a: 'Choose off-the-shelf ERP software when it handles your accounting, inventory and approvals through standard settings. Consider a custom ERP when manufacturing orders still require separate spreadsheets or repeated manual entry. Compare licensing, maintenance and integration costs using a real order that changes after production starts.',
+    q: 'What is a web application?',
+    a: 'A web application is software you use in a browser to complete a task. For example, a training company might publish course descriptions on its website and use a web application to let learners book a place, change dates and download certificates from their accounts.',
   },
   {
-    q: 'How long does custom ERP or web portal development take?',
-    a: 'A focused ERP module, booking system or customer portal typically takes 6 to 12 weeks to build, test and deploy. We start with the workflow that causes the most delays. Your team tests it with sample records before we add more departments, permissions or integrations.',
+    q: 'What is a customer portal?',
+    a: 'A customer portal is a private area where customers sign in to access their own information and request services. For example, a client can upload a design brief, review the latest proof and approve it online. Access permissions determine which documents each person can view or edit.',
   },
   {
-    q: 'Can we move spreadsheet data into a new ERP system?',
-    a: 'Yes, we can import spreadsheet data into your ERP system. We first review a sample of your current files for duplicate customer records, missing part numbers and inconsistent units. Your team checks a trial import against stock counts and invoice totals before we schedule the full transfer.',
-  },
-  {
-    q: 'Can you connect our website to software we already use?',
-    a: 'We can connect systems that offer compatible APIs, webhooks or import tools. Send us the names of the platforms you use and describe which information should move between them. We’ll check the available options before recommending a connection or a custom application. For example, a confirmed order can update stock automatically.',
-  },
-  {
-    q: 'How do we decide which features to build first?',
-    a: 'Choose one task that takes too long or causes repeated errors. We’ll map the steps, identify who needs access and agree on what a working version must do. Your team can then test that workflow before deciding which features to add next. Include an unusual case, such as a cancelled delivery.',
+    q: 'How much does it cost to build a web app?',
+    a: 'The cost of a web app depends on user roles, screens, integrations and testing. A booking calendar with one administrator takes less work than a portal with several approval levels. To get a comparable quote, ask developers to price the same user journey and list recurring hosting costs separately.',
   },
 ]
 

@@ -11,6 +11,6 @@ export default function Footer(){
       <nav key={title} aria-label={'Footer '+title}><strong>{title}</strong>
         {links.map(([name,url])=><a key={url} href={url}>{name}</a>)}
       </nav>)}</div>
-    <div className="mt-8 flex justify-between flex-wrap gap-4"><span>© {new Date().getFullYear()} Lorvix Solutions · Chennai, India</span><a href="#top">Back to top</a></div>
+    <div className="mt-8 flex justify-between flex-wrap gap-4"><span>© {Math.max(2027, new Date().getFullYear())} Lorvix Solutions · Chennai, India</span><a href="#top">Back to top</a></div>
   </div></footer>
 }

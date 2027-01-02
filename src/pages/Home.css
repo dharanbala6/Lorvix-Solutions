@@ -300,10 +300,6 @@
     18px 0 #bdbdbd;
   border-radius: 50%;
 }
-.studio #study {
-  margin-top: 48px;
-  gap: 7%;
-}
 .devices {
   position: relative;
   padding: 0 8% 6% 0;
@@ -348,7 +344,7 @@
 .studio .service-row .text-link {
   color: var(--blue);
 }
-.studio #process {
+.studio .process-block {
   border-top: 1px solid var(--line);
 }
 .studio ol li {
@@ -513,15 +509,6 @@
   .sample {
     font-size: 0.84rem;
   }
-  .sample .browser span {
-    font-size: 0;
-    line-height: 14px;
-    height: 14px;
-  }
-  .sample .browser i {
-    top: 4px;
-    left: 6px;
-  }
 }
 @media (max-width: 540px) {
   .studio .wordmark {
@@ -550,11 +537,6 @@
   .studio .actions .action {
     font-size: 0.9rem;
     padding-inline: 8px;
-  }
-  .sample {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
   }
   .studio .browser {
     width: 100%;
@@ -789,3 +771,239 @@
 .hero-evidence {border-top:1px solid var(--line);margin-top:32px;padding-top:20px}
 .hero-evidence a {display:block;padding:6px 0;text-decoration:underline;text-underline-offset:4px;color:#1544b8}
 @media(max-width:850px){.studio .hero-evidence{display:none}}
+
+.step-counter { display: none; }
+.process-stage em { font-style: normal; color: var(--blue); }
+
+/* The timeline covers exactly the distance the stage stays pinned. */
+@supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+  @media screen and (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+    #process {
+      view-timeline: --steps block;
+      view-timeline-inset: 76px calc(100vh - 100svh + 76px);
+      height: calc(330svh - 152px);
+    }
+    .process-stage {
+      position: sticky;
+      top: 76px;
+      height: calc(100svh - 152px);
+      overflow: clip;
+      display: grid;
+      align-items: center;
+      isolation: isolate;
+      background: white;
+    }
+    .process-stage :is(h2, .process-body, li) { grid-area: 1 / 1; }
+    .studio .process-stage h2 {
+      margin: 0;
+      font-size: clamp(2rem, 10vw, 9rem);
+      text-align: center;
+      white-space: nowrap;
+      animation: fade-heading linear both;
+      animation-timeline: --steps;
+      animation-range: contain 3% contain 21%;
+    }
+    .process-stage em {
+      display: inline-block;
+      animation: zoom-word linear both;
+      animation-timeline: --steps;
+      animation-range: contain 3% contain 21%;
+    }
+    .process-body {
+      display: grid;
+      grid-template-columns: 30% 1fr;
+      align-items: center;
+      gap: 5%;
+    }
+    .step-counter {
+      display: flex;
+      color: var(--blue);
+      font: 650 min(18vw, 29svh)/1.1 Jakarta, sans-serif;
+      letter-spacing: -.065em;
+      animation: counter-in linear both;
+      animation-timeline: --steps;
+      animation-range: contain 15% contain 24%;
+    }
+    .digit-window {
+      display: grid;
+      perspective: 3em;
+      overflow: clip;
+      text-align: center;
+      padding-inline: .035em;
+    }
+    .digit-window span {
+      grid-area: 1 / 1;
+      animation: roll-digit linear both;
+      animation-timeline: --steps;
+      animation-range: contain 0% contain 100%;
+    }
+    .digit-window span:first-child { animation-name: roll-first; }
+    .digit-window span:last-child { animation-name: roll-last; }
+    .process-stage ol { grid-template-columns: 1fr; gap: 0; align-items: center; }
+    .studio .process-stage li {
+      border: 0;
+      padding: 0;
+      animation: step-up linear both;
+      animation-timeline: --steps;
+      animation-range: contain 15% contain 49%;
+    }
+    .process-stage li:nth-child(2) { animation-range: contain 43% contain 77%; }
+    .process-stage li:nth-child(3) {
+      animation-name: last-step;
+      animation-range: contain 71% contain 80%;
+    }
+    .studio .process-stage li > span { display: none; }
+    .studio .process-stage h3 { font-size: clamp(1.65rem, 4vw, 4rem); }
+    .studio .process-stage p { max-width: 48ch; font-size: clamp(1rem, 1.5vw, 1.3rem); }
+    .process-stage::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 5%;
+      height: 2px;
+      background: var(--blue);
+      transform-origin: left;
+      animation: progress-line linear both;
+      animation-timeline: --steps;
+      animation-range: contain 0% contain 100%;
+    }
+    @media (max-width: 700px) {
+      .process-body { grid-template-columns: 1fr; gap: 18px; }
+      .step-counter { font-size: min(26vw, 15svh); }
+    }
+  }
+}
+@keyframes counter-in { from { opacity: 0; } to { opacity: 1; } }
+/* Digit handoffs align with the text transitions centred at 46% and 74%. */
+@keyframes roll-first {
+  0%, 40% { transform: none; }
+  52%, 100% { transform: translateY(-105%) rotateX(85deg); }
+}
+@keyframes roll-digit {
+  0%, 40% { transform: translateY(105%) rotateX(-85deg); }
+  52%, 68% { transform: none; }
+  80%, 100% { transform: translateY(-105%) rotateX(85deg); }
+}
+@keyframes roll-last {
+  0%, 68% { transform: translateY(105%) rotateX(-85deg); }
+  80%, 100% { transform: none; }
+}
+@keyframes fade-heading {
+  0% { color: #111; opacity: 1; }
+  30% { color: transparent; }
+  55% { opacity: 1; }
+  100% { color: transparent; opacity: 0; }
+}
+@keyframes zoom-word {
+  from { transform: scale(1); }
+  to { transform: scale(9); }
+}
+@keyframes step-up {
+  from { opacity: 0; transform: translateY(92%); }
+  26%, 74% { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-92%); }
+}
+@keyframes last-step {
+  from { opacity: 0; transform: translateY(92%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes progress-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Portfolio: one active project at a time. */
+#work { overflow: clip; }
+.project-nav {
+  position: sticky;
+  top: 73px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto repeat(4, 1fr);
+  align-items: center;
+  gap: 0 1rem;
+  padding-block: 10px;
+  background: var(--paper);
+  border-bottom: 2px solid var(--line);
+}
+.project-count { color: #616574; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.project-count b { color: var(--blue); font-size: 1.3em; }
+.project-nav .sample {
+  text-align: center;
+  padding: 8px 0;
+  min-height: 44px;
+  line-height: 1.25;
+  border: none;
+  font-size: clamp(.84rem, 1.1vw, 1rem);
+}
+.project-progress {
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--blue);
+  transform-origin: left;
+}
+.project-panel {
+  display: grid;
+  grid-template-columns: 46% minmax(0, 1fr);
+  gap: 5%;
+  align-items: center;
+  padding-block: clamp(24px, 4svh, 48px);
+}
+.project-panel .devices { grid-area: 1 / 2; }
+.project-panel .browser { border-radius: 12px; box-shadow: 0 16px 34px #14285015; }
+.project-panel .phone { box-shadow: 0 12px 26px #10234826; }
+#study .project-panel h3 { font-size: clamp(1.5rem, 2.45vw, 2.4rem); }
+#study .project-panel h3 + p { font-size: .93rem; color: #545969; }
+#study .project-panel dt { margin-top: 12px; }
+.project-panel dl { line-height: 1.46; font-size: clamp(.92rem, 1.07vw, 1rem); }
+.project-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; }
+.project-panel a { scroll-margin-top: 220px; }
+.work-stage { scroll-margin-top: 80px; }
+.pinned::after { content: ""; display: block; height: var(--run); }
+.pinned .work-stage { position: sticky; top: var(--pin-top); }
+.pinned .project-nav { position: relative; top: auto; }
+.pinned .project-progress { transform: scaleX(var(--travel, 0)) !important; }
+.pinned #study { position: relative; height: var(--window); overflow: clip; }
+.pinned .project-panel { position: absolute; inset: 0 0 auto; min-height: 100%; }
+.pinned .project-panel[data-active=false] { visibility: hidden; pointer-events: none; }
+@media screen and (prefers-reduced-motion: reduce) {
+  .project-panel[data-active=false] { display: none; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .project-progress { transition: transform .12s linear; }
+  .pinned.in-view .project-panel[data-active=true] {
+    animation: project-right .58s cubic-bezier(.22,1,.36,1) backwards;
+  }
+  .pinned.in-view .project-panel[data-active=true]:first-child { animation-name: project-rise; }
+  .pinned.in-view .project-panel[data-active=true]:nth-child(2) { animation-name: project-zoom; }
+  @supports (animation-timeline: view()) {
+    #work + .industrial-why {
+      animation: project-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-panel .devices { transition: transform .45s cubic-bezier(.22,1,.36,1); }
+  .project-panel .devices:hover { transform: perspective(1100px) rotateY(-3deg) rotateX(1deg); }
+}
+@keyframes project-zoom {
+  from { opacity: 0; transform: scale(.76); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes project-right {
+  from { opacity: 0; transform: translateX(42%); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes project-rise {
+  from { opacity: 0; transform: translateY(64px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 899px) {
+  .project-panel { grid-template-columns: 1fr; gap: 20px; }
+  .project-panel .devices { grid-area: auto; width: min(100%, 560px); margin: auto; }
+  .project-nav { grid-template-columns: repeat(2, 1fr); gap: 0 10px; padding-block: 4px; }
+  .project-count { position: absolute; right: 0; top: 100%; background: var(--paper); padding: 3px 8px; font-size: .73rem; border-radius: 0 0 0 8px; }
+  .project-nav .sample { font-size: .8rem; padding: 4px 0; }
+  .project-panel .phone { border-width: 3px; }
+}
+@media (max-width: 850px) { .project-nav { top: 67px; } }
+@media (max-height: 460px) { .project-nav { position: static; } }

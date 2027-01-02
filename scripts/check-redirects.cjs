@@ -10,7 +10,7 @@ function check(path, domain, secure, expected) {
       res.resume()
       assert.equal(res.statusCode, expected ? 301 : 200, domain + path)
       if (expected) assert.equal(res.headers.location, 'https://' + host + expected)
-      else assert.match(res.headers['cache-control'], /s-maxage=300/)
+      else assert.equal(res.headers['cache-control'], 'no-cache, max-age=0, must-revalidate', path)
       resolve()
     }).on('error', reject)
   })
@@ -40,7 +40,11 @@ async function run() {
       }
     }
   }
-  console.log('Passed 52 canonical and cache checks')
+  const sitemap = require('node:fs').readFileSync('dist/sitemap.xml', 'utf8')
+  const routes = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname)
+  const discovery = ['/robots.txt', '/sitemap.xml', '/llms.txt', '/rss.xml', '/.well-known/ard.json', '/project-brief.md']
+  for (const path of [...routes, ...discovery]) await check(path, host, true, null)
+  console.log('Passed canonical checks and cache validation for', routes.length, 'pages and', discovery.length, 'discovery files')
 }
 
 run()

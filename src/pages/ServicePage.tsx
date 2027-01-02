@@ -112,7 +112,7 @@ const guides = {
     scope: 'Send one sample specification sheet and a typical enquiry. We agree on filters, compare a sample product page with your data and test the quote request before rollout. Product families, document preparation and integrations affect cost. Data cleanup and CRM licences require separate agreement.',
     title: 'Manufacturing Website Design for Industrial Suppliers',
     description:
-      'Show buyers your machinery, material specifications and product range. Explore three industrial websites and request a quote for an ERP integration.',
+      'Show buyers your machinery, material specifications and product range. See three industrial websites and plan your RFQ form.',
     heading: 'Industrial website design for manufacturers and suppliers',
     intro:
       'Can your shop machine this alloy, hold this tolerance or coat this tool? We build manufacturing websites that help engineers check capabilities, compare specifications and request a quote.',
@@ -146,23 +146,21 @@ const guides = {
     faq: manufacturingFaq,
   },
   'web-development': {
-    cta: 'Discuss a software project',
-    scope: 'Show us one workflow and the systems involved. We agree on access rules, test a working version with your team and quote based on roles, integrations and data migration. Third-party licences and ongoing hosting are separate unless specified.',
-    title: 'Custom Web Application Development | Lorvix',
-    description:
-      'Plan custom software, customer portals and ERP integrations with Lorvix Solutions. Explore workflow examples and discuss your requirements.',
+    cta: 'Discuss a web application',
+    scope: 'Describe one task a user should complete, from signing in to receiving confirmation. We estimate the screens, permissions, integrations and testing needed for that task. Your team can review a working prototype before agreeing on additional features.',
+    title: 'Custom Web Application & Portal Development | Lorvix',
+    description: 'Build a custom web application, customer portal or booking system with secure sign-in, dashboards and API integrations. Request a project quote.',
     heading: 'Custom web applications and customer portals',
-    intro:
-      'If your team copies orders from emails into spreadsheets, start by showing us one order. We’ll map who needs it, what they change and which systems should share the information.',
-    client:'Lorvix Billing',domain:'billing.lorvixsolutions.in',preview:'',caption:'Public sign-in only.',
+    intro: 'Give clients a place to book appointments, share documents and approve work. We build browser-based applications that let customers check progress and give your team a clear view of requests awaiting a reply.',
+    client:'',domain:'',preview:'',caption:'',
     topics: [
       [
         'Customer portals',
         'Give customers access to their orders, documents and account details. Define what each user can view or change.',
       ],
       [
-        'ERP solutions',
-        'Connect purchasing, sales, stock movements and invoicing. We plan the information each team needs at every stage of an order.',
+        'Booking systems and dashboards',
+        'Let clients choose a time, reschedule a visit and receive reminders. Give staff a dashboard showing availability, cancellations and requests that need attention.',
       ],
       [
         'Integrations and automation',
@@ -181,7 +179,7 @@ const related: Record<ServiceSlug, ServiceSlug[]> = {
   'custom-erp-development':['manufacturing-website-design','web-development'],
   'shopify-development': ['website-design-agency', 'web-development'],
   'website-design-agency': ['small-business-website-development', 'shopify-development'],
-  'web-development': ['custom-erp-development', 'manufacturing-website-design'],
+  'web-development': ['custom-erp-development', 'business-website-development'],
 }
 
 export default function ServicePage({ slug }: { slug: ServiceSlug }) {
@@ -221,7 +219,11 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
           </a>
           <p className="mt-5"><a className="text-link" href={chat('/' + slug)}>Discuss on WhatsApp</a></p>
         </div>
-          {['web-development','custom-erp-development'].includes(slug) ? <aside className="rounded-2xl bg-slate-100 p-8">
+          {slug === 'web-development' ? <aside className="rounded-2xl bg-slate-100 p-8">
+          <h2>How a client approves a design</h2>
+          <p>A designer uploads a proof. The client signs in, marks a change and reviews the next version. When they approve it, both teams can see which file was accepted, by whom and when.</p>
+          <p className="mt-5">A project dashboard shows which proofs still need feedback so staff can follow up without searching through email threads.</p>
+        </aside> : slug === 'custom-erp-development' ? <aside className="rounded-2xl bg-slate-100 p-8">
           <h2>From order to invoice</h2>
           <p>Imagine a customer changes the quantity after approval. Who can amend the order? Should stock be reserved again? We map those decisions with your team before writing the integration.</p>
           <p className="mt-5">Our own product, Lorvix Billing, has a <a className="text-link" href="https://billing.lorvixsolutions.in/" target="_blank" rel="noopener noreferrer">public sign-in page</a>. Account data stays private.</p>
@@ -324,8 +326,8 @@ function ServiceNotes({slug}:{slug:ServiceSlug}) {
     </>,
     'web-development': <>
       <h2>When is a custom application justified?</h2>
-      <p>Start with a standard tool if it handles routine approvals and exports. If distributors need separate price visibility, live stock and an exception queue, prototype the hardest transaction first. Test two accounts with different access and verify that neither can read the other’s records.</p>
-      <p>Define dashboard metrics, expected peak loads, recovery tests and maintenance responsibilities. Agree on source code ownership, licences and deployment documentation. Ask about an NDA before sharing sensitive records. For purchasing and finance workflows, compare <a href="/custom-erp-development">custom ERP development</a>.</p>
+      <p>Start with a standard tool if it handles routine approvals and exports. If clients need different review permissions for each project, prototype the approval process with a reviewer and a project manager. Test two accounts with different access and verify that neither can read the other’s records.</p>
+      <p>Define dashboard metrics, expected peak loads, recovery tests and maintenance responsibilities. Agree on source code ownership, licences and deployment documentation. Ask about an NDA before sharing sensitive records.</p>
     </>,
     'website-design-agency': <>
       <h2>Redesign migration checklist</h2>

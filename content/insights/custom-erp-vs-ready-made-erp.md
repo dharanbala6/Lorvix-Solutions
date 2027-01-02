@@ -17,8 +17,7 @@
   "cover": "/covers/custom-erp-vs-ready-made-erp.webp",
   "alt": "Warehouse worker scanning a barcode on a carton",
   "services": [
-    "custom-erp-development",
-    "web-development"
+    "custom-erp-development"
   ],
   "related": [
     "how-to-hire-a-website-developer",
@@ -57,7 +56,7 @@ Ask for an export containing orders, line items, attachments, audit history and 
 
 ## When should you commission a prototype?
 
-If a critical exception still fails after configuration, write down the input, expected records and approval roles. Give that example to a [custom software team](/web-development) and request a limited prototype. Measure the operator steps and reconcile the records before expanding the scope.
+If a critical exception still fails after configuration, write down the input, expected records and approval roles. Give that example to a [ERP development team](/custom-erp-development) and request a limited prototype. Measure the operator steps and reconcile the records before expanding the scope.
 
 ## How should you score an ERP demonstration?
 

@@ -1,92 +1,166 @@
-import { useEffect, useState } from 'react'
-
-import { MessageCircle, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
 const widget = '6b337a3fa594d7443f2e5115/1kb0hb334'
 const embed = 'https://embed.tawk.to/' + widget
+const greeting = "Hi, I'm Lily 👋\nWhat are you looking to build or improve?"
+
 type Tawk = {
+  onBeforeLoad?: () => void
   onLoad?: () => void
+  onStatusChange?: (status: string) => void
+  onChatMaximized?: () => void
+  onChatMinimized?: () => void
+  onChatHidden?: () => void
+  onChatMessageAgent?: () => void
+  onChatMessageSystem?: (message: unknown) => void
+  getStatus?: () => string
+  isChatMaximized?: () => boolean
+  isChatOngoing?: () => boolean
   maximize?: () => void
   hideWidget?: () => void
   showWidget?: () => void
-  isChatHidden?: () => boolean
 }
 declare global {
   interface Window { Tawk_API?: Tawk; Tawk_LoadStart?: Date }
 }
 
-// Tawk owns the launcher, position, profile, availability, unread count and triggers.
-export default function Lily() {
-  const [dismissed, setDismissed] = useState(false)
-  const [failed, setFailed] = useState(false)
-  const [loaded, setLoaded] = useState(false)
+function session(key: string, value?: string) {
+  try {
+    if (value !== undefined) sessionStorage.setItem('lorvix-lily-' + key, value)
+    return sessionStorage.getItem('lorvix-lily-' + key)
+  } catch { return null }
+}
 
-  // Move only the site's controls. Tawk sets its own geometry, including left/right placement.
+export default function Lily() {
+  const [online, setOnline] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [unread, setUnread] = useState(0)
+  const [welcome, setWelcome] = useState('')
+  const dock = useRef<HTMLDivElement>(null)
+  const avatar = useRef<HTMLAnchorElement>(null)
+  const launch = useRef<() => void>()
+  const dismissed = useRef(false)
+
+  function dismiss() {
+    dismissed.current = true
+    session('greeted', '1')
+    setWelcome('')
+  }
+
   useEffect(() => {
-    if (!loaded) return
-    const bar = document.querySelector<HTMLElement>('.mobile-enquiry')
-    if (!bar) return
-    const api = window.Tawk_API
-    let suppressed = false
-    let frame = 0
-    const measure = () => {
-      frame = 0
-      const busy = !!document.querySelector('form:focus-within, .mobile-menu[open], dialog[open]')
-      if (busy && !suppressed && !api?.isChatHidden?.()) {
-        suppressed = true
-        api?.hideWidget?.()
-      } else if (!busy && suppressed) {
-        suppressed = false
-        api?.showWidget?.()
-      }
-      const area = bar.getBoundingClientRect()
-      let left = 0, right = 0
-      for (const iframe of document.querySelectorAll<HTMLIFrameElement>('iframe')) {
-        if (!/tawk/i.test(iframe.src + iframe.title + iframe.name + iframe.id) && !iframe.closest('[class*="tawk"], [id*="tawk"]')) continue
-        const rect = iframe.getBoundingClientRect()
-        if (!area.width || !rect.width || rect.top >= area.bottom || rect.bottom <= area.top ||
-            rect.width > area.width / 2 || getComputedStyle(iframe).visibility === 'hidden') continue
-        if (rect.left < area.width / 2) left = Math.max(left, rect.right)
-        else right = Math.max(right, area.right - rect.left)
-      }
-      bar.style.paddingLeft = left ? left + 4 + 'px' : ''
-      bar.style.paddingRight = right ? right + 4 + 'px' : ''
-    }
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(measure) }
-    const resize = new ResizeObserver(schedule)
-    const watchFrames = () => {
-      document.querySelectorAll('iframe').forEach(iframe => resize.observe(iframe))
-      schedule()
-    }
-    const observer = new MutationObserver(watchFrames)
-    observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']})
-    watchFrames()
-    window.addEventListener('resize',schedule)
-    document.addEventListener('focusin',schedule)
-    document.addEventListener('focusout',schedule)
-    return () => {
+    const panel = document.querySelector('.analytics-choice')
+    const resize = new ResizeObserver(([entry]) => {
+      dock.current?.style.setProperty('--choice-height', entry.target.clientHeight + 'px')
+    })
+    if (panel) resize.observe(panel)
+    const observer = new MutationObserver(() => {
       resize.disconnect()
-      observer.disconnect()
-      cancelAnimationFrame(frame)
-      window.removeEventListener('resize',schedule)
-      document.removeEventListener('focusin',schedule)
-      document.removeEventListener('focusout',schedule)
-      bar.style.paddingLeft = bar.style.paddingRight = ''
-      if (suppressed) api?.showWidget?.()
-    }
-  }, [loaded])
+      const choice = document.querySelector('.analytics-choice')
+      if (choice) resize.observe(choice)
+    })
+    if (dock.current?.parentElement) observer.observe(dock.current.parentElement, { childList:true })
+    return () => { observer.disconnect(); resize.disconnect() }
+  }, [])
 
   useEffect(() => {
     const api: Tawk = window.Tawk_API ||= {}
-    const fail = () => { clearTimeout(timeout); setFailed(true) }
-    const timeout = window.setTimeout(fail, 15000)
-    const ready = () => {
-      clearTimeout(timeout)
-      setLoaded(true)
-      setFailed(false)
+    let ready = false
+    let active = false
+    let waiting = false
+    let seen = session('greeted') === '1'
+    let messages = Number(session('unread')) || 0
+    let opening: number
+    setUnread(messages)
+    function count(n: number) {
+      messages = n
+      setUnread(n)
+      session('unread', String(n))
     }
-    const previous = api.onLoad
-    api.onLoad = () => { previous?.(); ready() }
+    function offer(text: string) {
+      if (seen || dismissed.current || active || waiting || messages || api.isChatOngoing?.() ||
+          document.hidden || document.querySelector('form:focus-within, .mobile-menu[open], dialog[open]')) return
+      seen = true
+      session('greeted', '1')
+      setWelcome(text)
+    }
+    const greet = window.setTimeout(() => offer(greeting), 10000)
+    function restore() {
+      if (!active) return
+      active = false
+      setOpen(false)
+      requestAnimationFrame(() => avatar.current?.focus({preventScroll:true}))
+    }
+    function fail() {
+      clearTimeout(timeout)
+      clearTimeout(opening)
+      waiting = false
+      setBusy(false)
+      setOnline(false)
+      setFailed(true)
+      setWelcome('')
+      clearTimeout(greet)
+      api.hideWidget?.()
+      restore()
+    }
+    const timeout = window.setTimeout(fail, 15000)
+    function maximize() {
+      if (active || waiting) return
+      waiting = true
+      setBusy(true)
+      dismiss()
+      if (!ready) return
+      opening = window.setTimeout(fail, 5000)
+      try {
+        api.showWidget?.()
+        api.maximize?.()
+      } catch { fail() }
+    }
+    launch.current = maximize
+    function maximized() {
+      clearTimeout(opening)
+      clearTimeout(timeout)
+      active = true
+      waiting = false
+      setOpen(true)
+      setBusy(false)
+      count(0)
+      dismiss()
+    }
+    function update(status: string) { setOnline(status === 'online') }
+    function loaded() {
+      clearTimeout(timeout)
+      ready = true
+      setFailed(false)
+      update(api.getStatus?.() || '')
+      if (api.isChatMaximized?.() && api.isChatOngoing?.()) {
+        maximized()
+        return
+      }
+      api.hideWidget?.()
+      if (waiting) {
+        waiting = false
+        maximize()
+      }
+    }
+    // Install handlers before adding the embed so the native launcher never paints first.
+    const callbacks: Tawk = {
+      onBeforeLoad: () => { if (!api.isChatMaximized?.()) api.hideWidget?.() },
+      onLoad: loaded,
+      onStatusChange: update,
+      onChatMaximized: maximized,
+      onChatMinimized: () => { api.hideWidget?.(); restore() },
+      onChatHidden: restore,
+      onChatMessageAgent: () => {
+        dismiss()
+        if (!active) count(messages + 1)
+      },
+      onChatMessageSystem: message => {
+        if (typeof message === 'string' && message.trim()) offer(message)
+      },
+    }
+    Object.assign(api, callbacks)
     const existing = document.querySelector<HTMLScriptElement>('script[src="' + embed + '"]')
     const script = existing || document.createElement('script')
     script.addEventListener('error', fail)
@@ -96,33 +170,46 @@ export default function Lily() {
       script.crossOrigin = 'anonymous'
       script.src = embed
       document.head.appendChild(script)
-    } else if (api.maximize) ready()
-
+    } else if (api.getStatus) loaded()
     return () => {
       clearTimeout(timeout)
+      clearTimeout(opening)
+      clearTimeout(greet)
       script.removeEventListener('error', fail)
-      api.onLoad = previous
+      for (const key of Object.keys(callbacks) as (keyof Tawk)[]) {
+        if (api[key] === callbacks[key]) delete api[key]
+      }
+      launch.current = undefined
     }
   }, [])
 
+  const label = failed ? 'Open Lily in a new tab' : busy ? 'Connecting to Lily' : 'Chat with Lily'
+  const activate = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (failed || event.ctrlKey || event.metaKey || !launch.current) return
+    event.preventDefault()
+    launch.current()
+  }
   return (
-    <div className="text-center text-sm pb-4 underline">
-      {failed && !dismissed && (
-        <aside className="chat-recovery" aria-label="Chat alternatives">
-          <MessageCircle size={20} color="#0052ff" aria-hidden />
-          <div>
-            <a href={'https://tawk.to/chat/' + widget} target="_blank" rel="noopener noreferrer">Chat with Lily ↗</a>
-            <a href="/contact">Contact us</a>
-          </div>
-          <button aria-label="Dismiss chat options" type="button" onClick={() => setDismissed(true)}><X size={16} /></button>
-        </aside>
-      )}
-      <a data-live-chat="" href="/contact" onClick={event => {
-        if (!failed && window.Tawk_API?.maximize && !event.ctrlKey && !event.metaKey) {
-          event.preventDefault()
-          window.Tawk_API.maximize()
-        }
-      }}>{failed ? 'Chat unavailable — contact us' : 'Open live chat'}</a>
-    </div>
+    <>
+      <div ref={dock} className="lily-dock" hidden={open} data-clarity-mask="true">
+        {welcome && !failed && (
+          <aside className="lily-welcome" aria-label="Welcome from Lily">
+            <a href="/contact" onClick={activate}>{welcome}</a>
+            <button type="button" aria-label="Dismiss greeting" onClick={dismiss}>×</button>
+          </aside>
+        )}
+        <a ref={avatar} data-live-chat="" className="lily-avatar" aria-busy={busy}
+          href={failed ? 'https://tawk.to/chat/' + widget : '/contact'}
+          target={failed ? '_blank' : undefined} rel="noopener noreferrer"
+          onClick={activate} aria-label={label + (online ? ', online' : '') + (unread ? ', ' + unread + ' unread' : '')}>
+          <img src="/lily.svg" width="60" height="60" alt="" decoding="async" />
+          {online && !failed && <span className="lily-online" aria-hidden="true" />}
+          {unread > 0 && <span className="lily-count" aria-live="polite">{unread}</span>}
+        </a>
+      </div>
+      <div className="text-center text-sm pb-4 underline">
+        <a href="/contact" onClick={activate}>{failed ? 'Chat unavailable — contact us' : 'Open live chat'}</a>
+      </div>
+    </>
   )
 }

@@ -42,7 +42,7 @@ Give every developer the same customer task, content inventory and acceptance te
 |[Redesign](/website-design-agency)|Your current site and a task customers struggle with on a phone.|
 |[ERP system](/custom-erp-development)|An anonymised order, the approval steps and a list of tools that need to share data.|
 |[Shopify store](/shopify-development)|Product and variant counts, delivery regions and payment options.|
-|[Custom software](/web-development)|A sample workflow, who approves it and what happens when an order changes.|
+|[Web application](/web-development)|A sample booking, who can change it and how customers receive confirmation.|
 ## What makes one quote higher?
 
 Imagine two online stores with 80 products. One uses a single page template and a clean spreadsheet. The other has a PDF for each product, mixed measurement units and missing photos. The second quote may include extracting specifications, checking units and matching images before anyone builds a page.
@@ -61,7 +61,7 @@ A shirt in four sizes and three colours can mean twelve stock records. Give your
 
 ## What should survive a redesign?
 
-List the URLs customers bookmark, forms that reach your sales team and email records tied to your domain. A [redesign proposal](/website-design-agency) should identify where changed links will point and who will verify that enquiries arrive. For an [ERP connection](/web-development), agree which system owns stock levels and what happens when a sync fails.
+List the URLs customers bookmark, forms that reach your sales team and email records tied to your domain. A [redesign proposal](/website-design-agency) should identify where changed links will point and who will verify that enquiries arrive. For an [ERP connection](/custom-erp-development), agree which system owns stock levels and what happens when a sync fails.
 
 ## How do you choose a remote developer?
 

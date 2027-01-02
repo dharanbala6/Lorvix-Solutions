@@ -48,7 +48,7 @@ A business website costs what it takes to build, launch and run it. Compare the 
 |ERP integration|Orders, stock levels and user permissions|Matching product codes across systems|
 |Online store|Products, variants, checkout and delivery rules|Stock sync, refunds and account migration|
 
-A five-page industrial site can take more preparation than a thirty-page brochure. Suppose your buyer wants a replacement cutter. If the supplier lists diameter in inches on one sheet and millimetres on another, someone must decide how the filter works and check the converted values. Ask who does that work and how much sample data the quote covers.
+A five-page [industrial site](/manufacturing-website-design) can take more preparation than a thirty-page brochure. Suppose your buyer wants a replacement cutter. If the supplier lists diameter in inches on one sheet and millimetres on another, someone must decide how the filter works and check the converted values. Ask who does that work and how much sample data the quote covers.
 
 ## How do you calculate the first year?
 

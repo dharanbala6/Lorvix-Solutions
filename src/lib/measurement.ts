@@ -8,7 +8,7 @@ export const services = new Map([
   ['manufacturing-website-design', 'Industrial website'],
   ['custom-erp-development', 'Custom ERP systems'],
   ['website-design-agency', 'Website redesign'],
-  ['web-development', 'Custom software'],
+  ['web-development', 'Custom web applications'],
 ])
 
 export function enquiryTarget(pathname: string) {
@@ -61,7 +61,7 @@ const messages: Record<string,string> = {
   '/manufacturing-website-design': "I'm interested in a professional website for our industrial business. Could you share more details?",
   '/shopify-development': "I'm planning to build or improve my Shopify store. Could we discuss the project?",
   '/website-design-agency': "I'm considering redesigning our existing website. Could you help us evaluate it?",
-  '/web-development': "we're looking for a custom software solution for our business. Could we discuss our requirements?",
+  '/web-development': "Could we discuss a custom web application or customer portal with your software team?",
   '/small-business-website-development': "I'm looking to create my first business website. Could you explain the process and pricing?",
 }
 export function chat(path:string, context='') {

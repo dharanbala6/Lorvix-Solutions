@@ -13,18 +13,25 @@
   </IfModule>
 </IfModule>
 <IfModule mod_headers.c>
+  # These flags must come from trusted per-request host rules, never request headers.
+  # Serve these HTML responses privately to prevent region policy leaking via caches.
+  <FilesMatch "[.]html$">
+    Header always append Server-Timing "lorvix-ga4-limited" env=LORVIX_GA4_LIMITED
+    Header always append Server-Timing "lorvix-clarity-limited" env=LORVIX_CLARITY_LIMITED
+  </FilesMatch>
   <FilesMatch "-[a-zA-Z0-9_-]{8}\.(js|css|woff2|jpg|webp)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "\.(png|webp|jpg|ico)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
-  # Only the public, prerendered pages may be shared by a cache.
-  <FilesMatch "^(index|case-studies--[a-z0-9-]+|insights--[a-z0-9-]+|authors--[a-z0-9-]+|manufacturing-website-design|custom-erp-development|case-studies|small-business-website-development|insights|shopify-development|web-development|website-design-agency|business-website-development|privacy-policy|contact)\.html$">
-    Header set Cache-Control "public, max-age=0, s-maxage=300, must-revalidate"
+  # Revalidate pages and discovery files on every request, including extensionless rewrites.
+  <FilesMatch "\.(html|webmanifest|xml|json|md|txt)$">
+    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
   </FilesMatch>
-  <FilesMatch "\.(webmanifest|xml|json|md)$">
-    Header set Cache-Control "no-cache"
+  <FilesMatch "[.]html$">
+    Header always set Cache-Control "private, no-store" env=LORVIX_GA4_LIMITED
+    Header always set Cache-Control "private, no-store" env=LORVIX_CLARITY_LIMITED
   </FilesMatch>
 </IfModule>
 <IfModule mod_rewrite.c>

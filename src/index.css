@@ -71,6 +71,8 @@ body {
   left: 50%;
   transform: translateX(-50%);
   width: 440px;
+  max-height: calc(100dvh - 95px);
+  overflow-y: auto;
   z-index: 30;
   max-width: min(440px, calc(100vw - 28px));
   padding: 14px 18px;
@@ -116,6 +118,7 @@ body:has(form:focus-within) .analytics-choice {
     line-height: 1.35;
   }
   .analytics-choice div {
+    max-width: 112px;
     display: grid;
     gap: 5px;
     margin: 0;
@@ -125,26 +128,90 @@ body:has(form:focus-within) .analytics-choice {
   }
 }
 
-/* Only shown when the provider fails. The native widget has no position overrides. */
-.chat-recovery {
+.lily-dock {
   position:fixed;
-  z-index:14;
-  inset:auto 0 calc(18px + env(safe-area-inset-bottom));
-  margin:auto;
-  width:fit-content;
-  display:flex;
-  gap:10px;
-  align-items:center;
-  background:#fff;
-  border:1px solid #dfe4ed;
-  border-radius:40px;
-  padding:8px 8px 8px 18px;
-  box-shadow:0 4px 18px #10244a1a;
+  z-index:16;
+  right:calc(20px + env(safe-area-inset-right));
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  --size:60px;
 }
-.chat-recovery a {display:block;font-weight:600}
-.chat-recovery a + a {font-size:12px;font-weight:500;color:#0052ff;text-decoration:underline}
-.chat-recovery button {display:grid;place-items:center;width:36px;height:36px}
+.lily-dock[hidden],body:has(form:focus-within,.mobile-menu[open],dialog[open]) .lily-dock {display:none}
+.lily-avatar {
+  position:relative;
+  display:block;
+  box-sizing:border-box;
+  width:var(--size);
+  height:var(--size);
+  background:white;
+  border:2px solid white;
+  border-radius:50%;
+  box-shadow:0 4px 18px #11254224,0 1px 4px #11254214;
+}
+.lily-avatar img {border-radius:50%;width:100%;height:100%}
+.lily-online,.lily-count {position:absolute;border:2px solid white;border-radius:999px}
+.lily-online {width:14px;height:14px;bottom:0;right:0;background:#12b867}
+.lily-count {top:-6px;right:-5px;min-width:23px;padding:2px 5px;background:#b92536;color:#fff;text-align:center;font:600 12px/1.25 StudioInter,sans-serif}
+.lily-welcome {
+  position:absolute;
+  right:0;
+  bottom:calc(100% + 12px);
+  width:min(270px,calc(100vw - 40px));
+  max-height:40vh;
+  overflow:auto;
+  padding:14px 34px 14px 16px;
+  border:1px solid #e2e5ec;
+  border-radius:16px 16px 4px 16px;
+  background:white;
+  box-shadow:0 6px 24px #10244a18;
+  font-size:14px;
+  line-height:1.5;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+}
+.lily-welcome button {position:absolute;top:0;right:0;width:34px;height:34px;font-size:20px}
 @media(max-width:850px){
-  .chat-recovery {bottom:calc(72px + env(safe-area-inset-bottom))}
+  .lily-dock {--size:54px;bottom:calc(81px + env(safe-area-inset-bottom))}
 }
-body:has(.analytics-choice,form:focus-within,.mobile-menu[open],dialog[open]) .chat-recovery {display:none}
+@media(max-width:710px){
+  body:has(.analytics-choice) .lily-dock {transform:translateY(calc(-12px - var(--choice-height,150px)))}
+  body:has(.analytics-choice) .lily-welcome {display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .lily-avatar {transition:transform .18s ease,box-shadow .18s ease}
+  .lily-avatar:hover {transform:scale(1.06);box-shadow:0 6px 20px #11254230}
+  .lily-avatar:active {transform:scale(.97)}
+  .lily-welcome {animation:lily-appear .2s ease-out}
+}
+@keyframes lily-appear {from {opacity:0;transform:translateY(5px)}}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(#work .sample, .service-row) {
+    position: relative;
+    transform: var(--tilt, none);
+    transition: transform .42s cubic-bezier(.22,1,.36,1);
+  }
+  :is(#work .sample, .service-row)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--spot, -300px -300px), rgb(255 255 255 / .12), transparent 180px);
+  }
+  :is(a.action, .service-row > a, .mobile-enquiry a:first-child) {
+    transition: scale .15s ease-out, background-color .2s;
+  }
+  :is(a.action, .service-row > a, .mobile-enquiry a:first-child):active {
+    scale: .98;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal-once {
+    animation: arrive .45s cubic-bezier(.22, 1, .36, 1);
+  }
+}
+@keyframes arrive {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}

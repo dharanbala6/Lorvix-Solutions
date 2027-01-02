@@ -117,8 +117,8 @@ const {chromium}=require('playwright-core'),assert=require('node:assert'),fs=req
  await p.fill('#enquiry input[name=name]','Test');await p.fill('#enquiry input[name=email]','test@example.com');await p.fill('#enquiry textarea','Build a shop');await p.click('#enquiry button');await p.waitForSelector('#enquiry [role=status]')
  for(let i=0;i<4;i++){await p.locator('.sample').nth(i).click();assert(await p.locator('.sample').nth(i).getAttribute('aria-pressed')==='true')}
  await p.locator('.sample').nth(2).click()
- assert((await p.locator('#study h3').innerText()).includes('Dhanalakshmi'))
- await p.locator('#study img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())))
+ assert((await p.locator('#study [data-active=true] h3').innerText()).includes('Dhanalakshmi'))
+ await p.locator('#study [data-active=true] img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())))
  assert(await p.locator('a[href="mailto:support@lorvixsolutions.in"]').count())
  assert(await p.locator('a[href^="https://wa.me/919884948383"]').count())
  await p.locator('.privacy-settings button').click()

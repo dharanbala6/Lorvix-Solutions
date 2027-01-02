@@ -8,7 +8,7 @@ Run `npm ci` and `npm run dev`. Configure these public build variables in a loca
 
 - `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` enable enquiries.
 - `VITE_CALENDLY_LINK` optionally enables a booking calendar. The default is WhatsApp.
-- `VITE_CLARITY_PROJECT_ID` optionally overrides the configured Clarity project. Google Analytics and Clarity load only after consent.
+- `VITE_CLARITY_PROJECT_ID` optionally overrides the configured Clarity project. Analytics storage defaults to denied. Without a trusted regional policy, both vendors wait for consent. See reports/seo/consent-verification.md in the local workspace.
 
 Never put private credentials in client-side variables.
 

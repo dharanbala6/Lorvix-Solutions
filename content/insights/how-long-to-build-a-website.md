@@ -50,7 +50,7 @@ If the designer gets approval on day eight instead of day five, the build moves 
 
 ## How does the project type change the plan?
 
-A landing page may have a single review, provided the offer and campaign tracking are agreed. A corporate site might need separate reviews by department and language. For a manufacturing ERP system, time a sample import including manual corrections. Multiply the correction time by the remaining records and schedule engineering review separately.
+A landing page may have a single review, provided the offer and campaign tracking are agreed. A corporate site might need separate reviews by department and language. For a [manufacturing ERP system](/custom-erp-development), time a sample import including manual corrections. Multiply the correction time by the remaining records and schedule engineering review separately.
 
 A store needs more than a working product page. Confirm payment access early and test a refunded order, a failed payment and a delivery exception. A redesign needs an inventory of old URLs and their destinations before the switch.
 
